@@ -6,7 +6,7 @@ Furthermore, creating of large set of data is a tiring and repetitive task, so t
 
 Another problem is that the characteristics of the data for the test are not written anywhere in an explicit form, only as a parameters of the random number generators. This complicates the changes in the test parameters and makes the maintenance of the test more difficult.  
 
-## 1.1 Simple motivational example
+## Simple motivational example
 
 Consider an application dealing with personal database. Each person is represented by an instance of class _Person_, with several attributes, such as _name_, _weight_, _length_, _hairColor_ etc. When we want to perform a stress test that adds, removes and look up persons in the database, we need to generate several hundred or thousands instances of this class. In the same time the test can verify that the software is capable of computing statistics over the provided instances. The classical approach would be to create a generator of persons that will ensure that all attributes of each person are set up properly. In order to do so, the creator of the test have to know all attributes that should be set, and also to have a knowledge of their characteristics (for example what probabilistic distribution should be used to generate _height_ or if there should be a relation between _weight_ and _height_ of the person). This generator can be used as long as the class _Person_ is not changed. In typical application there can be dozens of classes like _Person_, that servers only to carry data and that need to be generated during testing, so creating a generator to all of them can be time consuming work.
 
@@ -14,7 +14,7 @@ We would like to have a tool that will be able to create instances of _Person_ c
 
 Furthermore, we would like to be able to generate new instances even when the class _Person_ is changed, attributes are added or removed, without the need to change the test itself. When generating method is created, parameters of each person have to be set either as a constructor parameter or by invoking appropriate setter. We would like to have a tool that allows to generate persons dynamically, according to the current implementation of the _Person_ class.
 
-## 1.2 Related work
+## Related work
 
 Testing based on random data is well established both in literature and practice. In some cases, the generators are very complex - for example in [1] a random generator is used to test the compiler by randomly generating Pascal programs fulfilling provided grammar and testing many possible paths of compilation. Several other examples of using random generators are summarized in [2]. The random generators are also used to achieve better code coverage in testing [3]. However, most literature focused on testing deals with methods for creating data in deterministic way, in order to maximize code coverage of unit tests. 
 Several tools that allows generating of complex test data exists, but they are mostly intended for use in web application or to test web services [4 - 6]. Typically, they allow to generate datasets in formats like JSON or XML, and use them as a result of web service or input for further processing. The definition of data structure is then separated from the rest of the program and tests, so it cannot dynamically react to changes in definition of data carrying objects. 
