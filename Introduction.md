@@ -23,7 +23,7 @@ Several tools that allows generating of complex test data exists, but they are m
 
 ## Related projects
 
-<p align="justify">Generators random values for testing purposes. These generators generate data according seeds or parameters which have to be set by user. These generators can't automatically create and fill object (fill random values into all fields):</p>
+<p align="justify">Generators of random values for testing purposes. These generators generate data according seeds or parameters which have to be set by user. These generators can't automatically create and fill object (fill random values into all fields):</p>
 
 * **random-data-generator**, [https://code.google.com/p/random-data-generator/](https://code.google.com/p/random-data-generator/)
 * **datafactory**, [http://www.andygibson.net/blog/article/generate-test-data-with-datafactory/](http://www.andygibson.net/blog/article/generate-test-data-with-datafactory/)
