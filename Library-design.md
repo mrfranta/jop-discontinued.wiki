@@ -4,6 +4,18 @@ From the testing point of view, the new annotations servers as a detailed specif
  
 It should be noted, that despite the fact that the idea of connecting definition of data objects with description of data characteristics is general and can be used in any programming language, the implementation is specific for each language. Especially because we want to keep the generating as general as possible, and so we are using mechanisms that allow us to analyse the structure of generated classes on runtime, instead of analysing their source texts. Java language allows this using a reflection [1], in other languages equivalent mechanism have to find in order to implement this technique.
 
+## Structure of the library
+
+The library is composed from two main parts – a class analyser, objects populator (API) which uses (random) generators. The (random) generators may be considered and third part (the helper part) of this library.
+
+The class analyser is responsible for loading the classes that should be instantiated for the testing and searching for their attributes and the annotations connected to them. The analyser also process the dependencies between the classes, in order to be able to generate references to other objects. As the annotations are compiled into the bytecode, they can be directly accessed by reflection mechanism and there is no need for direct analysis of the source code of the classes.
+
+Java objects populator allows easily generate large collections of random data and access the annotations that specifies the behaviour of the generators. Most important are methods `generate()`, `generateSingle()`  and `generateRecusively()`, that are able to provide collections of randomly generate objects. Each method takes as a parameter a class that should be used for generating and overloaded version also takes as parameter the count of the required instances. 
+
+The method `generateSingle()` provides only instances of the passed class, with all references to other classes set on null, while method `generate()` will attempt to generate also instances of the referenced classes and thus create a graph structure (without circles). Method `generateRecusively()` is similar to method `generate()` but takes as an additional parameter a maximal depth for recursion of generating. This method allows to graph structure have circles.
+
+The helper part, (random) generators, is responsible for generating of values according to the rules given in annotations and also for the analysis of the class dependencies, when the references on the other classes should be added as well. 
+
 ***
 
 [1] _Forman, I.F., Forman, N.: Java Reflection in Action, Manning Publications, ISBN 978-1932394184 (2004)_
