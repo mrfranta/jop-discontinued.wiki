@@ -21,7 +21,7 @@ Several tools that allows generating of complex test data exists, but they are m
 	
 <p align="justify">In the following text, we often speak about random generated values – by this we always mean the pseudorandom values in fact, created by deterministic generators. We are not using the real random values.</p>
 
-## 1.3 Related projects
+## Related projects
 
 <p align="justify">Generators random values for testing purposes. These generators generate data according seeds or parameters which have to be set by user. These generators can't automatically create and fill object (fill random values into all fields):</p>
 
