@@ -23,14 +23,14 @@ Several tools that allows generating of complex test data exists, but they are m
 
 ## Related projects
 
-<p align="justify">Generators of random values for testing purposes. These generators generate data according seeds or parameters which have to be set by user. These generators can't automatically create and fill object (fill random values into all fields):</p>
+<p align="justify">Generators generating data according seeds or parameters which have to be set by user. These generators are not able to create and fill object (fill random values into all fields) automatically.</p>
 
 * **random-data-generator**, [https://code.google.com/p/random-data-generator/](https://code.google.com/p/random-data-generator/)
 * **datafactory**, [http://www.andygibson.net/blog/article/generate-test-data-with-datafactory/](http://www.andygibson.net/blog/article/generate-test-data-with-datafactory/)
 * **java-faker**, [https://github.com/DiUS/java-faker](https://github.com/DiUS/java-faker)
 * **jeneratedata**, [https://code.google.com/p/jeneratedata/](https://code.google.com/p/jeneratedata/) - this generator imitates behavior of generator of random data: [http://www.generatedata.com/](http://www.generatedata.com/)
 
-<p align="justify">Next generator uses annotations for generating random values but can be used only for generating data for jUnit tests:</p>
+<p align="justify">Next generator uses annotations for generating random values but can be used only for generating data for <em>jUnit</em> tests.</p>
 * **feed4junit**, [http://sourceforge.net/projects/feed4junit/](http://sourceforge.net/projects/feed4junit/)
 
 <p align="justify">Semiautomatic generator of Java objects which supports filling of random values into fields of object. For using this generator has to be speficied how the fields of object will be generated:</p>
