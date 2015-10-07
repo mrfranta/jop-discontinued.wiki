@@ -6,7 +6,7 @@
 
 ## Structure of the library
 
-<p align="justify">The library is composed from two main parts – a class analyser, objects populator (API) which uses (random) generators. The (random) generators may be considered and third part of this library.</p>
+<p align="justify">The library is composed from two main parts – a class analyser and objects populator (API) which uses (random) generators. The (random) generators may be considered and third part of this library.</p>
 
 <p align="justify">The class analyser is responsible for loading the classes that should be instantiated for the testing and searching for their attributes and the annotations connected to them. The analyser also process the dependencies between the classes, in order to be able to generate references to other objects. As the annotations are compiled into the bytecode, they can be directly accessed by reflection mechanism and there is no need for direct analysis of the source code of the classes.</p>
 
