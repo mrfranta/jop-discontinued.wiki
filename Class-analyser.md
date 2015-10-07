@@ -11,10 +11,8 @@
 
 ## Dependencies within one class
 
-<!--
 <p align="justify">In case of dependency within one class, the ordering of generating operations is straightforward. The analyser is generating values in the following way:</p>
 1. Create a set of all attributes <i>A</i> an empty set <i>N</i>.
 2. Find all primitive attributes (attributes without any dependencies) and generate their value. Remove all such attributes from the set <i>A</i> and add them to the set <i>N</i>.
-3. Search the set <i>N</i> for attributes dependent only on the elements from the set <i>A</i>. Move each such attribute from the set <i>A</i> to the set <i>N</i> and in the same time, generate its value (because it depends only on attributes from the set <i>N</i>, all required values have to already exists).
+3. Search the set <i>A</i> for attributes dependent only on the elements from the set <i>N</i>. Move each such attribute from the set <i>A</i> to the set <i>N</i> and in the same time, generate its value (because it depends only on attributes from the set <i>N</i>, all required values have to already exists).
 4. Repeat step 3 as long as the attributes from the set <i>A</i> are being moved. If no attribute was moved and the set <i>A</i> is not empty, the remaining attributes contains circular dependency and cannot be resolved. In this case, the generating process throws an exception with message which attributes and annotations caused the problem. 
--->
