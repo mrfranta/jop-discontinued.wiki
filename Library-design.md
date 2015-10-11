@@ -10,9 +10,16 @@
 
 <p align="justify">The class analyser is responsible for loading the classes that should be instantiated for the testing and searching for their attributes and the annotations connected to them. The analyser also process the dependencies between the classes, in order to be able to generate references to other objects. As the annotations are compiled into the bytecode, they can be directly accessed by reflection mechanism and there is no need for direct analysis of the source code of the classes.</p>
 
+<!-- Not entirely clear -->
+<p align="justify">Java objects populator allows easily generate large collections of random data and access the annotations that specifies the behaviour of the generators. Most important are methods <tt>generate()</tt> and <tt>generateSingle()</tt>, that are able to provide collections of randomly generate objects. Each method takes as a parameter a class that should be used for generating and overloaded version also takes as parameter the count of the required instances.</p>
+
+<p align="justify">The method <tt>generateSingle()</tt> provides only instances of the passed class, with all references to other classes set on <tt>null</tt>, while method <tt>generate()</tt> will attempt to generate also instances of the referenced classes and thus create a graph structure (without circles).</p>
+
+<!--
 <p align="justify">Java objects populator allows easily generate large collections of random data and access the annotations that specifies the behaviour of the generators. Most important are methods <tt>generate()</tt>, <tt>generateSingle()</tt> and <tt>generateRecusively()</tt>, that are able to provide collections of randomly generate objects. Each method takes as a parameter a class that should be used for generating and overloaded version also takes as parameter the count of the required instances.</p>
 
 <p align="justify">The method <tt>generateSingle()</tt> provides only instances of the passed class, with all references to other classes set on <tt>null</tt>, while method <tt>generate()</tt> will attempt to generate also instances of the referenced classes and thus create a graph structure (without circles). Method <tt>generateRecusively()</tt> is similar to method <tt>generate()</tt> but takes as an additional parameter a maximal depth for recursion of generating. This method allows to graph structure have circles.</p>
+-->
 
 <p align="justify">The third part, (random) generators, is responsible for generating of values according to the rules given in annotations and also for the analysis of the class dependencies, when the references on the other classes should be added as well.</p>
 
