@@ -30,10 +30,13 @@
 <p align="justify">Because of that a lot of <em>Java</em> objects which are used in programs aren't in exact form of <em>JavaBeans</em>, it was decided that this library won't require existence getter and/or setter for each attribute. Also getters and/or setters for attributes may not have public access. In case of constructors will be supported a non-public constructor and constructors with multiple attributes. These functional extensions will be supported by correct annotations.</p>
 
 <p align="justify">For change of access to object field can be used annotation <code>@Access</code> which can have two values:</p>
+
+<p align="justify">
 <ul>
- <li><span style="text-align:justify;"><code>AccessType.FIELD</code> for direct access to fields using reflection.</span></li>
- <li><span style="text-align:justify;"><code>AccessType.PROPERTY</code> for access to fields using getters and setters which may not have public access.</span></li>
+ <li><code>AccessType.FIELD</code> for direct access to fields using reflection.</li>
+ <li><code>AccessType.PROPERTY</code> for access to fields using getters and setters which may not have public access.</li>
 </ul>
+</p>
 
 <p align="justify">In case that <em>Object</em> has multiple constructors, it is possible to prevent ambiguity using annotation <code>@Constructor</code>, which marks the constructor that will be used for construction. For constructor parameters can be used annotations for generating values of fields. If there will be no annotation for any of the constructor parameters, their default value will be used.</p>
 
