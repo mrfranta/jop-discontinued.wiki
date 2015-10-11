@@ -1,4 +1,4 @@
-<p align="justify">Class analyser is responsible for two main tasks – reading annotations in order to set up generators for the primitive attributes and analysing structure of generated classes in order to determine sequence of generating instances, setting up references and generate dependent attributes. While parsing annotations is a simple task, working with dependencies brings several problems.</p>
+<p align="justify">Class analyser is responsible for two main tasks – reading annotations in order to set up generators for the primitive attributes and analysing structure of generated classes in order to determine sequence of generating instances, setting up references and generate dependent attributes (dependency between fields can be reached by annotation <code>@Expression</code>). While parsing annotations is a simple task, working with dependencies brings several problems.</p>
 
 ## Types of dependencies
 
