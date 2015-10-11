@@ -30,9 +30,7 @@
 
 <p align="justify">Also it is possible to assign creation of new instance, by using annotation <code>@NewInstance</code>. In such case, the class that will be used to create new instances have to be supplied (as the reference is usually typed only to the interface), and the reference will be assigned to a new instance of provided class. The class can be provided for example by annotation 
 
-<p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code> and as in previous case, the instance have to be specified. In our current implementation we need that each class that should be looked up this way have to have a long property named ID, that is used to look up the referred instance.  We are now considering using matchers [8] o make this process more generic. The annotation for supplying existing class looks like this:
-@Lookup {class = “Class”,
-         id = 12345}
+<p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code> and as in previous case, the instance have to be specified. This annotation has optional parameter - class for implementation of interface <em>InstanceMatcher</em>. The annotation for supplying existing class (<em>User</em> with <em>id = 12345</em>) can looks like: `@SearchInstance(UserWithId12345Matcher.class)`</p>
 
 <p align="justify">The analyser keeps collections of already created instances of each class, so it can lookup the required instance and assign it to the appropriate reference. It is possible to use this annotation without supplying <em>InstanceMatcher</em>, in such case random instance from the collection will be selected. Unlike the <code>@NewInstance</code> strategy, using of this annotation can lead to the circular dependency. Searching can be used only for classes that were created by <code>@NewInstance</code>  strategy.</p>
 
@@ -55,7 +53,7 @@ Else add class as a node to the dependency graph. Store all annotations in the n
 <p align="justify">When the dependency graph is finished, the creation of instances of all classes starts. The analyser keeps collections of references for each generated class that will be used for the <code>@SearchInstance</code> annotation. The generating is performed using the dependency graph in following way:</p>
 
 <ol>
-  <li><p align="justify">Create an empty set <i>A<sub>i</sub></i> for attributes and empty set <i>S<sub>i</sub></i> for nodes that will require later dependency injection.</p><li>
+  <li><p align="justify">Create an empty set <i>A<sub>i</sub></i> for attributes and empty set <i>S<sub>i</sub></i> for nodes that will require later dependency injection.</p></li>
   <li><p align="justify">Start from the generated class.</p></li>
   <li><p align="justify">Generate an empty instance of class.</p></li>
   <li><p align="justify">Add the instance to an appropriate collection.</p></li> 
