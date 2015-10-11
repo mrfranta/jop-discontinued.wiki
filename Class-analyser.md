@@ -12,7 +12,63 @@
 ## Dependencies within one class
 
 <p align="justify">In case of dependency within one class, the ordering of generating operations is straightforward. The analyser is generating values in the following way:</p>
-1. Create a set of all attributes <i>A</i> an empty set <i>N</i>.
-2. Find all primitive attributes (attributes without any dependencies) and generate their value. Remove all such attributes from the set <i>A</i> and add them to the set <i>N</i>.
-3. Search the set <i>A</i> for attributes dependent only on the elements from the set <i>N</i>. Move each such attribute from the set <i>A</i> to the set <i>N</i> and in the same time, generate its value (because it depends only on attributes from the set <i>N</i>, all required values have to already exists).
-4. Repeat step 3 as long as the attributes from the set <i>A</i> are being moved. If no attribute was moved and the set <i>A</i> is not empty, the remaining attributes contains circular dependency and cannot be resolved. In this case, the generating process throws an exception with message which attributes and annotations caused the problem. 
+
+<ol>
+ <li><p align="justify">Create a set of all attributes <i>A</i> an empty set <i>N</i>.</p></li>
+ <li><p align="justify">Find all primitive attributes (attributes without any dependencies) and generate their value. Remove all such attributes from the set <i>A</i> and add them to the set <i>N</i>.</p></li>
+ <li><p align="justify">Search the set <i>A</i> for attributes dependent only on the elements from the set <i>N</i>. Move each such attribute from the set <i>A</i> to the set <i>N</i> and in the same time, generate its value (because it depends only on attributes from the set <i>N</i>, all required values have to already exists).</p></li>
+ <li><p align="justify">Repeat step 3 as long as the attributes from the set <i>A</i> are being moved. If no attribute was moved and the set <i>A</i> is not empty, the remaining attributes contains circular dependency and cannot be resolved. In this case, the generating process throws an exception with message which attributes and annotations caused the problem.</p></li>
+</ol>
+
+## Annotations for the class dependency
+
+<p align="justify">It is possible to use the annotations in order to control generating of the whole graph of dependent objects. We are using four strategies to do so.</p>
+
+<p align="justify">At first, it is possible to forbid the generating of referred object by using annotation <code>@Ignore</code>. In such case will be the annotated field skipped and no value will be generated for that field. Also the value of the field won't be changed. This is <strong>default strategy</strong> - if the field has no annotation, this strategy will be used.</p>
+
+<p align="justify">Next way how to forbid generating of referred object is by using annotation <code>@NullValue</code>. In such case the reference will be set on <code>null</code> and the dependency will not be created. Also the value of the field will be "replaced". This annotation can be also used for primitive types for whose will be used default value (for example 0 for numeric types).</p>
+
+<p align="justify">Also it is possible to assign creation of new instance, by using annotation <code>@NewInstance</code>. In such case, the class that will be used to create new instances have to be supplied (as the reference is usually typed only to the interface), and the reference will be assigned to a new instance of provided class. The class can be provided for example by annotation 
+
+<p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code> and as in previous case, the instance have to be specified. In our current implementation we need that each class that should be looked up this way have to have a long property named ID, that is used to look up the referred instance.  We are now considering using matchers [8] o make this process more generic. The annotation for supplying existing class looks like this:
+@Lookup {class = “Class”,
+         id = 12345}
+
+<p align="justify">The analyser keeps collections of already created instances of each class, so it can lookup the required instance and assign it to the appropriate reference. It is possible to use this annotation without supplying <em>InstanceMatcher</em>, in such case random instance from the collection will be selected. Unlike the <code>@NewInstance</code> strategy, using of this annotation can lead to the circular dependency. Searching can be used only for classes that were created by <code>@NewInstance</code>  strategy.</p>
+
+## Generating of dependent classes
+
+<p align="justify">When recursive generating is used, the whole process is divided into two steps. At first, all instances are generated and connected via references. In the second step, the dependencies between their primitive attributes are resolved and their values are generated. It is possible that the data objects contains a circular dependency, but unlike the circular dependency between attributes, this can be solved by dependency injection.<!-- As all references are set using appropriate setter methods, the process of setting reference can be postponed.--></p>
+
+<p align="justify">The algorithm for generating instances works as follows:</p>
+
+<ol>
+  <li><p align="justify">Start from the generated class.</p></li>
+  <!-- <li><p align="justify">Load the class annotation.</p></li> -->
+  <li><p align="justify">Check if the class is already in the dependency graph. If it is so, mark this dependency as <code>null</code>.<br />
+Else add class as a node to the dependency graph. Store all annotations in the node.</p></li>
+  <li><p align="justify">Search for all attributes with <code>@NewInstance</code> annotation. Process each such class recursively from the point 2.</p></li>
+</ol>
+
+<p align="justify">This creates a tree of dependencies, with all classes that should be newly generated. Note, that the <code>@NewInstance</code> annotation means, that the new classes are always created, so circular dependency is not allowed in this case. It would lead to an infinite recursion. Instead, when the references are set, such reference is set as <code>null</code>.</p>
+
+<p align="justify">When the dependency graph is finished, the creation of instances of all classes starts. The analyser keeps collections of references for each generated class that will be used for the <code>@SearchInstance</code> annotation. The generating is performed using the dependency graph in following way:</p>
+
+<ol>
+  <li><p align="justify">Create an empty set <i>A<sub>i</sub></i> for attributes and empty set <i>S<sub>i</sub></i> for nodes that will require later dependency injection.</p><li>
+  <li><p align="justify">Start from the generated class.</p></li>
+  <li><p align="justify">Generate an empty instance of class.</p></li>
+  <li><p align="justify">Add the instance to an appropriate collection.</p></li> 
+  <li><p align="justify">Search for all attributes of the class. Add them to the set <i>A<sub>i</sub></i>.</p></li>
+  <li><p align="justify">Search for all attributes with <code>@SearchInstance</code> annotation. Add these nodes to the set <i>S<sub>i</sub></i>.</p></li>
+  <li><p align="justify">Search for all successor in the graph. Generate the empty instance of successors.</p></li>
+  <li><p align="justify">Set up references in the processed instance to the successors’ instances.</p></li>
+  <li><p align="justify">Process each successor recursively from point 4.</p></li>
+</ol>
+
+<p align="justify">Now the <code>@SearchInstance</code> strategy can be processed. <code>@SearchInstance</code> is not creating new instances, so it can work only with instances of classes that were created due to a <code>@NewInstance</code> strategy. As it is not possible to determine which classes will be created without analysing recursively all classes’ definitions, it cannot be processed during the graph generating. Furthermore, the searching requires that the instances of referenced classes already exists.</p>
+
+<p align="justify">As the set <i>S<sub>i</sub></i> was created for each instance, we can use it for the dependency injection instead of new searching of dependency graph. Because the search is performed only over the existing instances, it is sufficient to take each element from this set and look up for the required dependencies, using their properties. If the dependent element is not found, the reference is set to <code>null</code>.</p>
+
+<p align="justify">The last part of the generating process is generating of primitive attributes. They may depend on the other attribute from the same class or on the attributes of the classes directly referenced from the class. We have the information about attributes already stored in the set <i>A<sub>i</sub></i>, so we can use it in the similar way as section <a href="#dependencies-within-one-class">Dependencies within one class</a>. Although the attributes are now scattered over multiple classes, the same algorithm will work for their ordering.</p>
+
