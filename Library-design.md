@@ -35,7 +35,7 @@
  <li><code>AccessType.PROPERTY</code> for access to fields using getters and setters which may not have public access.</li>
 </ul>
 
-<p align="justify">In case that Object has multiple constructors, it is possible to prevent ambiguity using annotation <code>@Constructor</code>, which marks the constructor that will be used for construction. For constructor parameters can be used annotations for generating values of fields. If there will be no annotation for any of the constructor parameters, their default value will be used.</p>
+<p align="justify">In case that <em>Object</em> has multiple constructors, it is possible to prevent ambiguity using annotation <code>@Constructor</code>, which marks the constructor that will be used for construction. For constructor parameters can be used annotations for generating values of fields. If there will be no annotation for any of the constructor parameters, their default value will be used.</p>
 
 <p align="justify">The process of library usage is shown on [Fig. 1]. The library can works with general <em>Java</em> objects, but without annotations, it cannot create data that will resemble the real ones – only to generate data from the whole space of each attribute type. So the first thing testers or programmers have to do is to create appropriate annotation of each attribute they want to randomly generate. Syntax and examples of the specific annotations will be in the next section. Then, when the tests are created, testers can use generating methods and obtain list of the instances that can be used in further testing.</p> 
 
