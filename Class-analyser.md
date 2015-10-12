@@ -32,7 +32,7 @@
 
 <p align="justify">The class can be provided for example by annotation: <code>@RandomClass(value = {“Class1”, “Class2”}, probabilities = {0.5, 0.5})</code>where <em>Class1</em> and <em>Class2</em> are fully qualified names of classes that will be looked up by analyser in the <em>classpath</em> and added to the dependency tree, and the probabilities array that is used as a parameter for the categorical distribution generator. 
 
-<p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code> and as in previous case, the instance have to be specified. This annotation has optional parameter - class for implementation of interface <em>InstanceMatcher</em>. The interface <em>InstanceMatcher</em> has only one method <em>match</em> which returns boolean value whatever the entered object matches to criteria. The annotation for supplying existing class (<em>User</em> with <em>id = 12345</em>) can looks like: <code>@SearchInstance(UserWithId12345Matcher.class)</code>.</p>
+<p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code> and as in previous case, the instance have to be specified. This annotation has optional parameter - class for implementation of interface <em>InstanceMatcher</em>. The interface <em>InstanceMatcher</em> (similar to [1]) has only one method <em>match</em> which returns boolean value whatever the entered object matches to criteria. The annotation for supplying existing class (<em>User</em> with <em>id = 12345</em>) can looks like: <code>@SearchInstance(UserWithId12345Matcher.class)</code>.</p>
 
 <p align="justify">The analyser keeps collections of already created instances of each class, so it can lookup the required instance and assign it to the appropriate reference. It is possible to use this annotation without supplying <em>InstanceMatcher</em>, in such case random instance from the collection will be selected. Unlike the <code>@NewInstance</code> strategy, using of this annotation can lead to the circular dependency. Searching can be used only for classes that were created by <code>@NewInstance</code>  strategy.</p>
 
@@ -72,3 +72,6 @@ Else add class as a node to the dependency graph. Store all annotations in the n
 
 <p align="justify">The last part of the generating process is generating of primitive attributes. They may depend on the other attribute from the same class or on the attributes of the classes directly referenced from the class. We have the information about attributes already stored in the set <i>A<sub>i</sub></i>, so we can use it in the similar way as section <a href="#dependencies-within-one-class">Dependencies within one class</a>. Although the attributes are now scattered over multiple classes, the same algorithm will work for their ordering.</p>
 
+***
+
+[1] _Hamcrest, Hamcrest matchers, [http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/Matchers.html](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/Matchers.html)_
