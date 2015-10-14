@@ -206,7 +206,7 @@ protected int primeNumber;
 protected Double[] array;
 ```
 
-<p align="justify">Annotation for generating collections is similar to <code>@ArrayValue</code>. For generating collections can be used the <code>@CollectionValue</code> annotation which has same parameters like one for arrays. There is only one problem with <em>Sets</em> where the minimal or exact size don't have to be equal to final size of <em>Set</em>. It's prevention of infinite loop in the generating of values. Usage of <code>@ArrayValue</code> annotation then might look like this (generating collection of <em>Strings</em> with exact size 255):</p>
+<p align="justify">Annotation for generating collections is similar to <code>@ArrayValue</code>. For generating collections can be used the <code>@CollectionValue</code> annotation which has same parameters like one for arrays. There is only one problem with <em>Sets</em> where the minimal or exact size don't have to be equal to final size of <em>Set</em>. It's prevention of infinite loop in the generating of values. Usage of <code>@CollectionValue</code> annotation then might look like this (generating collection of <em>Strings</em> with exact size 255):</p>
 
 ```java
 @CollectionValue(
