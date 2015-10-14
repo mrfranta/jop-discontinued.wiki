@@ -86,7 +86,7 @@ public class PrimeNumbersGenerator implements ValueGenerator<PrimeGenerator, Int
   }
 
   public Integer generatePrime(int min, int max) {
-    // custom algoritm
+    // custom algorithm
   }
 
 }
