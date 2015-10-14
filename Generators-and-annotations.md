@@ -138,7 +138,7 @@ protected int primeNumber;
 
 ### Pattern based text generators
 
-<p align="justify">Using arbitrary table itself allows to create markov generators based on patterns, but it is not the most convenient way of doing so. Thus we have created a generator based on regular expressions. This generator is working in similar way as Markov based, but instead of using probability table, it transforms the regular expression to FSM. The transitions again represents the generating of next character to string, but in this time, probability of all characters in each state is equal.The example of annotation follows:</p>
+<p align="justify">Using arbitrary table itself allows to create markov generators based on patterns, but it is not the most convenient way of doing so. Thus we have created a generator based on regular expressions. This generator is working in similar way as Markov based, but instead of using probability table, it transforms the regular expression to FSM. The transitions again represents the generating of next character to string, but in this time, probability of all characters in each state is equal. The example of annotation follows:</p>
 
 ```java
 @StringValue(
@@ -148,9 +148,83 @@ protected int primeNumber;
 
 <p align="justify">This regular expression will generate strings representing numbers lesser than 300. Again, it is possible to limit the number of letters created by such generator, although in this example there is no actual need for that.</p> 
 
+### Categorical generator
+
+<p align="justify">For generating strings can be also used <em>Categorical distribution</em>. The example of annotation follows:</p>
+
+```java
+@StringValue(
+  generator = @StringGenerator(
+    values = {"string1", "string2"},
+    probabilities = {0.3, 0.7}
+  )
+)
+```
+
+## Other generators
+
+<p align="justify">The last group of generators serves to create finished instances of known classes, fill enum, boolean and another attributes. All these generators will be probably based on <em>Categorical distribution</em> that is used to determine which of existing objects will be used.</p>
+
+<p align="justify"><em>Boolean</em> values can be easily obtained, so the annotation for them is very straightforward:</p>
+
+```java
+@BooleanValue(
+  generator = @BooleanGenerator(
+    values = {true, false},
+    probabilities =  {0.1, 0.9}
+  )
+)
+```
+
+<p align="justify"><em>Enum</em> values can be easily obtained, so the annotation for them is also very straightforward:</p>
+
+```java
+@EnumValue(
+  generator = @EnumGenerator(
+    values = {EnumType.CONST_1, EnumType.CONST_2},
+    probabilities = {0.5, 0.5}
+  )
+)
+```
+
+<p align="justify">Generators for another types will be specified later.</p>
+
+## Arrays and collections
+
+<p align="justify">Because of the abundant usage of arrays and collections in objects have been proposed annotations for their generating. For now would be supported only primitive and basic types. In annotations for arrays and collections are used nested annotations for generating values (for example <code>@NumberValue</code>).</p>
+
+<p align="justify">For generating of arrays can be used <code>@ArrayValue</code> annotation which can also contains the parameters for minimal, maximal or exact size of generated array. Usage of <code>@ArrayValue</code> annotation then might look like this (generating array of numbers with size between 10 and 100):</p>
+
+```java
+@ArrayValue(
+  generator = @NumberValue(
+    generator = @GaussianGenerator(mean = 10, variance = 0.5)
+  ),
+  min = 10,
+  max = 100
+)
+protected Double[] array;
+```
+
+<p align="justify">Annotation for generating collections is similar to <code>@ArrayValue</code>. For generating collections can be used the <code>@CollectionValue</code> annotation which has same parameters like one for arrays. There is only one problem with <em>Sets</em> where the minimal or exact size don't have to be equal to final size of <em>Set</em>. It's prevention of infinite loop in the generating of values. Usage of <code>@ArrayValue</code> annotation then might look like this (generating collection of <em>Strings</em> with exact size 255):</p>
+
+```java
+@CollectionValue(
+  generator = @StringValue(
+    generator = @RegularExpression(value = "[^0-9]*[12]?[0-9]{1,2}[^0-9]*", maxLen = 6)
+    target = String.class
+  ),
+  size = 255,
+  target = ArrayList.class
+)
+protected Collection<CharSequence> collection;
+```
+
+<p align="justify">Notice the parameters <code>target</code> in previous example. Those attributes serve for determination of target type (implementation) of fields defined as <em>interface</em>. If the attribute <code>target</code> won't be used, the default type will be used (for example <code>String</code> for interface <code>CharSequence</code>). The list of default implementations will be specified later.</p>
+
 ## Expressions
 
-<p align="justify">As was mentioned in chapter <a href="https://github.com/mrfranta/jop/wiki/Class-analyser">Class analyser</a>, the numerical (and probably all other compatible primitive) attributes can be dependent on each other. In such case, annotation <code>@Expression</code> can be used, in combination with annotation for generating of value. Usage of <code>@Expression</code> annotation then might look like this:</p>
+<p align="justify">As was mentioned in chapter <a href="https://github.com/mrfranta/jop/wiki/Class-analyser">Class analyser</a>, the numerical (and probably all other compatible primitives - it depends on used library for evaluating of expressions) attributes can be dependent on each other. In such case, annotation <code>@Expression</code> can be used, in combination with annotation for generating of value. Usage of <code>@Expression</code> annotation then might look like this:</p>
 
 ```java
 @NumberValue(
@@ -174,7 +248,7 @@ public class Bar extends Foo {
   @NumberValue(
     generator = @GaussianGenerator(mean = 10, variance = 0.5)
   )
-  @ExpressionVariable("bar2");
+  @ExpressionVariable("bar2")
   private int bar;
 
   @NumberValue(
@@ -186,7 +260,6 @@ public class Bar extends Foo {
   @Expression("bar + bar2 + foo") // this is valid, bar is from parent, bar2 is from this class
   private int foo;
 }
-
 ```
 
 ***
