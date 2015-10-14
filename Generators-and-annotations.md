@@ -92,11 +92,6 @@ public class PrimeNumbersGenerator implements ValueGenerator<PrimeGenerator, Int
 }
 ```
 
-<b>Bind generator into factory:</b>
-```java
-bind(PrimeGenerator.class).to(PrimeNumbersGenerator.class);
-```
-
 <b>Usage of custom generator annotation:</b>
 ```java
 @NumberValue(generator = @PrimeGenerator)
