@@ -1,16 +1,14 @@
 <p align="justify">We can divide generators into three main groups – number generators, text generators and other generators. Number generators are responsible for generating any numeric value, integer or float values. Text generators are used for creating strings, according to the rules based on the length, language or structure of the string. Other generators are responsible for generating of several Java objects with specific structure, such as <tt>Boolean</tt>, <tt>Enum</tt> etc.</p>
  
-<p align="justify">Additionally to the generators we also need a tool that is responsible for analysis of the dependencies between generated objects and creating a dependency tree that is used to determine order of object creation and of setting of attributes.</p>
-
 <p align="justify">When there is no annotation assigned to the attribute, the attribute will be ignored (like when the annotation <code>@Ignore</code> is used). In case that some attribute is annotated by <code>@NullValue</code> the default (for primitive types) or <code>null</code> value will be set.</code></p>
 
 ## Number generators
 
-<p align="justify"><em>Java</em> have a capability for generating random numbers, however it contains only a limited number of generators for different probabilistic distributions. We will probably use library <em>Uncommons Maths</em> [1] that is available under <em>Apache Software Licence v. 2.0</em> and that provides among others a set of random number generators.</p>
+<p align="justify"><em>Java</em> have a capability for generating random numbers, however it contains only a limited number of generators for different probabilistic distributions. We will probably use library <em>Uncommons Maths</em> [1] which is available under <em>Apache Software Licence v. 2.0</em> and that provides among others a set of random number generators.</p>
 
-<p align="justify">The tool so far supports <em>normal (Gaussian) distribution</em>, <em>uniform distribution</em>, <em>categorical distribution</em>, <em>binomial distribution</em>, <em>Poisson distribution</em> and <em>exponential distribution</em>.</p>
+<p align="justify">The tool so far supports <em><a href="https://en.wikipedia.org/wiki/Normal_distribution">Normal (Gaussian) distribution</a></em>, <em>Uniform distribution</em>, <em><a href="https://en.wikipedia.org/wiki/Categorical_distribution">Categorical distribution</a></em>, <em><a href="https://en.wikipedia.org/wiki/Binomial_distribution">Binomial distribution</a></em>, <em><a href="https://en.wikipedia.org/wiki/Poisson_distribution">Poisson distribution</a></em> and <em><a href="https://en.wikipedia.org/wiki/Exponential_distribution">Exponential distribution</a></em>.</p>
  
-<p align="justify">For assigning a number generator to an attribute, a <code>@RandomNumber</code> annotation is used. The annotation allows to set the generator, its parameters, minimal and maximal values (the values generated out of this range are automatically cropped and new value is calculated, so this settings modifies the resulting probability distribution). Both continuous and discrete generators can be used for each data type. The generator is using following rules:</p>
+<p align="justify">For assigning a number generator to an attribute, a <code>@NumberValue</code> annotation is used. The annotation allows to set the generator, its parameters, minimal and maximal values (the values generated out of this range are automatically cropped and new value is calculated, so this settings modifies the resulting probability distribution). Both continuous and discrete generators can be used for each data type. The generator is using following rules:</p>
 
 <ul>
  <li><p align="justify">If the value is out of range for the attribute data type, new values are generated as long as suitable value appears (it will be cropped).</p></li>
@@ -19,17 +17,88 @@
 
 <p align="justify">The annotation may look like this:</p>
 
-<p><code>
-@RandomNumber(distribution = DistributionType.GAUSS, params = {10, 0.5}, min = 5, max = 15)
-</code></p>
+```java
+@NumberValue(
+    generator = @GaussianGenerator(mean = 10, variance = 0.5),
+    min = 5, 
+    max = 15
+)
+```
 
-<p align="justify">where attribute <code>params</code> containts parameters for random generator distribution. The parameters can be more complicated like in case of generator with categorical distribution:</p>
+<p align="justify">where for generating of number values will be used Random generator with <em>Normal (Gaussian) distribution</em> with specified <em>mean</em> and <em>variance</em>. The reason of nested annotation is simple - each generator can have different number and types of parameters. Because of that was very difficult unification of annotation for generating number values (this problem occurred also for other data types).</p>
 
-<p><code>
-@RandomNumber(distribution = DistributionType.CATEGORICAL, params = {1, 0.2, 2, 0.5, 3, 0.3})
-</code></p>
+<p align="justify">In first concept of <code>@NumberValue</code> annotation was suggested this format:</p>
+
+```java
+@NumberValue(
+    generator = NumberGeneratorType.GAUSS, 
+    params = {10, 0.5}, 
+    min = 5, 
+    max = 15
+) 
+```
+
+<p align="justify">It doesn't look too complex - attribute <code>params</code> containts parameters for random generator distribution. There could be documentation of parameters for each distribution but in case of categorical distribution the parameters were more complicated:</p> 
+
+```java
+@NumberValue(
+    generator = NumberGeneratorType.CATEGORICAL, 
+    params = {1, 0.2, 2, 0.5, 3, 0.3}, 
+    min = 5, 
+    max = 15
+) 
+```
 
 <p align="justify">where <code>params</code> of the distribution are formed by pairs. First value of pair is reserved for value and second value is reserved for its probability. To ensure that the sum of probabilities will be always 1, the values are automatically normalized. The confusing format of parameters is caused by unsupported multidimensional arrays in annotations.</p>
+
+<p align="justify">The annotation for number value generated by generator using <em>Categorical distribution</em> can look like:</p>
+
+```java
+@NumberValue(
+    generator = @CategoricalGenerator(values = {1, 2, 3}, probabilities = {0.2, 0.5, 0.3}), 
+    min = 5, 
+    max = 15
+) 
+```
+
+<p align="justify">Usage of nested annotation for generator of number values also provides simple support of custom generators. In case that the user of this library needs some special (or customized) number generator, there is very simple way how to achieve it. It has to be created annotation for new generator:</p>
+
+```java
+@Target(value = {}) // Only if it should serve as nested annotation
+@Retention(RetentionPolicy.RUNTIME)
+public @interface PrimeGenerator {
+    int min() default 2; // first prime number
+    int max() default Integer.MAX_VALUE; // last prime number
+}
+```
+
+<p align="justify">After that have to be implemented generator which will be used for generating number values and binded into generators factory. After that can be new generator used. Next examples are only concept of final solution:</p>
+
+<b>Implementation of generator for prime numbers:</b>
+```java
+public class PrimeNumbersGenerator implements ValueGenerator<PrimeGenerator, Integer> {
+
+  public Integer generateValue(PrimeGenerator params) {
+    return generatePrime(params.min(), params.max());
+  }
+
+  public Integer generatePrime(int min, int max) {
+    // custom algoritm
+  }
+
+}
+```
+
+<b>Bind generator into factory:</b>
+```java
+bind(PrimeGenerator.class).to(PrimeNumbersGenerator.class);
+```
+
+<b>Usage of custom generator annotation:</b>
+```java
+@NumberValue(generator = @PrimeGenerator)
+protected int primeNumber;
+```
 
 ## Text generators
 
@@ -74,6 +143,8 @@
 </code></p>
 
 <p align="justify">This regular expression will generate strings representing numbers lesser than 300. Again, it is possible to limit the number of letters created by such generator, although in this example there is no actual need for that.</p> 
+
+<p align="justify">Additionally to the generators we also need a tool that is responsible for analysis of the dependencies between generated objects and creating a dependency tree that is used to determine order of object creation and of setting of attributes.</p>
 
 ***
 
