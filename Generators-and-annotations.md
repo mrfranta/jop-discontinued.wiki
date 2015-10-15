@@ -154,7 +154,7 @@ protected int primeNumber;
 
 ```java
 @StringValue(
-  generator = @StringGenerator(
+  generator = @RandomStringGenerator(
     values = {"string1", "string2"},
     probabilities = {0.3, 0.7}
   )
@@ -169,7 +169,7 @@ protected int primeNumber;
 
 ```java
 @BooleanValue(
-  generator = @BooleanGenerator(
+  generator = @RandomBooleanGenerator(
     values = {true, false},
     probabilities =  {0.1, 0.9}
   )
@@ -180,7 +180,7 @@ protected int primeNumber;
 
 ```java
 @EnumValue(
-  generator = @EnumGenerator(
+  generator = @RandomEnumGenerator(
     values = {EnumType.CONST_1, EnumType.CONST_2},
     probabilities = {0.5, 0.5}
   )
