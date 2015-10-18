@@ -26,7 +26,7 @@
 
 <p align="justify">At first, it is possible to forbid the generating of referred object by using annotation <code>@Ignore</code>. In such case will be the annotated field skipped and no value will be generated for that field. Also the value of the field won't be changed. This is <strong>default strategy</strong> - if the field has no annotation, this strategy will be used.</p>
 
-<p align="justify">Next way how to forbid generating of referred object is by using annotation <code>@NullValue</code>. In such case the reference will be set on <code>null</code> and the dependency will not be created. Also the value of the field will be "replaced". This annotation can be also used for primitive types for whose will be used default value (for example 0 for numeric types).</p>
+<p align="justify">Next way how to forbid generating of referred object is by using annotation <code>@NullValue</code>. In such case the reference will be set on <code>null</code> and the dependency will not be created. Also the value of the field will be "replaced". This annotation can be also used for primitive types for which will be used default value (for example 0 for numeric types).</p>
 
 <p align="justify">Also it is possible to assign creation of new instance, by using annotation <code>@NewInstance</code>. In such case, the class that will be used to create new instances have to be supplied (as the reference is usually typed only to the interface), and the reference will be assigned to a new instance of provided class.</p>
 
