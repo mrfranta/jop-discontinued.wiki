@@ -1,0 +1,263 @@
+\documentclass{thesis} % document style
+\usepackage[utf8]{inputenc} % document in UTF-8
+\usepackage[czech]{babel} % czech language
+\usepackage{ae} % package for european fonts
+\usepackage{amsmath} % needed for its \numberwithin command
+\usepackage{array} % for new column types
+\usepackage[labelfont=bf]{caption} % bold captions
+\usepackage{color} % support for colors
+\usepackage[usenames,dvipsnames]{xcolor} % support for more colors
+\usepackage{enumitem} % support for lists
+\usepackage{fancyhdr} % style of document
+\usepackage{float} % floating support
+\usepackage{listings} % support for listings (source code)
+\usepackage{hyperref} % hyperref support
+\usepackage{lmodern} % support for ascents
+\usepackage[final]{pdfpages} % support for inport of PDF files
+\usepackage{tabularx} % support for tables
+%Graphicx package
+\ifx\pdfoutput\undefined
+	% we are running LaTeX, not pdflatex
+	\usepackage{graphicx}
+\else
+	% we are running pdflatex, so convert .eps files to .pdf
+	\usepackage{graphicx}
+	\usepackage{epstopdf}
+\fi
+
+\def \DocAuthor{Michal Dékány}
+\def \DocTitle{Generování testovacích dat z anotací}
+\def \DocSubject{Diplomová práce}
+\def \DocKeywords{}
+\def \DocKeywordsAscii{}
+
+% PDF setup
+% Czech language ascents support
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\makeatletter
+\@ifpackageloaded{hyperref}
+{% if the package was loaded:
+	\hypersetup{
+		%bookmarks=true,			% show bookmarks bar?
+		unicode=true,				% non-Latin characters in Acrobat’s bookmarks
+		%pdftoolbar=true, 			% show Acrobat’s toolbar?
+		%pdfmenubar=true, 			% show Acrobat’s menu?
+		%pdffitwindow=false, 		% window fit to page when opened
+		%pdfstartview={FitH},	 	% fits the width of the page to the window
+		pdftitle={\DocTitle},			% title
+		pdfauthor={\DocAuthor},		% author
+		pdfsubject={\DocSubject}, 		% subject of the document
+		%pdfcreator={Creator},   		% creator of the document
+		%pdfproducer={Producer}, 	% producer of the document
+		pdfkeywords={\DocKeywords},	% list of keywords
+		%pdfnewwindow=true, 		% links in new window
+		pdfborder={0 0 0},
+		%colorlinks=false, 			% false: boxed links; true: colored links
+		%linkcolor=red, 				% color of internal links (change box color with linkbordercolor)
+		%citecolor=green, 			% color of links to bibliography
+		%filecolor=magenta, 			% color of file links
+		%urlcolor=cyan 				% color of external links
+	}%
+}
+{%else:
+	\pdfinfo{
+		/Author	(\DocAuthor)
+		/Title		(\DocTitle)
+		/Subject	(\DocSubject)
+		/Keywords	(\DocKeywordsAscii)
+	}%
+}
+\makeatother
+
+% Declare graphics extensions for images in specific directory
+\graphicspath{{./images/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+
+% Table columns with specific width
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+% Examples enviroment
+\newcommand{\examplename}{Příklad}
+\newcounter{examples}[chapter]
+\setcounter{examples}{0}
+\newenvironment{example}{%
+	\par\mediumskip%
+	\refstepcounter{examples}%
+	\makebox[3cm][l]{\textbf{\examplename~\arabic{chapter}.\arabic{examples}:}}%
+}{\medskip}
+\numberwithin{examples}{chapter}
+
+% Definitions for listings
+\renewcommand\lstlistingname{Zdrojový kód}
+\renewcommand\lstlistlistingname{Zdrojové kódy}
+
+\lstset{
+	basicstyle=\footnotesize\ttfamily,
+	identifierstyle=\color{black},
+	keywordstyle=\color{black}\bfseries,
+	commentstyle=\color{gray},
+	tabsize=4,
+	showstringspaces=false, 
+	breaklines=true,
+	breakatwhitespace=true,
+	inputencoding=utf8,
+	extendedchars=true,
+	captionpos=b,
+}
+
+\lstdefinestyle{xml_indoc}{
+	language=XML,
+	frame=single,
+}
+
+\lstdefinestyle{xml}{
+	language=XML,
+}
+
+\lstdefinestyle{java_indoc}{
+	language=Java,
+	frame=single,
+}
+
+\lstdefinestyle{java}{
+	language=Java,
+}
+
+% Include source code file
+\newcommand{\includecode}[4]{%
+	\lstinputlisting[caption=#2, label=#3, style=#4]{./sources/#1}
+}
+
+% Same as \uv{[1]}
+\newcommand{\textqu}[1]{\quotedblbase #1\textquotedblleft}
+% Horizontal line
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+% Asymtotic notation
+\newcommand{\bigO}[1]{\textit{O}($#1$)}
+%\newcommand{\bigO}[1]{$\mathcal{O}(#1)$}
+
+% Command for medium skip without indentation
+\newcommand{\mediumskip}{\medskip\noindent}
+
+% Reference to figure
+\newcommand{\seefigure}[1]{(viz \MakeLowercase{\figurename}~\ref{#1})}
+% Reference to listing
+\newcommand{\seelisting}[1]{(viz \MakeLowercase{\lstlistingname}~\ref{#1})}
+% Reference to example
+\newcommand{\seeexample}[1]{(viz \MakeLowercase{\examplename}~\ref{#1})}
+% Reference to section
+\newcommand{\seesection}[1]{(viz kapitola~\ref{#1})}
+% Reference to section and section page
+\newcommand{\seeseconpage}[1]{(viz kapitola~\ref{#1} na stránce~\pageref{#1})}
+
+% Table of methods
+\newenvironment{methods}{%
+	\table[!ht]%
+	\tabularx{\textwidth}{>{\raggedleft}b{3.25cm} X }%
+}{%
+	\endtabularx%
+	\endtable%
+}
+
+% Start of document properties for document style 
+\author{\DocAuthor}
+\title{}
+\titlet{\DocTitle}
+\titlett{}
+\university{Západočeská univerzita v~Plzni}
+\faculty{Fakulta aplikovaných věd}
+\department{Katedra informatiky a výpočetní techniky}
+\subject{\DocSubject}
+\town{Plzeň}
+% End
+
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+	\pagestyle{fancy}
+	\renewcommand{\chaptermark}[1]{\markboth{\textit{#1}}{}}
+	\renewcommand{\sectionmark}[1]{\markright{\textit{#1}}{}}
+	\cfoot{\thepage}
+	\lhead{\leftmark}
+	\rhead{\rightmark}
+	\setlength{\headheight}{15pt}
+
+	\maketitle
+	
+	\chapter*{Prohlášení}
+	\label{chap:affidavit}
+	\thispagestyle{empty}
+	Prohlašuji, že jsem diplomovou práci vypracoval samostatně a výhradně s~použitím citovaných pramenů.
+	\vskip 1.5em
+	V Plzni dne \today
+	\vskip 0.7em
+	\hskip 9cm \DocAuthor
+	
+	\chapter*{Abstrakt}
+	\label{chap:abstract_cz}
+	\begingroup
+		\let\clearpage\relax
+		\thispagestyle{empty}
+
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent fermentum ultricies erat accumsan porta. Aliquam bibendum magna arcu, nec porta sem condimentum vitae. In consectetur pellentesque arcu, vitae posuere leo gravida ut. Pellentesque interdum placerat orci, id eleifend elit luctus ac. Mauris porta sollicitudin vehicula. Vestibulum facilisis ornare mauris et tincidunt. Aenean sed diam enim. Phasellus vitae efficitur mi. Duis vel sem eget neque suscipit sodales. Nunc in viverra nibh. Etiam at sollicitudin orci. Sed urna mi, hendrerit blandit fermentum vel, pellentesque vitae magna. 
+	
+		\chapter*{Abstract}
+		\label{chap:abstract}
+		\thispagestyle{empty}
+
+		Aliquam quis consectetur mauris, ac lobortis neque. Mauris sit amet urna et lacus porttitor malesuada. Mauris placerat imperdiet diam, vel molestie tortor finibus vitae. Nam sodales hendrerit ex nec vestibulum. Maecenas quis purus felis. Ut semper orci at lacinia ultricies. Etiam blandit dapibus consequat. Nulla quis tincidunt tellus. Etiam a diam nec mauris rutrum ullamcorper sed id ex. Ut enim leo, posuere a odio eu, pharetra volutpat orci. Suspendisse potenti. Duis blandit scelerisque justo. Ut dolor ante, cursus sit amet quam ut, rutrum congue tellus. Vestibulum felis nulla, bibendum vitae porttitor at, porttitor condimentum quam. 
+
+	\endgroup
+	
+	\chapter*{Poděkování}
+	\label{chap:acknowledgment}
+	\thispagestyle{empty}
+
+	Donec ex neque, varius mattis vehicula quis, dictum sed sapien. Maecenas vulputate tempor nibh, vitae lacinia ligula viverra et. Curabitur pulvinar vehicula nunc ac lobortis. Phasellus blandit tellus eu ex convallis, vel faucibus nunc malesuada. Cras aliquam vehicula quam quis fermentum. Donec lacinia, dolor vitae varius hendrerit, dui purus ultricies neque, et faucibus augue dolor eget urna. Vestibulum id vulputate quam. In hac habitasse platea dictumst. Vivamus a ante molestie, convallis quam in, placerat ante. In volutpat vitae eros vel tincidunt. Vivamus a accumsan enim, ultricies tempor quam. Integer sit amet dignissim augue. Sed ipsum eros, placerat a odio a, euismod congue est. 
+	
+	\pagestyle{empty}
+	\tableofcontents
+	
+	\pagestyle{fancy}
+	\renewcommand{\chaptermark}[1]{\markboth{\textit{#1}}{}}
+	\renewcommand{\sectionmark}[1]{\markright{\textit{#1}}{}}
+	\cfoot{\thepage}
+	\lhead{\leftmark}
+	\rhead{\rightmark}
+	\parskip 1em
+
+	\chapter{Úvod}
+	\label{chap:introduction}
+
+	In aliquam nisl nec nisl sodales mollis posuere at orci. Donec quis lorem quis ligula mattis ultricies. Vestibulum condimentum sit amet nibh id vestibulum. Donec nibh dui, egestas dapibus magna non, mollis aliquam urna. Nunc id consequat nisi. Vestibulum iaculis turpis ut magna lobortis auctor. Integer nec erat massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec et tellus nulla. Quisque augue justo, scelerisque in vestibulum congue, semper ut nunc. 
+
+	\chapter{Závěr}
+	\label{chap:conclusion}	
+	
+	Quisque iaculis mollis faucibus. Nullam vulputate pellentesque orci eget rutrum. Vestibulum a lacus a eros dapibus tincidunt. Aliquam erat volutpat. Praesent at congue nibh. Fusce tempus mi a elit luctus, vel mattis leo consequat. Morbi ultricies molestie dui ac euismod. Mauris molestie, enim in dapibus gravida, enim magna ullamcorper lectus, eget eleifend libero magna quis ante. Cras vitae elit lacus. Sed eu dolor et metus tempor vehicula eu eu nulla. Quisque felis ligula, porta non dignissim interdum, congue sed nunc. Nunc tempus eu arcu quis pretium. Cras in pulvinar mi, nec consectetur mi. Sed non consequat diam. 
+
+	\chapter*{Seznam zkratek}
+	\label{chap:abbreviations}
+	\pagestyle{plain}
+	
+	%\addcontentsline{toc}{chapter}{Seznam zkratek}
+
+	\bibliographystyle{csplainnat}
+	\bibliography{thesis}
+	\addcontentsline{toc}{chapter}{Literatura}
+
+	\appendix
+
+	\pagestyle{fancy}
+	\chapter{Příloha}
+	\label{chap:attachmentl}
+
+	Pellentesque ac magna quis ante tempus rutrum. Proin vitae orci lacus. Donec consequat nibh ultricies mi elementum, ut molestie nulla porta. Aenean dapibus accumsan mauris a finibus. Maecenas sit amet rhoncus mi. Duis finibus est at tincidunt mattis. Praesent suscipit nunc et nisi auctor egestas. Ut scelerisque pretium tempor. Aliquam sit amet malesuada nulla. Ut placerat euismod neque at molestie. Praesent at mattis lacus. 
+
+\end{document}
