@@ -94,18 +94,24 @@ public class RandomAnimalClassProvider implements ClassProvider<RandomAnimalClas
 }
 ```
 
-<b>Annotation usage:</b>
+<b>Annotation usage</b>
 ```java
 @NewInstance
 @RandomAnimalClass(cuteness = 0.75)
 public Animal pet; // the instance of Cat will be set
 ```
 
-### Strategy _Search_
+### Strategy _SearchInstance_
 
-<p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code> and as in previous case, the instance have to be specified. This annotation has optional parameter - class for implementation of interface <em>InstanceMatcher</em>. The interface <em>InstanceMatcher</em> has only one method <em>match</em> which returns boolean value whatever the entered object matches to criteria. For matching instances can be used library (or principles from library) <em>Hamcrest matchers</em> [1]. The annotation for supplying existing class (<em>User</em> with <em>id = 12345</em>) can looks like: <code>@SearchInstance(UserWithId12345Matcher.class)</code>.</p>
+<p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code>. Like as in previous case, this annotation can be combined with another annotation which specifies rules for searching of wanted instance:</p>
+<ul>
+ <li><p align="justify"><code>@CustomInstanceMatcher(UserWithId12345Matcher.class)</code> which uses given implementation of <em>InstanceMatcher</em> interface (has only one method <em>matches</em> returning boolean value whatever the entered object matches to criteria) for searching of existing class (<em>User</em> with <em>id = 12345</em>).</li>
+ <li><p align="justify"><em>Custom annotation</em> which has to annotated by helper annotation <code>@InstanceMatcher</code>. This annotation has to be binded in relevant factory (<code>InstanceMatcherFactory</code>) to implementation of a <code>InstanceMatcher</code> interface (analoguously to example in <a href="https://github.com/mrfranta/jop/wiki/Class-analyser#strategy-newinstance"><i>NewInstance</i> strategy</a>).</p></li>
+</ul>
 
-<p align="justify">The analyser keeps collections of already created instances of each class, so it can lookup the required instance and assign it to the appropriate reference. It is possible to use this annotation without supplying <em>InstanceMatcher</em>, in such case random instance from the collection will be selected. Unlike the <code>@NewInstance</code> strategy, using of this annotation can lead to the circular dependency. Searching can be used only for classes that were created by <code>@NewInstance</code>  strategy.</p>
+<p align="justify">For matching instances can be used library (or principles from library) <em>Hamcrest matchers</em> [1].</p>
+
+<p align="justify">The analyser keeps collections of already created instances of each class, so it can lookup the required instance and assign it to the appropriate reference. It is possible to use this annotation without supplying <em>InstanceMatcher</em>, in such case random instance from the collection will be selected. Unlike the <i>NewInstance</i> strategy, using of this annotation can lead to the circular dependency. Searching can be used only for classes that were created by <i>NewInstance</i>  strategy.</p>
 
 ## Generating of dependent classes
 
@@ -121,9 +127,9 @@ Else add class as a node to the dependency graph. Store all annotations in the n
   <li><p align="justify">Search for all attributes with <code>@NewInstance</code> annotation. Process each such class recursively from the point 2.</p></li>
 </ol>
 
-<p align="justify">This creates a tree of dependencies, with all classes that should be newly generated. Note, that the <code>@NewInstance</code> annotation means, that the new classes are always created, so circular dependency is not allowed in this case. It would lead to an infinite recursion. Instead, when the references are set, such reference is set as <code>null</code>.</p>
+<p align="justify">This creates a tree of dependencies, with all classes that should be newly generated. Note, that the <i>NewInstance</i> strategy means, that the new classes are always created, so circular dependency is not allowed in this case. It would lead to an infinite recursion. Instead, when the references are set, such reference is set as <code>null</code>.</p>
 
-<p align="justify">When the dependency graph is finished, the creation of instances of all classes starts. The analyser keeps collections of references for each generated class that will be used for the <code>@SearchInstance</code> annotation. The generating is performed using the dependency graph in following way:</p>
+<p align="justify">When the dependency graph is finished, the creation of instances of all classes starts. The analyser keeps collections of references for each generated class that will be used for the <i>SearchInstance</i> strategy. The generating is performed using the dependency graph in following way:</p>
 
 <ol>
   <li><p align="justify">Create an empty set <i>A<sub>i</sub></i> for attributes and empty set <i>S<sub>i</sub></i> for nodes that will require later dependency injection.</p></li>
@@ -137,7 +143,7 @@ Else add class as a node to the dependency graph. Store all annotations in the n
   <li><p align="justify">Process each successor recursively from point 4.</p></li>
 </ol>
 
-<p align="justify">Now the <code>@SearchInstance</code> strategy can be processed. <code>@SearchInstance</code> is not creating new instances, so it can work only with instances of classes that were created due to a <code>@NewInstance</code> strategy. As it is not possible to determine which classes will be created without analysing recursively all classes’ definitions, it cannot be processed during the graph generating. Furthermore, the searching requires that the instances of referenced classes already exists.</p>
+<p align="justify">Now the <i>SearchInstance</i> strategy can be processed. <i>SearchInstance</i> is not creating new instances, so it can work only with instances of classes that were created due to a <i>NewInstance</i> strategy. As it is not possible to determine which classes will be created without analysing recursively all classes’ definitions, it cannot be processed during the graph generating. Furthermore, the searching requires that the instances of referenced classes already exists.</p>
 
 <p align="justify">As the set <i>S<sub>i</sub></i> was created for each instance, we can use it for the dependency injection instead of new searching of dependency graph. Because the search is performed only over the existing instances, it is sufficient to take each element from this set and look up for the required dependencies, using their properties. If the dependent element is not found, the reference is set to <code>null</code>.</p>
 
