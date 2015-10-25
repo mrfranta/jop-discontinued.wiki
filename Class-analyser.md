@@ -24,13 +24,84 @@
 
 <p align="justify">It is possible to use the annotations in order to control generating of the whole graph of dependent objects. We are using four strategies to do so.</p>
 
-<p align="justify">At first, it is possible to forbid the generating of referred object by using annotation <code>@Ignore</code>. In such case will be the annotated field skipped and no value will be generated for that field. Also the value of the field won't be changed. This is <strong>default strategy</strong> - if the field has no annotation, this strategy will be used.</p>
+### Strategy _Ignore_
 
-<p align="justify">Next way how to forbid generating of referred object is by using annotation <code>@NullValue</code>. In such case the reference will be set on <code>null</code> and the dependency will not be created. Also the value of the field will be "replaced". This annotation can be also used for primitive types for which will be used default value (for example 0 for numeric types).</p>
+<p align="justify">At first, it is possible to forbid the generating of referred object by using annotation <code>@Ignore</code>. In such case will be the annotated field skipped and no value will be generated for that field. Also the value of the field won't be changed. This is <strong>default strategy</strong> - if the field has no annotation, this strategy will be used. An example of an annotation usage:</p>
 
-<p align="justify">Also it is possible to assign creation of new instance, by using annotation <code>@NewInstance</code>. In such case, the class that will be used to create new instances have to be supplied (as the reference is usually typed only to the interface), and the reference will be assigned to a new instance of provided class.</p>
+```java
+@Ignore
+public Animal animal; // the value will be null
+@Ignore
+public Animal cat = new Cat(); // the value won't be changed
+public Animal dog = new Dog(); // the value won't be also changed
+```
 
-<p align="justify">The class can be provided for example by annotation: <code>@RandomClass(value = {“Class1”, “Class2”}, probabilities = {0.5, 0.5})</code>where <em>Class1</em> and <em>Class2</em> are fully qualified names of classes that will be looked up by analyser in the <em>classpath</em> and added to the dependency tree, and the probabilities array that is used as a parameter for the categorical distribution generator. 
+### Strategy _NullValue_
+
+<p align="justify">Next way how to forbid generating of referred object is by using annotation <code>@NullValue</code>. In such case the reference will be set on <code>null</code> and the dependency will not be created. Also the value of the field will be "replaced". This annotation can be also used for primitive types for which will be used default value (for example 0 for numeric types). An example of an annotation usage:</p>
+
+```java
+@NullValue
+public Animal animal; // the value will be null
+@NullValue
+public Animal cat = new Cat(); // the value will be changed to null
+@NullValue
+public int animalsCount = 10; // the value will be changed to 0 (default value)
+```
+
+### Strategy _NewInstance_
+
+<p align="justify">It's also possible to assign creation of new instance, by using annotation <code>@NewInstance</code>. In such case, the class that will be used to create new instances have to be supplied (as the reference is usually typed only to the interface), and the reference will be assigned to a new instance of provided class.</p>
+
+<p align="justify">The way how to provide the target class is usage of additional annotation:</p>
+<ul>
+ <li><p align="justify"><code>@TargetClass(Cat.class)</code> which will use the <i>Cat</i> class for new instance.</p></li>
+ <li><p align="justify"><code>@TargetClassForName("domain.Cat")</code> which will use the <i>domain.Cat</i> class with fully qualified name for new instance.</p></li>
+ <li><p align="justify"><code>@RandomClass(value = {Cat.class, Dog.class}, probabilities = {0.5, 0.5})</code> where <em>Cat</em> and <em>Dog</em> are classes from <em>classpath</em> which can be used for new instance, and the probabilities array that is used as a parameter for the categorical distribution generator.</p></li>
+ <li><p align="justify"><code>@RandomClassForName(value = {"domain.Cat", "domain.Dog"}, probabilities = {0.5, 0.5})</code> which is very similar to first one. Only change is in list of classes where <em>domain.Cat</em> and <em>domain.Dog</em> are fully qualified names of classes that will be looked up by analyser in the <em>classpath</em>.</p></li>
+ <li><p align="justify"><code>@CustomClassProvider(RandomPersonClassProvider.class)</code> which uses given implementation of <em>ClassProvider</em> interface for getting of target class for new instance.</p></li>
+ <li><p align="justify"><em>Custom annotation</em> which has to annotated by helper annotation <code>@ClassProvider</code>. This annotation has to be binded in relevant factory (<code>ClassProviderFactory</code>) to implementation of a <code>ClassProvider</code> interface.</p></li>
+</ul>
+
+<p align="justify">Example of custom annotation usage:</p>
+
+<b>Annotation</b>
+```java
+// Animal.class isn't required parameter, it helps
+// analyzer to detect incorrect annotating
+@ClassProvider(Animal.class)
+@Target(ElementType.FIELD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface RandomAnimalClass {
+  public double cuteness();
+}
+```
+
+<b>Implementation of <em>ClassProvider</em> interface</b>
+```java
+public class RandomAnimalClassProvider implements ClassProvider<RandomAnimalClass> {
+  public Class<?> get(RandomAnimalClass params) {
+    if (params.cuteness() >= 0.75) {
+      return Cat.class;
+    }
+    else if (params.cuteness() >= 0.25) {
+      return Dog.class;
+    }
+    else {
+      return Rat.class;
+    }
+  }
+}
+```
+
+<b>Annotation usage:</b>
+```java
+@NewInstance
+@RandomAnimalClass(cuteness = 0.75)
+public Animal pet; // the instance of Cat will be set
+```
+
+### Strategy _Search_
 
 <p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code> and as in previous case, the instance have to be specified. This annotation has optional parameter - class for implementation of interface <em>InstanceMatcher</em>. The interface <em>InstanceMatcher</em> has only one method <em>match</em> which returns boolean value whatever the entered object matches to criteria. For matching instances can be used library (or principles from library) <em>Hamcrest matchers</em> [1]. The annotation for supplying existing class (<em>User</em> with <em>id = 12345</em>) can looks like: <code>@SearchInstance(UserWithId12345Matcher.class)</code>.</p>
 
