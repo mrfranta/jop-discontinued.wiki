@@ -69,7 +69,7 @@ public int animalsCount = 10; // the value will be changed to 0 (default value)
 ```java
 // Animal.class isn't required parameter, it helps
 // analyzer to detect incorrect annotating
-@ClassProvider(Animal.class)
+@ClassProviderAnnotation(Animal.class)
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface RandomAnimalClass {
@@ -106,7 +106,7 @@ public Animal pet; // the instance of Cat will be set
 <p align="justify">The last case is using of already existing instance. In such case, the annotation is <code>@SearchInstance</code>. Like as in previous case, this annotation can be combined with another annotation which specifies rules for searching of wanted instance:</p>
 <ul>
  <li><p align="justify"><code>@CustomInstanceMatcher(UserWithId12345Matcher.class)</code> which uses given implementation of <em>InstanceMatcher</em> interface (has only one method <em>matches</em> returning boolean value whatever the entered object matches to criteria) for searching of existing class (<em>User</em> with <em>id = 12345</em>).</li>
- <li><p align="justify"><em>Custom annotation</em> which has to annotated by helper annotation <code>@InstanceMatcher</code>. This annotation has to be binded in relevant factory (<code>InstanceMatcherFactory</code>) to implementation of a <code>InstanceMatcher</code> interface (analoguously to example in <a href="https://github.com/mrfranta/jop/wiki/Class-analyser#strategy-newinstance"><i>NewInstance</i> strategy</a>).</p></li>
+ <li><p align="justify"><em>Custom annotation</em> which has to annotated by helper annotation <code>@InstanceMatcherAnnotation</code>. This annotation has to be binded in relevant factory (<code>InstanceMatcherFactory</code>) to implementation of a <code>InstanceMatcher</code> interface (analoguously to example in <a href="https://github.com/mrfranta/jop/wiki/Class-analyser#strategy-newinstance"><i>NewInstance</i> strategy</a>).</p></li>
 </ul>
 
 <p align="justify">For matching instances can be used library (or principles from library) <em>Hamcrest matchers</em> [1].</p>
