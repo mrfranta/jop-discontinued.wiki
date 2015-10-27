@@ -1,9 +1,8 @@
 <p align="justify">As was mentioned in chapter <a href="https://github.com/mrfranta/jop/wiki/Class-analyser">Class analyser</a>, the numerical (and probably all other compatible primitives - it depends on used library for evaluating of expressions) attributes can be dependent on each other. In such case, annotation <code>@Expression</code> can be used, in combination with annotation for generating of value. Usage of <code>@Expression</code> annotation then might look like this:</p>
 
 ```java
-@NumberValue(
-  generator = @GaussianGenerator(mean = 10, variance = 0.5)
-)
+@NumberValue
+@GaussianGenerator(mean = 10, variance = 0.5)
 @Expression("rnd1 * atr1 + ref1.atr1")
 protected int rnd1;
 ```
@@ -19,18 +18,13 @@ public class Foo {
 }
 
 public class Bar extends Foo {
-  @NumberValue(
-    generator = @GaussianGenerator(mean = 10, variance = 0.5)
-  )
+  @NumberValue
+  @GaussianGenerator(mean = 10, variance = 0.5)
   @ExpressionVariable("bar2")
   private int bar;
 
-  @NumberValue(
-    generator = @CategoricalGenerator(
-      values = {1, 2, 3}, 
-      probabilities = {0.2, 0.5, 0.3}
-    )
-  )
+  @NumberValue
+  @CategoricalGenerator(values = {1, 2, 3},  probabilities = {0.2, 0.5, 0.3})
   @Expression("bar + bar2 + foo") // this is valid, bar is from parent, bar2 is from this class
   private int foo;
 }
