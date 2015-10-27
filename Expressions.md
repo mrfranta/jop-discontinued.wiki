@@ -11,7 +11,6 @@ protected int rnd1;
 
 ```java
 public class Foo {
-  @Ignore
   private int bar = 10;
 }
 
