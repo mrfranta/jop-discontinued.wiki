@@ -123,27 +123,21 @@ protected int primeNumber;
 
 <p align="justify">The annotation for this generator looks like this:</p>
 ```java
-@StringValue(
-  generator = @MarkovChain(langugage = "en", depth = 2, maxLen = 6)
-)
+@MarkovChain(langugage = "en", depth = 2, maxLen = 6)
 ```
 
 <p align="justify">The max value determines maximal number of characters in generated string. In probability table, the end of the word is usually considered to be a special character. But as the probability of the ending of the word is always given only by preceding character, not by actual length of generated word, unnaturally long words can be created and so it is better to limit maximal length of the words. Language determines which from the corpuses should be used. Alternatively, it is possible to specify file that contains probability table:</p>
 
 ```java
-@StringValue(
-  generator = @MarkovChain(corpus = "path/to/corpus", maxLen = 6)
-)
+@MarkovChain(corpus = "path/to/corpus", maxLen = 6)
 ```
 
 ### Pattern based text generators
 
-<p align="justify">Using arbitrary table itself allows to create markov generators based on patterns, but it is not the most convenient way of doing so. Thus we have created a generator based on regular expressions. This generator is working in similar way as Markov based, but instead of using probability table, it transforms the regular expression to FSM. The transitions again represents the generating of next character to string, but in this time, probability of all characters in each state is equal. The example of annotation follows:</p>
+<p align="justify">Using arbitrary table itself allows to create markov generators based on patterns, but it is not the most convenient way of doing so. Thus we have created a generator based on regular expressions. This generator is working in similar way as Markov based, but instead of using probability table, it transforms the regular expression to <a href="https://en.wikipedia.org/wiki/Finite-state_machine"><em>FSM</em></a>. The transitions again represents the generating of next character to string, but in this time, probability of all characters in each state is equal. The example of annotation follows:</p>
 
 ```java
-@StringValue(
-  generator = @RegularExpression(value = "[^0-9]*[12]?[0-9]{1,2}[^0-9]*", maxLen = 6)
-)
+@RegularExpression(value = "[^0-9]*[12]?[0-9]{1,2}[^0-9]*", maxLen = 6)
 ```
 
 <p align="justify">This regular expression will generate strings representing numbers lesser than 300. Again, it is possible to limit the number of letters created by such generator, although in this example there is no actual need for that.</p> 
@@ -153,11 +147,9 @@ protected int primeNumber;
 <p align="justify">For generating strings can be also used <em>Categorical distribution</em>. The example of annotation follows:</p>
 
 ```java
-@StringValue(
-  generator = @RandomStringGenerator(
-    values = {"string1", "string2"},
-    probabilities = {0.3, 0.7}
-  )
+@RandomString(
+  values = {"string1", "string2"},
+  probabilities = {0.3, 0.7}
 )
 ```
 
@@ -182,6 +174,8 @@ protected int primeNumber;
   probabilities = {0.5, 0.5}
 )
 ```
+
+<p align="justify">For <em>Class</em> values can be (re-)used already defined annotations for <i>ClassProvider</i>s (mentioned in chapter <a href="https://github.com/mrfranta/jop/wiki/Class-analyser#strategy-newinstance">Strategy <i>NewInstance</i></a>).
 
 <p align="justify">Generators for another types will be specified later.</p>
 
