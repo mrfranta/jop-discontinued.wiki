@@ -168,27 +168,24 @@ protected int primeNumber;
 <p align="justify"><em>Boolean</em> values can be easily obtained, so the annotation for them is very straightforward:</p>
 
 ```java
-@BooleanValue(
-  generator = @RandomBooleanGenerator(
-    values = {true, false},
-    probabilities =  {0.1, 0.9}
-  )
+@RandomBoolean(
+  values = {true, false},
+  probabilities =  {0.1, 0.9}
 )
 ```
 
 <p align="justify"><em>Enum</em> values can be easily obtained, so the annotation for them is also very straightforward:</p>
 
 ```java
-@EnumValue(
-  generator = @RandomEnumGenerator(
-    values = {EnumType.CONST_1, EnumType.CONST_2},
-    probabilities = {0.5, 0.5}
-  )
+@RandomEnum(
+  values = {EnumType.CONST_1, EnumType.CONST_2},
+  probabilities = {0.5, 0.5}
 )
 ```
 
 <p align="justify">Generators for another types will be specified later.</p>
 
+<!--
 ## Arrays and collections
 
 <p align="justify">Because of the abundant usage of arrays and collections in objects have been proposed annotations for their generating. For now would be supported only primitive and basic types. In annotations for arrays and collections are used nested annotations for generating values (for example <code>@NumberValue</code>).</p>
@@ -220,7 +217,7 @@ protected Double[] array;
 protected Collection<CharSequence> collection;
 ```
 
-<p align="justify">Notice the parameters <code>target</code> in previous example. Those attributes serve for determination of target type (implementation) of fields defined as <em>interface</em>. If the attribute <code>target</code> won't be used, the default type will be used (for example <code>String</code> for interface <code>CharSequence</code>). The list of default implementations will be specified later.</p>
+<p align="justify">Notice the parameters <code>target</code> in previous example. Those attributes serve for determination of target type (implementation) of fields defined as <em>interface</em>. If the attribute <code>target</code> won't be used, the default type will be used (for example <code>String</code> for interface <code>CharSequence</code>). The list of default implementations will be specified later.</p>-->
 
 ***
 
