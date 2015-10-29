@@ -22,7 +22,7 @@
 @GaussianGenerator(mean = 10, variance = 0.5)
 ```
 
-<p align="justify">where for generating of number values will be used Random generator with <em>Normal (Gaussian) distribution</em> with specified <em>mean</em> and <em>variance</em>. The generated values will be cropped into interval &lt;5, 15&gt; by <code>NumberValuePopulator</code>.</p>
+<p align="justify">where for generating of number values will be used Random generator with <em>Normal (Gaussian) distribution</em> with specified <em>mean</em> and <em>variance</em>. The generated values will be cropped into interval &lt;5, 15&gt; by populator for <code>@NumberValue</code>.</p>
 
 <p align="justify">The reason of separated annotations is simple - each generator can have different number and types of parameters. Because of that was very difficult unification of annotation for generating number values (this problem occurred also for other data types).</p>
 
