@@ -163,15 +163,6 @@ protected int primeNumber;
 )
 ```
 
-<p align="justify"><em>Enum</em> values can be easily obtained, so the annotation for them is also very straightforward:</p>
-
-```java
-@RandomEnum(
-  values = {EnumType.CONST_1, EnumType.CONST_2},
-  probabilities = {0.5, 0.5}
-)
-```
-
 <p align="justify">For <em>Class</em> values can be (re-)used already defined annotations for <i>ClassProvider</i>s (mentioned in chapter <a href="https://github.com/mrfranta/jop/wiki/Class-analyser#strategy-newinstance">Strategy <i>NewInstance</i></a>).
 
 <p align="justify">Generators for another types will be specified later.</p>
