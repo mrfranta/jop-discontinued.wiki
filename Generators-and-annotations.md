@@ -167,39 +167,27 @@ protected int primeNumber;
 
 <p align="justify">Generators for another types will be specified later.</p>
 
-<!--
 ## Arrays and collections
 
-<p align="justify">Because of the abundant usage of arrays and collections in objects have been proposed annotations for their generating. For now would be supported only primitive and basic types. In annotations for arrays and collections are used nested annotations for generating values (for example <code>@NumberValue</code>).</p>
+<p align="justify">Because of the abundant usage of arrays and collections in objects have been proposed annotations for their generating. For now would be supported only primitive and basic types. Annotations for arrays and collections are used in combination with annotations for generating or populating values (for example <code>@NumberValue</code> annotation).</p>
 
 <p align="justify">For generating of arrays can be used <code>@ArrayValue</code> annotation which can also contains the parameters for minimal, maximal or exact size of generated array. Usage of <code>@ArrayValue</code> annotation then might look like this (generating array of numbers with size between 10 and 100):</p>
 
 ```java
-@ArrayValue(
-  generator = @NumberValue(
-    generator = @GaussianGenerator(mean = 10, variance = 0.5)
-  ),
-  min = 10,
-  max = 100
-)
+@ArrayValue(min = 10, max = 100)
+@GaussianGenerator(mean = 10, variance = 0.5)
 protected Double[] array;
 ```
 
-<p align="justify">Annotation for generating collections is similar to <code>@ArrayValue</code>. For generating collections can be used the <code>@CollectionValue</code> annotation which has same parameters like one for arrays. There is only one problem with <em>Sets</em> where the minimal or exact size don't have to be equal to final size of <em>Set</em>. It's prevention of infinite loop in the generating of values. Usage of <code>@CollectionValue</code> annotation then might look like this (generating collection of <em>Strings</em> with exact size 255):</p>
+<p align="justify">Annotation for generating collections is similar to <code>@ArrayValue</code> annotation. For generating collections can be used the <code>@CollectionValue</code> annotation which has same parameters like annotation for arrays. There is only one problem with <em>Sets</em> where the minimal or exact size don't have to be equal to final size of <em>Set</em>. It's prevention of infinite loop in the generating of values. Usage of <code>@CollectionValue</code> annotation then might look like this (generating collection of <em>Strings</em> with exact size 255):</p>
 
 ```java
-@CollectionValue(
-  generator = @StringValue(
-    generator = @RegularExpression(value = "[^0-9]*[12]?[0-9]{1,2}[^0-9]*", maxLen = 6)
-    target = String.class
-  ),
-  size = 255,
-  target = ArrayList.class
-)
+@CollectionValue(size = 255, target = ArrayList.class)
+@RegularExpression(value = "[^0-9]*[12]?[0-9]{1,2}[^0-9]*", maxLen = 6)
 protected Collection<CharSequence> collection;
 ```
 
-<p align="justify">Notice the parameters <code>target</code> in previous example. Those attributes serve for determination of target type (implementation) of fields defined as <em>interface</em>. If the attribute <code>target</code> won't be used, the default type will be used (for example <code>String</code> for interface <code>CharSequence</code>). The list of default implementations will be specified later.</p>-->
+<p align="justify">Notice the parameter <code>target</code> in previous example. This attribute serve for determination of target type (implementation) of fields defined as <em>interface</em>. If the attribute <code>target</code> won't be used, the default type will be used (for example <code>ArrayList</code> for <code>List</code> interface). The list of default implementations will be specified later.</p>
 
 ***
 
