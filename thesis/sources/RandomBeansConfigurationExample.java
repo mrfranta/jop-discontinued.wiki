@@ -1,9 +1,3 @@
-class Person {
-  private String name
-  private Gender gender;
-  private int age;
-}
-...
 EnhancedRandom enhancedRandom = 
   EnhancedRandomBuilder.aNewEnhancedRandomBuilder()
     .randomize(FieldDefinitionBuilder.field()

@@ -1,5 +1,4 @@
 public class PersonGenerator implements Generator<Person> {
-
   Random random = new Random();
   Generator<String> maleNameGen = new MaleNameGenerator();
   Generator<String> femNameGen = new FemaleNameGenerator();
