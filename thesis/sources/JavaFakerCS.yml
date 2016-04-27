@@ -1,0 +1,11 @@
+cs:
+  faker:
+...
+    name:
+      man_first_name: [Adam, Adolf, Albert, Aleš, ...]
+      woman_first_name: [Adéla, Agáta, Alena, Amálie, ...]
+      man_last_name: [Adamovský, Apetický, Aulický, ...]
+      woman_last_name: [Adamovská, Apetická, Aulická, ...]
+      prefix: [Bc., DiS., Ing., Mgr., JUDr., MUDr.]
+      suffix: [Ph.D.]
+...

@@ -15,6 +15,7 @@
 \usepackage{lmodern} % support for ascents
 \usepackage[final]{pdfpages} % support for inport of PDF files
 \usepackage{tabularx} % support for tables
+
 %Graphicx package
 \ifx\pdfoutput\undefined
 	% we are running LaTeX, not pdflatex
@@ -73,7 +74,12 @@
 
 % Declare graphics extensions for images in specific directory
 \graphicspath{{./images/}}
-\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.eps}
+
+% Support for comments
+\newif\ifcomment
+\commentfalse % Show comments true|false
+\newcommand{\comment}[1]{\ifcomment#1\fi}
 
 % Table columns with specific width
 \newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
@@ -100,32 +106,66 @@
 	identifierstyle=\color{black},
 	keywordstyle=\color{black}\bfseries,
 	commentstyle=\color{gray},
-	tabsize=4,
-	showstringspaces=false, 
+	tabsize=2,
+	showstringspaces=false,
+        showtabs=false, 
 	breaklines=true,
 	breakatwhitespace=true,
 	inputencoding=utf8,
 	extendedchars=true,
 	captionpos=b,
+	frame=trBL,
+	literate=%
+	{á}{{\'a}}1		{Á}{{\'A}}1
+	{č}{{\v{c}}}1		{Č}{{\v{C}}}1
+	{ď}{{\v{d}}}1		{Ď}{{\v{D}}}1
+	{é}{{\'e}}1		{É}{{\'E}}1
+	{ě}{{\v{e}}}1		{Ě}{{\v{E}}}1
+	{í}{{\'i}}1			{Í}{{\'I}}1
+	{ň}{{\v{n}}}1		{Ň}{{\v{N}}}1
+	{ó}{{\'o}}1		{Ó}{{\'O}}1
+	{ř}{{\v{r}}}1		{Ř}{{\v{R}}}1
+	{š}{{\v{s}}}1		{Š}{{\v{S}}}1
+	{ú}{{\'u}}1		{Ú}{{\'U}}1
+	{ů}{{\r{u}}}1		{Ů}{{\r{U}}}1
+	{ť}{{\v{t}}}1		{Ť}{{\v{T}}}1
+	{ý}{{\'y}}1			{Ý}{{\'Y}}1
+	{ž}{{\v{z}}}1		{Ž}{{\v{Z}}}1
 }
 
-\lstdefinestyle{xml_indoc}{
-	language=XML,
-	frame=single,
+%define Javascript language
+\lstdefinelanguage{JavaScript}{
+	basicstyle=\footnotesize\ttfamily,
+	keywords={typeof, new, true, false, catch, function, return, null, catch, switch, var, if, in, while, do, else, case, break},
+	keywordstyle=\color{black}\bfseries,
+	ndkeywords={class, export, boolean, throw, implements, import, this},
+	ndkeywordstyle=\color{darkgray}\bfseries,
+	identifierstyle=\color{black},
+	sensitive=false,
+	comment=[l]{//},
+	morecomment=[s]{/*}{*/},
+	commentstyle=\color{black},
+	stringstyle=\color{black},
+	morestring=[b]',
+	morestring=[b]"
+}
+
+\lstdefinestyle{other}{
+	language={}
+}
+
+\lstdefinestyle{javascript} {
+	language=JavaScript
 }
 
 \lstdefinestyle{xml}{
-	language=XML,
-}
-
-\lstdefinestyle{java_indoc}{
-	language=Java,
-	frame=single,
+	language=XML
 }
 
 \lstdefinestyle{java}{
-	language=Java,
+	language=Java
 }
+
 
 % Include source code file
 \newcommand{\includecode}[4]{%
@@ -167,8 +207,8 @@
 % Start of document properties for document style 
 \author{\DocAuthor}
 \title{}
-\titlet{\DocTitle}
-\titlett{}
+\titlet{Generování testovacích dat}
+\titlett{z anotací}
 \university{Západočeská univerzita v~Plzni}
 \faculty{Fakulta aplikovaných věd}
 \department{Katedra informatiky a výpočetní techniky}
@@ -199,28 +239,34 @@
 	\vskip 0.7em
 	\hskip 9cm \DocAuthor
 	
-	\chapter*{Abstrakt}
-	\label{chap:abstract_cz}
-	\begingroup
-		\let\clearpage\relax
-		\thispagestyle{empty}
-
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent fermentum ultricies erat accumsan porta. Aliquam bibendum magna arcu, nec porta sem condimentum vitae. In consectetur pellentesque arcu, vitae posuere leo gravida ut. Pellentesque interdum placerat orci, id eleifend elit luctus ac. Mauris porta sollicitudin vehicula. Vestibulum facilisis ornare mauris et tincidunt. Aenean sed diam enim. Phasellus vitae efficitur mi. Duis vel sem eget neque suscipit sodales. Nunc in viverra nibh. Etiam at sollicitudin orci. Sed urna mi, hendrerit blandit fermentum vel, pellentesque vitae magna. 
-	
-		\chapter*{Abstract}
-		\label{chap:abstract}
-		\thispagestyle{empty}
-
-		Aliquam quis consectetur mauris, ac lobortis neque. Mauris sit amet urna et lacus porttitor malesuada. Mauris placerat imperdiet diam, vel molestie tortor finibus vitae. Nam sodales hendrerit ex nec vestibulum. Maecenas quis purus felis. Ut semper orci at lacinia ultricies. Etiam blandit dapibus consequat. Nulla quis tincidunt tellus. Etiam a diam nec mauris rutrum ullamcorper sed id ex. Ut enim leo, posuere a odio eu, pharetra volutpat orci. Suspendisse potenti. Duis blandit scelerisque justo. Ut dolor ante, cursus sit amet quam ut, rutrum congue tellus. Vestibulum felis nulla, bibendum vitae porttitor at, porttitor condimentum quam. 
-
-	\endgroup
-	
 	\chapter*{Poděkování}
 	\label{chap:acknowledgment}
 	\thispagestyle{empty}
 
-	Donec ex neque, varius mattis vehicula quis, dictum sed sapien. Maecenas vulputate tempor nibh, vitae lacinia ligula viverra et. Curabitur pulvinar vehicula nunc ac lobortis. Phasellus blandit tellus eu ex convallis, vel faucibus nunc malesuada. Cras aliquam vehicula quam quis fermentum. Donec lacinia, dolor vitae varius hendrerit, dui purus ultricies neque, et faucibus augue dolor eget urna. Vestibulum id vulputate quam. In hac habitasse platea dictumst. Vivamus a ante molestie, convallis quam in, placerat ante. In volutpat vitae eros vel tincidunt. Vivamus a accumsan enim, ultricies tempor quam. Integer sit amet dignissim augue. Sed ipsum eros, placerat a odio a, euismod congue est. 
-	
+	Rád bych poděkoval vedoucímu Ing. Richardu Lipkovi, Ph.D. za cenné rady, věcné připomínky a vstřícnost při konzultacích a vypracování diplomové práce.
+
+	\begingroup
+		\chapter*{Abstrakt}
+		\label{chap:abstract_cz}
+		\let\clearpage\relax
+		\thispagestyle{empty}
+
+		Některé druhy testů, především funkcionální a zátěžové testy, vyžadují velké množství realistických testovacích dat. Jejich příprava může být (časově) náročná a může se stát velmi snadno únavnou, obzvlášť když doménový model obsahuje příliš mnoho souvisejících tříd. Navíc s každou úpravou těchto tříd je obvykle spojena nutná úprava testovacích dat.
+
+		Cílem této práce je návrh a~implementace nástroje, který využívá náhodné generátory za účelem automatického vytvoření takových dat. Tímto nástrojem je knihovna, která je schopna vygenerovat data pro primitivní i~komplexní atributy libovolného \emph{Java} objektu a případně i vytvořit strom objektů, které jsou navzájem propojeny referencemi. Tyto náhodné hodnoty a stromové struktury jsou vytvářeny v~závislosti na pravidlech, která jsou součástí definice tříd v podobě anotací u jednotlivých atributů. 
+
+		\kern-1em % removes one empty line...
+
+		\chapter*{Abstract}
+		\label{chap:abstract}
+		\thispagestyle{empty}
+
+		Some types of tests -- especially functional and stress tests -- require a~large amount of realistic test data. The preparation of such data can be difficult or time consuming, and it can quickly become tedious, especially when the domain model involves many related classes. Also with each modification of these classes is usually associated necessary adjustment of test data.
+
+		The main goal of this thesis is proposal and implementation of tool that uses random generators in order to create such data. This tool is library which is designed to be able to set simple or complex attributes of any \emph{Java} object and in some cases also to create tree structures when objects are connected via references. These random values and tree structures are created according to the rules that are added to class definition in form of annotation to each attribute.
+
+	\endgroup
+		
 	\pagestyle{empty}
 	\tableofcontents
 	
@@ -235,17 +281,286 @@
 	\chapter{Úvod}
 	\label{chap:introduction}
 
-	In aliquam nisl nec nisl sodales mollis posuere at orci. Donec quis lorem quis ligula mattis ultricies. Vestibulum condimentum sit amet nibh id vestibulum. Donec nibh dui, egestas dapibus magna non, mollis aliquam urna. Nunc id consequat nisi. Vestibulum iaculis turpis ut magna lobortis auctor. Integer nec erat massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec et tellus nulla. Quisque augue justo, scelerisque in vestibulum congue, semper ut nunc. 
+	Za účelem zajištění spolehlivosti vyvíjených aplikací je testování velice důležitou součástí procesu vývoje. Jelikož se aplikace stávají čím dál tím složitějšími a jejich vývoj se stává dražším, je velice důležitá automatizace každého procesu, který ji umožňuje. Jedním z těchto procesů je právě testování. Mnoho druhů testů je nyní prováděno automaticky bez potřeby testera (např. jednotkové či integrační testy), avšak příprava testů je převážně manuální proces, při kterém musí být většina kódu vytvořena ručně.
+
+	Jedním z hlavních problémů testování aplikací je příprava testovacích dat. V~některých typech testů (např. testy uživatelských rozhraní) jsou testovány pouze jednoduché hodnoty jako jsou čísla, data, řetězce, aj. Jiné testy jsou však zaměřeny více na samotné jádro aplikace (např. doménový model), kde je často potřeba vytvářet netriviální testovací objekty, které se skládají nejenom z již zmiňovaných jednoduchých hodnot, ale také obsahují odkazy na jiné objekty a tím vytvářejí různě komplexní struktury. 
+	
+	Příprava testovacích dat je navíc únavný a stále se opakující úkol, a proto si testeři pomáhají využitím náhodných generátorů, které jsou k dispozici ve většině programovacích jazyků. Tyto generátory mohou být snadno použity pro vytvoření testovacích dat, ale obvykle jsou určeny pouze pro generování číselných či logických hodnot, a proto si musí testeři připravit vlastní generátory. To ale vyžaduje, aby měli hlubší znalost testovaných datových struktur, aby mohli jednotlivé generátory správně nakonfigurovat. Navíc některé atributy testovaných objektů mohou být závislé na ostatních (například hmotnost a velikost objektu), a tato závislost by měla být respektována při jejich generování. 
+	
+	Tento způsob přípravy přináší mnoho kódu, který jsou testeři nuceni manuálně vytvořit, protože je nutné připravit a nastavit všechny objekty před tím, než mohou být použity pro testování. To obnáší často tvorbu obsáhlých metod, které obsahují pouze volání odpovídajících konstruktorů a \textit{setterů}. Údržba těchto metod může být velice obtížná, protože se struktura jednotlivých objektů může časem změnit, a tím znehodnotit celý test. To  výhody automatizovaného testování a obvykle nutí testery ke změně testů při každé změně. 	
+
+	Proto vznikla tato práce, jejíž cílem je návrh a implementace knihovny, která bude schopna vygenerovat (náhodná) data pro atributy libovolného \emph{Java} objektu a případně i vytvořit strom objektů, které jsou navzájem propojeny referencemi, v~závislosti na pravidlech, která jsou součástí definice tříd v podobě anotací u jednotlivých atributů. Tím by mělo dojít k eliminaci manuálních příprav testovacích dat a problémů s tím souvisejících.
+
+	V rámci teoretické části této práce budou popsány základy testování software se zaměřením na druhy testů, které vyžadují realistická testovací data. Tato data musí být připravena, a proto zde budou popsány metody generování náhodných čísel a dat, které mohou být vyžity právě pro jejich přípravu. Dále v rámci teoretické části budou popsány existující nástroje a techniky pro generování náhodných testovacích dat. Praktická část této práce bude zaměřena na samotný návrh a implementaci knihovny pro automatické generování testovacích dat na základě anotací.
+
+	\chapter{Testování software}
+	\label{chap:software_testing}
+
+	\chapter{Generování náhodných dat}
+	\label{chap:random_data}
+
+	\chapter{Existující nástroje pro generování testovacích dat}
+	\label{chap:existing_solutions}
+
+	Před samotným návrhem a implementací této práce bylo nejprve nutné najít a prozkoumat již existující řešení pro generování náhodných testovacích dat, která by mohla být použita jako inspirace během návrhu nebo využita či rozšířena během implementace.
+
+	V současné době existuje mnoho nástrojů umožňujících generování komplexních testovacích dat, ale většinou umožňují pouze vytváření datových souborů ve formátech \texttt{JSON}, \texttt{CSV}, \texttt{XML}, aj. Tyto soubory je poté nutné načíst, zpracovat a výsledná data poté nastavit do atributů \textit{Java} objektů.
+
+	Tato kapitola bude především zaměřena na řešení, která umožňují automatické nebo alespoň poloautomatické generování náhodných \textit{Java} objektů a jejich atributů. Pro každé řešení bude uveden obecný popis funkcionality a možností využití, základní informace o projektu, jeho klady a zápory a případně bude uvedena krátká ukázka. 
+
+	Předem je důležité uvést, že ani jedno z nalezených řešení plně nevyhovovalo požadavkům, především kvůli jejich nárokům či chybějící funkcionalitě, a proto nebylo využito ani rozšířeno. Avšak mnoho z nich posloužilo jako vhodná inspirace běhen návrhu a implementace.
+	
+	\section{DataFactory}
+	\label{sec:datafactory}
+
+	Knihovna \textit{DataFactory}\footnote{\url{https://github.com/andygibson/datafactory}} umožňuje jednoduché generování testovacích dat a byla primárně vytvořena pro plnění databází vývojových či testovacích prostředí náhodnými daty jako jsou jména, adresy, e-maily, telefonní čísla, texty a data.
+
+	Projekt pro tuto knihovnu byl založen 4.~února 2011 vývojářem Andym Gibsonem na stránkách \textit{GitHubu} pod licencí \textit{LGPL Version 3}. Knihovna je volně dostupná aktuálně ve verzi 0.8, která byla vydána 8.~září 2015. Tato verze je dostupná v~podobě \textit{Maven} závislosti.
+
+	\bigskip
+	\includecode{DataFactoryMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{DataFactory}}{lst:datafactory_maven}{xml}
+
+	Tato knihovna nepodporuje generování objektů a jejich atributů, ale podporuje pouze generování náhodných hodnot, které se musí do atributů nastavit ručně. 
+	
+	Jak už bylo uvedeno, \textit{DataFactory} umožňuje generování náhodných jmen, adres, slov nebo vět obsahujících náhodná slova. K~tomu využívá připravené slovníky, které jsou umístěny v kódu, a proto je není možné jednoduše změnit. Navíc tyto slovníky jsou pouze v anglickém jazyce. To ovšem není zásadní problém, protože tyto slovníky mají připravené rozhraní, které mohou být implementovány a nastaveny generátoru. Přesto například formát generování adres a e-mailů je napevno v kódu generátoru a nelze jej nijak jednoduše změnit.
+	
+	\textit{DataFactory} dále umožňuje generování náhodné hodnoty ze seznamu hodnot, náhodných čísel s rovnoměrným rozdělením, náhodných znaků a řetězců a náhodných dat.
+
+	\bigskip
+	\includecode{DataFactoryExample.java}{Ukázka generování objektu osoby s~využitím knihovny \textit{DataFactory}}{lst:datafactory_example}{java}
+
+	Mezi přední výhody \textit{DataFactory} patří její jednoduchost, požadavek minimálně \textit{Javy} verze 5 a to, že není závislá na jiných knihovnách. Na druhou stranu je velikou nevýhodou chybějící možnost generování objektů a jejich atributů a chybějící podpora vícejazyčnosti nebo snadné úpravy slovníků. Avšak přes tyto nevýhody může být tato knihovna užitečná v mnoha aplikacích, kde jsou výše uvedené způsoby generování dat dostačující.
+
+	\section{Java Faker}
+	\label{sec:java_faker}
+
+	\textit{Java Faker}\footnote{\url{https://github.com/DiUS/java-faker}} vznikl na základě existující knihovny \textit{Faker}\footnote{\url{https://github.com/stympy/faker}} pro jazyk \textit{Ruby}, která generuje testovací (neplatná) data. Primárně je určena ke generování ukázkových dat pro vyvíjené aplikace.
+
+	Projekt \textit{Java Faker} byl založen 6.~června 2011 vývojářem Renem Shao na stránkách \textit{GitHubu} pod licencí \textit{Apache License 2.0}. Tato volně dostupná knihovna je aktuálně dostupná v~podobě \textit{Maven} závislosti ve verzi 0.8, která byla vydána 13.~dubna 2016. Z historie commitů je zřejmé, že je \textit{Java Faker} aktivně vyvíjen, proto lze očekávat podporu v případě chybné či chybějící funkcionality. 
+
+	\bigskip
+	\includecode{JavaFakerMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{Java Faker}}{lst:java_faker_maven}{xml}
+
+	Způsob a možnosti generování dat jsou velice podobné jako u knihovny \textit{DataFactory} \seesection{sec:datafactory}. Stejně jako \textit{DataFactory} nepodporuje generování objektů a jejich atributů, ale podporuje pouze generování náhodných hodnot, které se musí do atributů nastavit ručně. Podporuje generování adres, barev, dat a časů, telefonních čísel,\ldots 
+
+	\bigskip
+	\includecode{JavaFakerExample.java}{Ukázka generování objektu osoby s~využitím knihovny \textit{Java Faker}}{lst:java_faker_example}{java}
+
+	Pro generování náhodných textových hodnot jsou využity slovníky, které podporují vízejazyčnost, kde každý jazyk má svůj vlastní slovník. Na rozdíl od \textit{DataFactory} jsou tyto slovníky uloženy v~\texttt{YAML} souborech nacházejích se uvnitř \texttt{JAR} souboru knihovny. Aktuálně je podporováno 40 jazyků, ale bohužel český jazyk mezi ně nepatří, ale například slovenský jazyk je podporován. Je zde však možnost vytvoření vlastního slovníku pro podporovaný či nepodporovaný jazyk. Tento slovník (v~\texttt{YAML} souboru) musí být uložen do kořenové složky \texttt{classpath}.
+
+	\bigskip
+	\includecode{JavaFakerCS.yml}{Ukázka definice českého slovníku pro knihovnu \textit{Java Faker}}{lst:java_faker_dictionary}{other}	
+
+	Knihovna \textit{Java Faker} vyžaduje minimálně \textit{Javu} verze 6 a má dvě závislosti. První z nich je knihovna \texttt{snakeyaml} umožňující práci se slovníky uložených v~\texttt{YAML} souborech. Druhou závislostí je knihovna \texttt{commons-lang} poskytující užitečné nástroje pro práci s řetězci, reflexí, náhodnými generátory,\ldots 
+
+	Vícejazyčnost a možnost úpravy slovníků pro generování textových hodnot patří mezi hlavní výhody této knihovny. Mezi nevýhody patří chybějící možnost generování objektů a jejich atributů. Dále tato knihovna neumožňuje generování jiných hodnot než těch slovníkových. Přes tyto nevýhody může být knihovna \textit{Java Faker} užitečná v mnoha aplikacích, kde jsou výše uvedené způsoby generování dat dostačující.
+
+	\section{generatedata}
+	\label{sec:generatedata}
+
+	Volně dostupný nástroj \textit{generatedata}\footnote{\url{http://www.generatedata.com}} s otevřeným zdrojovým kódem slouží ke snadnému generování velkého množství náhodných dat za účelem testování software, naplnění databází,\ldots Tato náhodná data mohou být generována v~různých formátech či jazycích. Stejně jako většina ostatních nástrojů \textit{generatedata} nepodporuje český ani slovenský jazyk.
+
+	Tento nástroj má připravené přehledné a interaktivní GUI \seefigure{fig:generatedata}, které umožňuje snadné nastavení množství a formátu generovaných dat včetně cílového formátu pro export. Pokud uživatel tohoto nástroje nechce používat toto GUI, je zde možnost generování dat programově přes připravené \textit{REST API}.
+
+	\begin{figure}[!htmb]
+		\begin{center}
+			\includegraphics[scale=0.39]{generatedata}
+			\caption{GUI pro nástroj \textit{generatedata}}
+			\label{fig:generatedata}
+		\end{center}
+	\end{figure}
+
+	Tento nástroj je implementovaný v \textit{JavaScriptu}, \textit{PHP} a \textit{MySQL}. Umožňuje generování přibližně 30 druhů dat jako jsou jména, příjmení, adresy, e-maily, data,\ldots Vygenerovaná data je možno exportovat do formátů: \texttt{CSV}, \texttt{Excel}, \texttt{HTML}, \texttt{JSON}, \texttt{LDIF}, \texttt{SQL} a \texttt{XML}. Dále umožňuje export do konstrukcí programovacích jazyků: \textit{JavaScript}, \textit{Perl}, \textit{PHP} a \textit{Ruby}.
+
+	\bigskip
+	\includecode{GeneratedataExport.js}{Ukázka exportu vygenerovaných dat do \textit{JavaScriptu}}{lst:generatedata_export}{JavaScript}	
+
+	Projekt \textit{generatedata} byl založen 26.~ledna 2012 vývojářem Benjaminem Keenem na stránkách \textit{GitHubu}\footnote{\url{https://github.com/benkeen/generatedata}} pod licencí \textit{GNU GPL 3.0}. Dne 21.~května 2013 byla uvolněna \textqu{první} release verze 3.0.0. Nyní je tento nástroj dostupní ve verzi 3.2.5, která byla vydána 16.~dubna 2016. Z historie verzí je zřejmé, že tento nástroj je aktivně vyvíjen mnoha vývojáři.
+	
+	Tento nástroj je uveden hlavně z důvodu, že má veliký potenciál být rozšířen tak, aby dokázal exportovat vygenerovaná data do konstrukcí jazyka \textit{Java}. Z ukázkového zdrojového kódu \ref{lst:generatedata_export_java} je zřejmé, že by bylo ovšem nutné použít návrhový vzor \textit{Fluent interface}, tzn. že by musely \textit{settery} atributů vracet instanci aktuálního objektu (zde \texttt{Person}) tak, aby bylo možné tyto metody zřetězit.
+
+	\bigskip
+	\includecode{GeneratedataExportExample.java}{Ukázka možného rozšíření exportu vygenerovaných dat pro objektový jazyk \textit{Java}}{lst:generatedata_export_java}{java}	
+
+	Nástroj \textit{generatedata} má spoustu výhod a možností využití v~praxi, ale má zásadní nevýhodu, kterou je zvolená licence \textit{GNU GPL 3.0}. Ta striktně vynucuje použití stejné či kompatibilní licence v aplikacích odvozených či využívajících takto licencovaný software. Zároveň tento nástroj nelze snadno zahrnout do komerčního software, protože tato licence vyžaduje, aby i tento software byl s otevřeným zdrojovým kódem (open-source).
+
+	\section{jeneratedata}
+	\label{sec:jeneratedata}
+
+	Knihovna \textit{jeneratedata}\footnote{\url{https://code.google.com/archive/p/jeneratedata}} je pouhým souborem nástrojů pro generování náhodných hodnot. Hlavní motivací pro její vznik byla náhrada online nástroje \textit{generatedata} \seesection{sec:generatedata}, který slouží ke snadnému generování velkého množství náhodných dat za účelem testování software, naplnění databází,\ldots
+
+	Projekt \textit{jeneratedata} byl založen 24.~dubna 2010 vývojářem Agustinem Barto \textit{Google Code} pod licencí \textit{Apache License 2.0}. Knihovna je aktuálně dostupná ve verzi 0.2, která byla vydána 25.~července 2010. I přesto, že se jedná o \textit{Maven} projekt, není tato knihovna dostupná v centrálním úložišti \textit{Maven} projektů, ale je dostupná pouze na stránkách projektu. Od vydání poslední verze nedošlo k~žádným dalším změnám, a proto můžeme tento projekt považovat za uzavřený.
+
+	Základem všech generátorů je generické rozhraní \texttt{Generator}, které je implementováno generátory náhodných jmen, dat, čísel, textů,\ldots Některé generátory, např. generátory polí a kolekcí, jsou tvořeny kombinací jednoho či více generátorů. Tento přístup skládání a využívání připravených generátorů je základem celé této knihovny. Dále je zde připravené generické rozhraní \texttt{Transformer}, které slouží k~transformaci dat ze vstupního do cílového datového typu.
+
+	\bigskip
+	\includecode{JeneratedataExample.java}{Ukázka implementace generátoru osob s~využitím knihovny \textit{jeneratedata}}{lst:jenerate_example}{java}	
+
+	Knihovna \textit{jeneratedata} vyžaduje minimálně \textit{Javu} verze 6 a je závislá pouze na knihovně \texttt{commons-lang}, ze které jsou využity pouze nástroje pro generování náhodných řetězců. Výhodou této knihovny je její jednoduchost a také množství připravených generátorů. Bohužel tato knihovna má mnoho nevýhod. Jednou z nich je to, že už není déle vyvíjená. Další nevýhodou je chybějící vícejazyčnost generovaných dat a to, že slovníky pro generování náhodných jmen jsou součástí zdrojového kódu.
+
+	\section{random-data-generator}
+	\label{sec:random-data-generator}
+
+	Knihovna \textit{random-data-generator}\footnote{\url{https://code.google.com/archive/p/random-data-generator}} je velmi jednoduchá a umožňuje vytváření datových struktur (doménového modelu) s náhodnými daty. Slouží především ke generování testovacích dat pro databáze bez nutnosti použití dat uložených v~externích souborech (např. \texttt{XML} používané v~\textit{DBUnit}\footnote{Rozšíření \textit{jUnit} testů, které umožňuje snadné testování databázové vrstvy aplikace.}). 
+
+	 Projekt pro tuto knihovnu byl založen 16.~září 2011 vývojářem Ramonem Bucklandem na stránkách \textit{Google Code} pod licencí \textit{Apache License 2.0}. Knihovna je aktuálně dostupná ve verzi 0.01, která byla vydána v~den založení projektu. Tato verze je dostupná pouze na stránkách projektu. Od vydání první verze nedošlo k~žádným dalším změnám, a proto můžeme tento projekt považovat za uzavřený, avšak se před více jak rokem objevila na \mbox{\textit{GitHubu}} \textqu{druhá} verze\footnote{\url{https://github.com/rbuckland/random-data-generator}}, která je dostupná pouze pro programovací jazyk \textit{Scala}. Bohužel ani u této verze nedošlo od 4.~února 2015 k~žádné změně.
+
+	Tato knihovna by měla být schopna generovat objekty a naplnit jejich atributy náhodnými daty. K~naplnění atributů je možné využít připravené generátory pro křestní jména, příjmení, data\ldots Další možností je využití možnosti výběru náhodné hodnoty ze seznamu hodnot. Dále knihovna umožňuje generování \textqu{vnořených} objektů, tzn. generování atributů obsahujících reference na jiné objekty. Generování lze konfigurovat pouze programově přiřazováním generátorů k~jednotlivých atributům podle jejich jména.
+
+	\bigskip
+	\includecode{RandomDataGeneratorExample.java}{Ukázka generování objektu osoby s~využitím knihovny \textit{random-data-generator}}{lst:random_data_generator_example}{java}
+
+	Výhodou této knihovny je její jednoduchost a to, že vyžaduje minimálně \textit{Javu} verze 5. Hlavní nevýhodou je to, že projekt není udržovaný a dále se nevyvíjí. Další nevýhodou je omezená a nedokončená funkcionalita generování a také nutnost programové konfigurace generování, které může přinést problémy v~případě, že dojde ke změně názvu některého z atributů.	
+
+	\section{Random Beans}
+	\label{sec:random_beans}
+
+	\textit{Random Beans}\footnote{\url{https://github.com/benas/random-beans}} je knihovna pro generování náhodných \textit{Java} objektů. Hlavní motivací jejího vzniku bylo usnadnění generování náhodných dat, která jsou běžně používána k~testování softwaru. Jejich generování se totiž může rychle stát únavným, obzvlášť když doménový model obsahuje příliš mnoho souvisejících tříd.
+
+	Podle autora této knihovny existuje mnoho případů využití tam, kde člověk může potřebovat generování náhodných dat během testování, jako jsou například:
+
+	\begin{itemize} 
+		\item{Plnění testovacích databází náhodnými daty.}
+		\item{Generování souborů s~náhodnými daty pro aplikace s~dávkovým zpracováním.}
+		\item{Plnění modelu pro testování zobrazení v MVC webových aplikací.}
+		\item{Generování náhodných formulářových dat k testování jejich validace.}
+	\end{itemize}
+
+	 Projekt této knihovny byl založen 18.~května 2013 vývojářem Mahmoudem Benem Hassinem na stránkách \textit{GitHub} pod licencí \textit{MIT}. Původním názvem byl \textit{jPopulator}, ale 20.~prosince 2015 byl změněn na \textit{Random Beans}. Tato volně dostupná knihovna je aktuálně ve verzi 2.0.0 vydané 19.~února 2016. Tato verze je dostupná v~podobě \textit{Maven} závislosti. Nyní je aktivně vyvíjená nová verze 3.0.0, tzn. že lze očekávat novou funkcionalitu a podporu v případě chybné či chybějící funkcionality. 
+
+	\bigskip
+	\includecode{RandomBeansMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{Random Beans}}{lst:random_beans_maven}{xml}
+
+	\textit{Random Beans} umožňuje generování objektů a jejich atributů na základě anotací, kterými jsou tyto atributy anotovány. V případě, že atribut není anotován, je použit výchozí generátor pro daný typ (pokud je podporován). Pro vyřazení atributu z generování slouží anotace \texttt{@Exclude}. Pro určení vlastního generátoru anotovaného atributu slouží anotace \texttt{@Randomizer}, která má jediný parametr pro určení implementace generátoru hodnot. Tyto generátory musí implementovat generické rozhraní \texttt{Randomizer}.
+
+	\bigskip
+	\includecode{RandomBeansAnnotationsExample.java}{Ukázka generování objektu osoby s~využitím anotací knihovny \textit{RandomBeans}}{lst:random_beans_annotations_example}{java}
+
+	Dále tato knihovna umožňuje programovou konfiguraci generování objektů, která může být libovolně kombinovatelná s výše popsanými anotacemi. Tato programová konfigurace využívá návrhový vzor \textit{Fluent interface}, tzn. že konfigurační metody vracejí instanci konfigurace tak, že možné tyto metody zřetězit. Avšak ze zdrojového kódu \ref{lst:random_beans_configuration_example} je vidět, že programová konfigurace není příliš efektivní z~důvodu nutnosti používat jména atributů. To může přinést problémy v případě, že dojde k přejmenování některého z~atributů.
+
+	\bigskip
+	\includecode{RandomBeansConfigurationExample.java}{Ukázka generování objektu osoby s~využitím programové konfigurace knihovny \textit{RandomBeans}}{lst:random_beans_configuration_example}{java}
+
+	Pro knihovnu \textit{Random Beans} je připraveno několik rozšíření, která rozšiřují možnosti generování dat nebo integrace knihovny. Jedním z nich je například integrace již zmiňované knihovny \textit{Java Faker} \seesection{sec:java_faker}.
+
+	Jak už bylo v předchozích odstavcích uvedeno, tato knihovna může být velice užitečná, protože nabízí mnoho možností využití. Bohužel má ale veliké nároky, protože aktuálně vyvíjená verze 3.0.0 vyžaduje minimálně \textit{Javu} verze 8, která aktuálně není příliš hojně používána. Oproti tomu verze 2.0.0 vyžaduje minimální verzi 7, která je nyní už běžně používána. Avšak předchozí verze (\textit{jPopulator}) vyžadovaly pouze minimální verzi 6. Dalším nárokem je to, že mimo požadavky na minimální verzi \textit{Javy} obsahuje také mnoho závislostí na jiné knihovny. Pokud ale tyto nároky nejsou žádnou překážkou, může tato knihovna sloužit jako užitečný nástroj pro vývoj a testování software.
+
+	\section{Feed4JUnit}
+	\label{sec:feed4junit}
+	
+	Knihovna \textit{Feed4JUnit}\footnote{\url{http://sourceforge.net/projects/feed4junit}} je, jak už název napovídá, rozšířením knihovny \textit{jUnit} o možnost vytváření parametrických testů, kterým jsou předávána předefinovaná či náhodná testovací data. Toto rozšíření umožňuje:
+
+	\begin{itemize} 
+		\item{Čtení testovacích dat z \texttt{CSV} nebo \texttt{Excel} souborů.}
+		\item{Získávání testovacích dat z databází nebo z~vlastních datových zdrojů.}
+		\item{Provádění testů s náhodnými, ale platnými daty, která mohou výrazně vylepšit pokrytí kódu, což může vést k odhalení chyb způsobených speciálními kombinacemi vstupních dat.}
+	\end{itemize}
+	
+	Konfigurace parametrických testů je velice jednoduchá a je založena na \textit{Java} anotacích. S jejich využitím, jak už bylo uvedeno, je možné definovat (a konfigurovat) import dat ze souboru, databáze nebo datového zdroje. \mbox{Generování} náhodných dat je možné definovat anotacemi, které odpovídají (až na pár výjimek) anotacím z \textit{API for JavaBean validation}\footnote{\url{http://beanvalidation.org/1.1/spec/}}.
+
+	Projekt pro tuto knihovnu byl založen 5.~května 2010 vývojářem Volkerem Bergmannem na stránkách \textit{Source Forge} pod licencí \textit{GNU GPL 3.0}. Knihovna je aktuálně dostupná ve verzi 1.2.0, která byla vydána 25.~září 2014 v~podobě \textit{Maven} závislosti. Od té doby nedošlo k žádným změnám, a~proto nejspíš můžeme považovat projekt za dále nevyvíjený.
+
+	\bigskip
+	\includecode{Feed4JUnitMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{Feed4JUnit}}{lst:feed4junit_maven}{xml}
+
+	Toto rozšíření obsahuje spouštěč testů \texttt{Feeder}, který umožňuje využívat parametrické metody testů. Tento spouštěč se přiřazuje testovací třídě anotací \texttt{@RunWith(Feeder.class)}. Takto anotované testovací třídy mohou mít testovací metody s parametry. Pokud parametrické testovací metody nejsou anotovány žádnými anotacemi, jsou spouštěny s různými kombinacemi parametrů, které určí spouštěč testu.
+
+	Pokud mají být parametry testovací metody načteny ze souboru, je možné anotovat tuto metodu anotací \texttt{@Source("source.csv")}. Výše popsaný spou\-štěč testů načte a zpracuje uvedený soubor a spustí testovací metodu pro každou načtenou řádku. Počet spuštění lze ovlivnit anotací \texttt{@InvocationCount}.
+
+	\bigskip
+	\includecode{Feed4JUnitSourceExample.java}{Ukázka parametrického testu s načtenými daty ze souboru}{lst:feed4junit_source_example}{java}
+
+	Pro načtení parametrů testovacích metod z databáze je nutné anotovat celou třídu testu anotací \texttt{@Database} obsahující konfiguraci databázového připojení včetně unikátního identifikátoru tohoto připojení. Poté je možné libovolnou testovací metodu anotovat anotací \texttt{@Source}, ve které je uveden unikátní identifikátor databázového připojení a \texttt{SQL} dotaz pro získání testovacích dat. Stejně jako u čtení dat ze souboru i zde je spuštěna testovací metoda pro každý vrácený řádek pro uvedený dotaz.
+
+	\bigskip
+	\includecode{Feed4JUnitDatabaseExample.java}{Ukázka parametrického testu s načtenými daty z~databáze}{lst:feed4junit_database_example}{java}
+
+	Další možností je využití připraveného datového zdroje (generátoru dat). Nejprve je nutné anotovat třídu testu anotací \texttt{@Bean}, ve které se určí unikátní identifikátor zdroje společně s dalšími parametry (třída zdroje, parametry konstruktoru, způsob konstrukce). Poté může být libovolná testovací metoda anotována anotací \texttt{@Source}, ve které musí být uveden identifikátor datového zdroje. Testovací metoda je poté spuštěna pro všechna získaná data z uvedeného datového zdroje.
+
+	Ve výše uvedených typech parametrických testů může být parametrem libovolný objekt, jak je vidět z ukázkového zdrojového kódu \ref{lst:feed4junit_database_example}, do jehož atributů jsou nastavena načtená data ze souboru, databáze či datového zdroje. Tyto objekty by měli mít bezparametrický konstruktor a \textit{gettery} a \textit{settery} pro všechny atributy. Dále tyto objekty mohou obsahovat \textqu{vnořené} objekty, které mohou být vytvořeny a naplněny načtenými daty. 
+
+	Pro generování náhodných hodnot jednotlivých parametrů je možné využít některé z připravených anotací, které například umožňují určit minimální a maximální hodnotu parametru, výčet akceptovaných hodnot, atd. Také je například možné určit anotací \texttt{@Generator} třídu generátoru, který bude použit pro generování anotovaného parametru. Díky této možnosti mohou být pro generování parametrů testů použity i další knihovny umožňující automatické či poloautomatické generování \textit{Java} objektů. Zdrojový kód \ref{lst:feed4junit_generator_example} obsahuje ukázku generátoru náhodných osob s~využitím knihovny \textit{Random Beans} \seesection{sec:random_beans}.
+
+	\bigskip
+	\includecode{Feed4JUnitGeneratorExample.java}{Ukázka parametrického testu s generátorem osob založeného na knihovně \textit{Random Beans}}{lst:feed4junit_generator_example}{java}
+
+	Tato knihovna nabízí velice užitečná rozšíření \textit{jUnit} testů, která přináší zcela odlišný způsob generování náhodných dat oproti ostatním knihovnám. Anotace jsou přímou součástí testů, a proto není nutné jimi \textqu{zatěžovat} jednotlivé datové objekty aplikace. Tím je zcela zajištěno oddělení testů od samotné aplikace. Zároveň umožňuje snadnou přípravu testů pro připravená testovací data v souborech, databázi nebo jiných datových zdrojích. Dále umožňuje přípravu testů pro náhodně generovaná data, která mohou být generována knihovnou podporující automatické či poloautomatické generování \textit{Java} objektů.
+
+	Za jedinou nevýhodu můžeme považovat zvolenou licenci \textit{GNU GPL 3.0}, která striktně vynucuje použití stejné či kompatibilní licence v aplikacích odvozených či využívajících takto licencovaný software. Avšak autor dává možnost žádosti o udělení komerční licence pro aplikace, které využívají či rozšiřují tuto knihovnu a jsou distribuovány s nekompatibilní licencí.
+
+	\section{PoDaM}
+	\label{sec:podam}
+
+	Knihovna \textit{PoDaM}\footnote{\url{https://github.com/mtedone/podam}} (\textit{POJO Data Mocker}) je užitečný nástroj pro testování, který slouží ke generování a naplnění \texttt{POJO} objektů \textqu{falešnými} daty. Umožňuje naplnění libovolného stromu objektů náhodnými daty na základě anotací. Podporuje generování generických tříd a atributů, kolekcí, polí a základních typů jazyka \textit{Java}.
+
+	 Projekt pro knihovnu \textit{PoDaM} byl založen 1.~května 2011 vývojářem Marcem Tedonem na stránkách \textit{GitHub} pod licencí \textit{MIT}. Aktuálně je dostupná v~podobě \textit{Maven} závislosti ve verzi 6.0.2, která byla vydána 27.~prosince 2015. Z historie commitů a vydaných verzí je vidět, že knihovna je aktivně vyvíjená, a proto lze očekávat podporu v případě chybné či chybějící funkcionality.
+	
+	\bigskip
+	\includecode{PoDaMMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{PoDaM}}{lst:podam_maven}{xml}
+
+	Podle dokumentace\footnote{\url{http://mtedone.github.io/podam/}} mezi hlavní vlastnosti \textit{PoDaMu} patří:
+
+	\begin{itemize} 
+		\item{Automatické prozkoumání zadaných \texttt{POJO} objektů a naplnění všech podporovaných atributů náhodnými daty s tím, že chování generování je možné upravit.}
+		\item{Podpora uživatelských anotací pro poskytování náhodných dat či vyloučení atributů z generování.}
+		\item{Možnost volby, které konstruktory budou využívány pro konstrukci objektů. Zda budou využívány konstruktory s nejmenším počtem parametrů (tzv. odlehčené \texttt{POJO} objekty) nebo konstruktory s největším počtem parametrů.}
+		\item{Podpora základních typů jazyka \textit{Java}, výčtových typů, polí, kolekcí (seznamy, sady, mapy).}
+		\item{Podpora generických typů (generických tříd a atributů).}
+		\item{Podpora uživatelských továren objektů, které není \textit{PoDaM} schopen vygenerovat a naplnit (např. kvůli chybějícím anotacím).}
+		\item{Podpora pro dodatečné vykonávání libovolných metod objektu po dokončení jeho generování a plnění.}
+	\end{itemize}
+
+	Jak již bylo uvedeno, \textit{PoDaM} umožňuje vytvoření objektu s použitím konstruktoru s nejmenším či největším počtem parametrů. Zároveň podporuje naplnění již vytvořeného objektu náhodnými daty. Zdrojový kód \ref{lst:podam_example} obsahuje ukázku těchto způsobů generování objektů a jejich naplnění náhodnými daty.
+
+	\bigskip
+	\includecode{PoDaMExample.java}{Ukázka generování a naplnění objektu osoby s využitím knihovny \textit{PoDaM}}{lst:podam_example}{java}
+
+	Dále podle dokumentace si uživatelé můžou přizpůsobit plnění generovaných objektů následujícími způsoby:
+
+	\begin{itemize} 
+		\item{Definováním globálních strategií.}
+		\item{Definováním specifické strategie pouze pro atribut.}
+		\item{Omezením číselných hodnot (určení minima, maxima, aj.) použitím anotací.}
+		\item{Přizpůsobení formátu a délky řetězců použitím anotací.}
+		\item{Vyloučením atributu z plnění použitím anotace nebo podle jeho jména.}
+		\item{Definováním metod, které budou vykonány po dokončení plnění generovaného objektu.}
+	\end{itemize}
+
+	\textit{PoDaM} by měl zároveň mít plnou podporu anotací z knihovny \textit{API for JavaBean validation}, které slouží především k určení formátu nebo okrajových podmínek anotovaných atributů a parametrů. Bohužel ale nenabízí žádné připravené generátory realistických náhodných dat jako jsou jména, adresy, apod. Avšak díky možnosti definice strategie pro některý atribut je možné využít některé z výše popisovaných knihoven, které to umožňují. 
+
+	\bigskip
+	\includecode{PoDaMAnnotationsExample.java}{Ukázka generování objektu osoby s~využitím anotací knihovny \textit{PoDaM}}{lst:podam_annotations_example}{java}
+
+	Tato knihovna se stala velikou inspirací během návrhu a vývoje této práce, protože nabízí velkou škálu způsobů a možností generování náhodných dat. Zároveň má i nejlépe zpracovanou dokumentaci s detailními ukázkami funkcionality. 
+
+	Bohužel její hlavní nevýhodou je její závislost na mnoha knihovnách, mimo jiné i na značné části \textit{Spring frameworku}. To není příliš vhodné pokud chceme využívat připravené anotace pro generování, které jsou pak součástí datových tříd aplikace, protože se takto celá aplikace stává závislá na všech závislostech \textit{PoDaMu}. Vhodnější by bylo, kdyby tato knihovna byla rozdělena na \texttt{API} (obsahující rozhraní, anotace apod.) a implementaci, protože potom by aplikace mohla být závislá pouze na \texttt{API} a testy na implementaci. Avšak sám autor uvádí v dokumentaci, že je možné si projekt stáhnout a případně knihovnu upravit.
+
+	\chapter{Návrh knihovny}
+	\label{chap:library_proposal}
+
+	\chapter{Implementace knihovny}
+	\label{chap:library_implementation}
 
 	\chapter{Závěr}
-	\label{chap:conclusion}	
+	\label{schap:conclusion}	
 	
-	Quisque iaculis mollis faucibus. Nullam vulputate pellentesque orci eget rutrum. Vestibulum a lacus a eros dapibus tincidunt. Aliquam erat volutpat. Praesent at congue nibh. Fusce tempus mi a elit luctus, vel mattis leo consequat. Morbi ultricies molestie dui ac euismod. Mauris molestie, enim in dapibus gravida, enim magna ullamcorper lectus, eget eleifend libero magna quis ante. Cras vitae elit lacus. Sed eu dolor et metus tempor vehicula eu eu nulla. Quisque felis ligula, porta non dignissim interdum, congue sed nunc. Nunc tempus eu arcu quis pretium. Cras in pulvinar mi, nec consectetur mi. Sed non consequat diam. 
 
 	\chapter*{Seznam zkratek}
 	\label{chap:abbreviations}
 	\pagestyle{plain}
-	
+	\begin{description}[leftmargin=2.25cm,style=nextline]
+		\item[API]			Application Programming Interface -- programové rozhraní aplikace, které si programátor vytvoří sám nebo použije již někým vytvořené.
+		\item[CSV]		Comma-separated values -- jednoduchý souborový formát určený ukládání tabulkových dat.
+		\item[GUI]			Graphical user interface -- umožňuje ovládání programu interaktivními grafickými prvky.
+		\item[HTML]		HyperText Markup Language -- značkovací jazyk používaný pro tvorbu webových stránek, který byl vyvinut a standardizován konsorciem W3C.
+		\item[JAR]			Java Archive -- kompresní souborový formát, používaný platformou \textit{Java} k distribuci programů a knihoven.
+		\item[JSON]		JavaScript Object Notation -- datový formát nezávislý na počítačové platformě, který je určený pro přenos dat.
+		\item[LDIF]		LDAP Data Interchange Format -- je standardizovaný formát pro textovou reprezentaci záznamů v adresáři (adresářového serveru).
+		\item[POJO]		Plain old Java object -- obyčejný \textit{Java} objekt, který je tvořen pouze atributy a jejich \textit{gettery} a \textit{settery}.
+		\item[SQL]			Structured Query Language - standardizovaný strukturovaný dotazovací jazyk, který je používán pro práci s daty v relačních databázích.
+		\item[XML]		Extensible Markup Language -- obecný značkovací jazyk, který byl vyvinut a standardizován konsorciem W3C.
+		\item[YAML]		YAML Ain't Markup Language -- snadno čitelný formát pro serializaci strukturovaných dat.
+	\end{description}
 	%\addcontentsline{toc}{chapter}{Seznam zkratek}
 
 	\bibliographystyle{csplainnat}
@@ -258,6 +573,5 @@
 	\chapter{Příloha}
 	\label{chap:attachmentl}
 
-	Pellentesque ac magna quis ante tempus rutrum. Proin vitae orci lacus. Donec consequat nibh ultricies mi elementum, ut molestie nulla porta. Aenean dapibus accumsan mauris a finibus. Maecenas sit amet rhoncus mi. Duis finibus est at tincidunt mattis. Praesent suscipit nunc et nisi auctor egestas. Ut scelerisque pretium tempor. Aliquam sit amet malesuada nulla. Ut placerat euismod neque at molestie. Praesent at mattis lacus. 
 
 \end{document}
