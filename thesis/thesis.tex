@@ -256,7 +256,7 @@
 		\let\clearpage\relax
 		\thispagestyle{empty}
 
-		\todo{FIXME} Některé druhy testů, především funkcionální a zátěžové testy, vyžadují velké množství realistických testovacích dat. Jejich příprava může být (časově) náročná a může se stát velmi snadno únavnou, obzvlášť když doménový model obsahuje příliš mnoho souvisejících tříd. Navíc s každou úpravou těchto tříd je obvykle spojena nutná úprava testovacích dat.
+		\todo{FIXME} Některé druhy testů, především funkcionální a zátěžové testy, vyžadují velké množství realistických testovacích dat. Jejich příprava a údržba může být (časově) náročná a může se stát velmi snadno únavnou, obzvlášť když doménový model obsahuje příliš mnoho souvisejících tříd. Navíc s každou úpravou těchto tříd je obvykle spojena nutná úprava testovacích dat.
 
 		Cílem této práce je návrh a~implementace nástroje, který využívá náhodné generátory za účelem automatického vytvoření takových dat. Tímto nástrojem je knihovna, která je schopna vygenerovat data pro primitivní i~komplexní atributy libovolného \emph{Java} objektu a případně i vytvořit strom objektů, které jsou navzájem propojeny referencemi. Tyto náhodné hodnoty a stromové struktury jsou vytvářeny v~závislosti na pravidlech, která jsou součástí definice tříd v podobě anotací u jednotlivých atributů. 
 		
@@ -471,7 +471,7 @@
 	\bigskip
 	\includelstlisting{Feed4JUnitMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{Feed4JUnit}}{lst:feed4junit_maven}{xml}
 
-	Pro možnost využívat parametrické testovací metody v rámci \textit{jUnit} testů je nutné použít spouštěč testů \texttt{Feeder}, který se přiřazuje testovací třídě anotací \texttt{@RunWith(Feeder.class)}. Takto anotované testovací třídy mohou mít testovací metody s parametry. Pokud parametrické testovací metody nejsou anotovány žádnými anotacemi, jsou spouštěny s různými kombinacemi parametrů, které určí spouštěč testu.
+	Podle \cite{feed4junit:doc} je pro možnost využívat parametrické testovací metody v rámci \textit{jUnit} testů nutné použít spouštěč testů \texttt{Feeder}, který se přiřazuje testovací třídě anotací \texttt{@RunWith(Feeder.class)}. Takto anotované testovací třídy mohou mít testovací metody s parametry. Pokud parametrické testovací metody nejsou anotovány žádnými anotacemi, jsou spouštěny s různými kombinacemi parametrů, které určí spouštěč testu.
 
 	Pokud mají být parametry načteny ze souboru, je možné anotovat testovací metodu anotací \texttt{@Source("source.csv")}. Výše popsaný spou\-štěč testů načte a zpracuje uvedený soubor a spustí testovací metodu pro každou načtenou řádku. Počet spuštění lze ovlivnit anotací \texttt{@InvocationCount}.
 
@@ -506,7 +506,7 @@
 	\bigskip
 	\includelstlisting{PoDaMMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{PoDaM}}{lst:podam_maven}{xml}
 
-	Podle dokumentace\footnote{\url{http://mtedone.github.io/podam/}} mezi hlavní vlastnosti \textit{PoDaMu} patří:
+	Podle \cite{podam:doc} mezi hlavní vlastnosti \textit{PoDaMu} patří:
 
 	\begin{itemize} 
 		\item{Automatické prozkoumání zadaných \texttt{POJO} objektů a naplnění všech podporovaných atributů náhodnými daty s tím, že chování generování je možné upravit.}
@@ -523,7 +523,7 @@
 	\bigskip
 	\includelstlisting{PoDaMExample.java}{Ukázka generování a naplnění objektu osoby s využitím knihovny \textit{PoDaM}}{lst:podam_example}{java}
 
-	Dále podle dokumentace si uživatelé můžou přizpůsobit plnění generovaných objektů následujícími způsoby:
+	Dále podle \cite{podam:doc} si uživatelé můžou přizpůsobit plnění generovaných objektů následujícími způsoby:
 
 	\begin{itemize} 
 		\item{Definováním globálních strategií.}
@@ -545,6 +545,114 @@
 
 	\chapter{Návrh knihovny}
 	\label{chap:library_proposal}
+	\comment{
+	Hlavním cílem je vytvoření nástroje, který umožní generování testovacích dat na základě definicí objektů (tříd) obohacených o konkrétní anotace. Tímto způsobem je struktura dat snadno viditelná přímo ze zdrojových kódů aplikace a není skryta v testech. Navíc jsou použity stejné definice pro všechny testy a to pomáhá testerům, protože  
+
+	Je nutno poznamenat, že i přes skutečnost, že je myšlenka spojení definic datových objektů s popisem 
+
+	\section{Struktura knihovny}
+	\label{sec:library_structure}
+
+	\section{Použití knihovny}
+	\label{sec:library_usage}
+
+	\section{Analýza tříd}
+	\label{sec:class_analysis}
+
+	\subsection{Typy závislostí}
+	\label{sec:types_of_dependencies}
+	}
+
+	\section{Generátory a jejich anotace}
+	\label{sec:generators_and_annotations}
+	
+	Generátory (náhodných) hodnot můžeme rozdělit do tří hlavních skupin: 
+
+	\begin{enumerate}
+		\item{Číselné generátory, které jsou odpovědné za generování celočíselných hodnot nebo desetinných hodnot (čísla s plovoucí čárkou).}
+		\item{Textové generátory, které se používají pro vytváření řetězců v souladu s pravidly určujícími délku, jazyk nebo strukturu (formát) řetězce.}
+		\item{Ostatní generátory, které jsou zodpovědné za generování různých \textit{Java} objektů se specifickou strukturou jako jsou logické hodnoty, výčtové typy, atd.}
+	\end{enumerate}
+
+	Každý atribut může být anotován maximálně jednou anotací pro generování hodnot. Pokud atribut není anotován žádnou anotací, bude ignorován podobně jako při použití anotace \texttt{@Ignore} \seesection{sec:ignore_strategy}.
+
+	\subsection{Číselné generátory}
+	\label{sec:number_generators}
+	
+	\textit{Java} umožňuje generování náhodných čísel, ale obsahuje pouze omezený počet generátorů s~různými rozděleními pravděpodobnosti. Aktuálně podporuje pouze rovnoměrné rozdělení pro celočíselné hodnoty na celém jejich intervalu. Pro desetinné hodnoty podporuje generování pouze na intervalu $[0, 1)$ se spojitým rovnoměrným či normálním (Gaussovo) rozdělením. 
+
+	Kvůli omezeným možnostem \textit{Javy} bude nutná implementace vlastních generátorů pro další druhy pravděpodobnostních rozdělení. Nebo bude nutné využít knihovny, která tyto generátory má již připravené. Jednou z nich je například knihovna \textit{Uncommons Maths}\footnote{\url{http://maths.uncommons.org}}, která je dostupná pod licencí \textit{Apache License 2.0} a poskytuje mimo jiné sadu různých generátorů náhodných čísel. 
+
+	\bigskip
+	Knihovna \textit{Uncommons Maths} obsahuje následující generátory náhodných číselných hodnot:
+
+	\begin{itemize}
+		\item{Generátor desetinných hodnot normálním (Gaussovo) rozdělením;}
+		\item{Generátor desetinných hodnot se spojitým rovnoměrným rozdělením;}
+		\item{Generátor celočíselných hodnot s diskrétním rovnoměrným rozdělením;}
+		\item{Generátor celočíselných hodnot s binomickým rozdělení;}
+		\item{Generátor celočíselných hodnot s Poissonovo rozdělením;}
+		\item{Generátor desetinných hodnot s exponenciálním rozdělením.}
+	\end{itemize}
+
+	
+
+	\subsection{Textové generátory}
+	\label{sec:text_generators}
+
+	\subsubsection{Kategorický generátor}
+	\label{sec:categorical_generator}
+
+	 \textit{Java} umožňuje v anotacích deklarovat parametry jako pole řetězců či číselných hodnot s dynamickou velikostí. Díky tomu je možné pro generování náhodných řetězců připravit generátor s kategorickým rozdělením, který by vracel hodnoty v závislosti na zadaných pravděpodobností. Anotace pro tento generátor bude mít povinný parametr pro pole řetězců a nepovinný parametr pro pole pravděpodobností výskytu hodnot. Aby bylo zjištěno, že součet pravděpodobností bude vždy roven 1, budou hodnoty pravděpodobností normalizovány generátorem.
+
+	\bigskip
+	\begin{lstlisting}[caption=Ukázka anotace pro kategorický generátor řetězců, label=lst:random_string_example, style=java]
+	@RandomString(
+		value = {"string1", "string2", "string3"},
+		probabilities = {0.3, 0.5, 0.2}
+	)
+	\end{lstlisting}
+
+	\subsection{Ostatní generátory}
+	\label{sec:other_generators}
+
+	Mezi tyto generátory můžeme zařadit pouze generátor náhodných logických hodnot, který podle zadané pravděpodobnosti vrátí \texttt{true} nebo \texttt{false}. Dalším generátorem může být generátor náhodných znaků v určeném rozmezí.
+
+	Dalším podporovaným typem atributů je \texttt{Class}, který se může vyskytovat v atributech anotací. Pro generování hodnot atributů deklarovaných tímto typem mohou mohou být využity anotace pro \textit{ClassProviders} \seesection{sec:newinstance_strategy}.
+
+	Do této skupiny generátorů by mohl být zařazen generátor výčtových typů, který by využíval kategorické rozdělení, ale bohužel \textit{Java} neumožňuje deklaraci obecného výčtového typu v parametrech anotací. Kvůli tomu není jednoduché připravit obecnou anotaci pro všechny výčtové typy. Jedinou možností by byla anotace, která by obsahovala parametr pro jména konstant, třídu výčtového typu a pravděpodobnosti jednotlivých konstant. Bohužel tento způsob není moc vhodný, protože v případě změny názvu některé konstanty se tato změna nepropíše do řetězcových názvů v anotaci. Z~tohoto důvodu nebyla připravena žádná anotace pro výčtové typy, ale je zde možnost, aby si jí uživatel připravil sám pro daný druh výčtového typu.
+
+	Stejný problém nastává pro anotace pro konstanty objektů, které by pro generování využívaly kategorické rozdělení. Příkladem by mohla být anotace pro generování barev třídy \texttt{java.awt.Color} podle konstant, které tato třída obsahuje. Bohužel i zde \textit{Java} neumožňuje v parametrech anotací používat objekty, a proto by tyto konstanty musely být referovány pouze podle jejich jména. To přináší stejné problémy jako u návrhu anotace pro výčtové typy.
+
+	Seznam všech ostatních podporovaných generátorů bude doplněn během implementace knihovny, ale vesměs do této kategorie spadají všechny generátory, které si uživatelé (testeři) připraví sami v závislosti na potřebách během testování.
+
+	\section{Osazovače a jejich anotace}
+	\label{sec:populators_and_annotations}
+
+	\subsection{Pole a kolekce}
+	\label{sec:arrays_and_collections}
+
+	Kvůli hojnému využití polí a kolekcí byly navrženy anotace, které slouží k~určení způsobu jejich generování a osazování. Anotace pro generování polí a kolekcí musí být použity v kombinaci s anotacemi pro generování hodnot atributů. Dále mohou být kombinovány s ostatními anotacemi pro osazování atributů (např. anotace \texttt{@NumberValue}).
+
+	Pro generování polí může být využita anotace \texttt{@ArrayValue}, která obsahuje parametry pro určení minimální, maximální nebo přesné velikosti vygenerovaného pole. Dále umožňuje nastavení cílového datového typu vytvořeného pole. To je velice užitečné v případě, kdy je pole deklarováno jako pole rozhraní nebo abstraktních tříd (např. \texttt{Number}). Použití anotace pro generování polí je znázorněno ve zdrojovém kódu \ref{lst:array_value_example}.
+
+	\bigskip
+	\begin{lstlisting}[caption=Ukázka využití anotace \texttt{@ArrayValue} pro generování pole čísel s velikostí v rozmezí mezi 10 a 100, label=lst:array_value_example, style=java]
+	@ArrayValue(min = 10, max = 100)
+	@GaussianGenerator(mean = 10, variance = 0.5)
+	protected double[] array;
+	\end{lstlisting}
+	
+	Anotace pro generování kolekcí je velice podobná anotaci pro generování polí. Pro generování kolekcí může být využita anotace \texttt{@CollectionValue}, která má stejné parametry jako anotace pro generování polí. Avšak generování kolekcí přináší problém s generováním sad, u kterých minimální či přesná velikost nemusí být shodná s konečnou velikostí vygenerované sady hodnot, protože sada neumožňuje uchování více shodných hodnot. Je to prevence nekonečné smyčky při generování hodnot, kdy by použitý generátor či osazovač poskytuje pouze omezené množství hodnot. Použití anotace pro generování kolekcí je znázorněno ve zdrojovém kódu \ref{lst:collection_value_example}.
+
+	\bigskip
+	\begin{lstlisting}[caption=Ukázka využití anotace \texttt{@CollectionValue} pro generování kolekce čísel s přesnou velikostí 255, label=lst:collection_value_example, style=java]
+	@CollectionValue(size = 255, target = ArrayList.class)
+	@GaussianGenerator(mean = 10, variance = 0.5)
+	protected Collection<Double> collection;
+	\end{lstlisting}
+
+	Ve zdrojovém kódu \ref{lst:collection_value_example} si můžeme všimnou parametru \texttt{target}, který slouží k ručení cílového typu (implementace) kolekce v případě, že atribut je deklarován rozhraním nebo abstraktní třídou. Pokud tento atribut nebude nastaven, bude v takovém případě použita výchozí hodnota (např. \texttt{ArrayList} pro rozhraní \texttt{List} nebo \texttt{Collection}). Seznam výchozích implementací bude upřesněn během implementace.
 
 	\chapter{Implementace knihovny}
 	\label{chap:library_implementation}

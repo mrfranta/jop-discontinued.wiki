@@ -1,8 +1,20 @@
-\begin{thebibliography}{0}
+\begin{thebibliography}{2}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem{feed4junit:doc}
+BERGMANN, V.
+\newblock Feed4JUnit.
+\newblock [online], 2014 [cit. 27. dubna 2016].
+\newblock Dostupn{\'{e}} z: \url{http://databene.org/feed4junit.html}.
+
+\bibitem{podam:doc}
+TEDONE, M.
+\newblock podam.
+\newblock [online], 2015 [cit. 27. dubna 2016].
+\newblock Dostupn{\'{e}} z: \url{http://mtedone.github.io/podam/}.
 
 \end{thebibliography}
