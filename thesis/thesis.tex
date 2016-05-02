@@ -557,19 +557,16 @@
 
 	\todo{FINISH ME!}
 
+	\comment{
+	
 	Knihovnu můžeme rozdělit do dvou hlavních částí: analyzátor tříd a populátor objektů, který využívá náhodné generátory, které by mohly být považovány za třetí část knihovny.
 	
 	Generátory náhodných dat jsou zodpovědné za generování hodnot v~závislosti na pravidlech uvedených v~anotacích. Generátory mohou být použity společně s populátory hodnot, které umožňují jejich formátování, transformaci, apod.
 
-	\comment{
-	
 
 	Analyzátor tříd je zodpovědný za načítání tříd, které by měly být . Analyzátor také Tato část knihovny je spíše logického 
 
 	Plnič objektů umožňuje snadné vytváření velkých kolekcí náhodných dat
-
-
-
 
 	}
 
@@ -601,7 +598,7 @@
 		\end{center}
 	\end{figure}
 
-	\section{Závislosti tříd a jejich atributů}
+	\section{Závislost tříd a jejich atributů}
 	\label{sec:dependencies}
 
 	Každý \textit{Java} objekt může obsahovat reference na jiné objekty (závislosti), které je nutné nastavit v~případě rekurzivního generování. Zároveň některé atributy mohou být závislé na ostatních atributech, a nebo na atributech těchto závislostí. Generování hodnot pro nezávislé atributy je vcelku jednoduchý úkol, ale práce se závislostmi přináší několik problémů. Je nutné analyzovat strukturu generovaných tříd, aby bylo možné určit pořadí generování instancí, nastavování referencí a generování závislých atributů.
@@ -693,10 +690,20 @@
 
 	Výše uvedené rozhraní \texttt{InstanceMatcher} bude mít dvě metody. Metoda \texttt{supports} bude sloužit k filtraci tříd, jejichž instance mohou být předány metodě \texttt{matches}. Ta by měla rozhodnout, zda předaná instance vyhovuje definovaným podmínkám. 
 	
-	\subsection{Generování závislostí}
+	\subsection{Generování závislých tříd}
 	\label{sec:generating_of_dependent_classes}
 
-	
+	Je-li použito rekurzivní generování, musí být celý proces generování rozdělen do dvou částí. Nejprve jsou vygenerovány všechny instance tříd, které jsou spojeny referencemi. Poté jsou vygenerovány hodnoty atributů a jsou vyřešeny závislosti mezi nimi. Je možné, že datové objekty obsahují kruhovou závislost, ale na rozdíl od kruhové závislosti mezi atributy, lze tuto závislost snadno vyřešit využitím strategie pro hledání instancí. Algoritmus pro generování instancí bude pracovat následujícím způsobem:
+
+	\begin{enumerate}
+		\item{Vytvoří se generovaná třída.}
+		\item{Zkontroluje se, zda daná třída vytvoří kruhovou závislost v grafu závislostí. Pokud ano, je odkaz na tuto závislost nastaven na \texttt{null}. V~opačném případě je pro ni vytvořena nová instance a třída je přidána jako nový uzel v grafu závislostí.}
+		\item{Jsou vyhledány všechny atributy s anotací \texttt{@NewInstance}, pro které se rekurzivně pokračuje na krok 2.}
+	\end{enumerate}
+
+	Tím je vytvořen strom závislostí se všemi třídami, pro které měly být vytvořeny nové instance. Je nutné poznamenat, že strategie vytváření nových instancí (anotace \texttt{@NewInstance}) je použita pouze v případě, kdy nevytvoří kruhovou závislost mezi třídami, protože jinak by došlo k nekonečné rekurzi. Z~toho důvodu jsou reference na tyto třídy nastaveny na \texttt{null}.
+
+	\todo{Finish me, this is recursion hell :(}
 
 	\subsection{Závislost atributů}
 	\label{sec:expressions}
@@ -718,7 +725,7 @@
 	\section{Generátory a jejich anotace}
 	\label{sec:generators_and_annotations}
 	
-	Generátory (náhodných) hodnot můžeme rozdělit do tří hlavních skupin: 
+	Generátory náhodných hodnot můžeme rozdělit do tří hlavních skupin: 
 
 	\begin{enumerate}
 		\item{Číselné generátory, které jsou odpovědné za generování celočíselných hodnot nebo desetinných hodnot (čísla s~plovoucí čárkou).}
@@ -731,11 +738,10 @@
 	\subsection{Číselné generátory}
 	\label{sec:number_generators}
 	
-	\textit{Java} umožňuje generování náhodných čísel, ale obsahuje pouze omezený počet generátorů s~různými rozděleními pravděpodobnosti. Aktuálně podporuje pouze rovnoměrné rozdělení pro celočíselné hodnoty na celém jejich intervalu. Pro desetinné hodnoty podporuje generování pouze na intervalu $[0, 1)$ se spojitým rovnoměrným či normálním (Gaussovo) rozdělením. 
+	\textit{Java} umožňuje generování náhodných čísel, ale obsahuje pouze omezený počet generátorů s~různými rozděleními pravděpodobnosti. Aktuálně podporuje pouze diskrétní rovnoměrné rozdělení pro celočíselné hodnoty na celém jejich intervalu. Pro desetinné hodnoty podporuje generování pouze na intervalu $[0, 1)$ se spojitým rovnoměrným či normálním (Gaussovo) rozdělením. 
 
-	Kvůli omezeným možnostem \textit{Javy} bude nutná implementace vlastních generátorů pro další druhy pravděpodobnostních rozdělení. Nebo bude nutné využít knihovny, která tyto generátory má již připravené. Jednou z~nich je například knihovna \textit{Uncommons Maths}\footnote{\url{http://maths.uncommons.org}}, která je dostupná pod licencí \textit{Apache License 2.0} a poskytuje mimo jiné sadu různých generátorů náhodných čísel. 
+	Kvůli omezeným možnostem \textit{Javy} bude nutná implementace vlastních generátorů pro další druhy pravděpodobnostních rozdělení, nebo bude nutné využít knihovny, která tyto generátory má již připravené. Jednou z~nich je například knihovna \textit{Uncommons Maths}\footnote{\url{http://maths.uncommons.org}}, která je dostupná pod licencí \textit{Apache License 2.0} a poskytuje mimo jiné sadu různých generátorů náhodných čísel. 
 
-	\bigskip
 	Knihovna \textit{Uncommons Maths} obsahuje následující generátory náhodných číselných hodnot:
 
 	\begin{itemize}
@@ -747,10 +753,12 @@
 		\item{Generátor desetinných hodnot s~exponenciálním rozdělením.}
 	\end{itemize}
 
-	
+	\todo{FINISH ME!}
 
 	\subsection{Textové generátory}
 	\label{sec:text_generators}
+
+	\todo{FINISH ME!}
 
 	\subsubsection{Kategorický generátor}
 	\label{sec:categorical_generator}
@@ -768,6 +776,8 @@
 	\subsection{Ostatní generátory}
 	\label{sec:other_generators}
 
+	\todo{FINISH ME!}
+
 	Mezi tyto generátory můžeme zařadit pouze generátor náhodných logických hodnot, který podle zadané pravděpodobnosti vrátí \texttt{true} nebo \texttt{false}. Dalším generátorem může být generátor náhodných znaků v~určeném rozmezí.
 
 	Dalším podporovaným typem atributů je \texttt{Class}, který se může vyskytovat v~atributech anotací. Pro generování hodnot atributů deklarovaných tímto typem mohou mohou být využity anotace pro \textit{ClassProviders} \seesection{sec:strategy_new_instance}.
@@ -778,8 +788,10 @@
 
 	Seznam všech ostatních podporovaných generátorů bude doplněn během implementace knihovny, ale vesměs do této kategorie spadají všechny generátory, které si uživatelé (testeři) připraví sami v~závislosti na potřebách během testování.
 
-	\section{Osazovače a jejich anotace}
+	\section{Populátory a jejich anotace}
 	\label{sec:populators_and_annotations}
+
+	\todo{FINISH ME!}
 
 	\subsection{Pole a kolekce}
 	\label{sec:arrays_and_collections}
@@ -808,6 +820,8 @@
 
 	\section{Uživatelské anotace}
 	\label{sec:custom_annotations}
+
+	\todo{FINISH ME!}
 
 	\chapter{Implementace knihovny}
 	\label{chap:library_implementation}
