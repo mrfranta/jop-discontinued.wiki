@@ -1,4 +1,4 @@
-\begin{thebibliography}{2}
+\begin{thebibliography}{3}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -10,6 +10,13 @@ BERGMANN, V.
 \newblock Feed4JUnit.
 \newblock [online], 2014 [cit. 27. dubna 2016].
 \newblock Dostupn{\'{e}} z: \url{http://databene.org/feed4junit.html}.
+
+\bibitem{forman:reflection}
+FORMAN, I.~R. -- FORMAN, N.
+\newblock \emph{Java Reflection in Action}.
+\newblock Portland~: Manning Publications, 2004.
+\newblock 300 s.
+\newblock ISBN 978-1932394184.
 
 \bibitem{podam:doc}
 TEDONE, M.
