@@ -255,10 +255,8 @@
 		\label{chap:abstract_cz}
 		\let\clearpage\relax
 		\thispagestyle{empty}
-		
-		Cílem této práce je návrh a~implementace knihovny, která je schopna v~závislosti na anotacích generovat (náhodná) data pro primitivní i~komplexní atributy libovolného \emph{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi. 
 
-		V rámci teoretické části práce jsou popsány základy testování aplikací se zaměřením na druhy testů, které vyžadují realistická testovací data. Dále jsou popsány metody generování náhodných čísel a~dat. Závěr teoretické části je věnován popisu existujících nástrojů pro generování náhodných testovacích dat. Praktická část je zaměřena na samotný návrh a~implementaci knihovny pro automatické generování testovacích dat na základě anotací.
+		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejíž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou vytvářeny podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. Vytvořeným nástrojem je knihovna, která byla navržena a~implementována tak, aby byla schopna, na základě anotací, generovat náhodná data pro primitivní i komplexní atributy libovolného \textit{Java} objektu a~případně i vytvořit graf objektů, které jsou navzájem propojeny referencemi. Tato~knihovna může nalézt mnohá uplatnění v testování software a~zároveň nabízí prostor pro její budoucí rozšíření.
 
 		\chapter*{Abstract}
 		\label{chap:abstract}
@@ -284,20 +282,15 @@
 
 	Za účelem zajištění spolehlivosti vyvíjených aplikací je testování velice důležitou součástí procesu vývoje. Jelikož se aplikace stávají čím dál tím složitějšími a~jejich vývoj se stává dražším, je velice důležitá automatizace každého procesu, který ji umožňuje. Jedním z~těchto procesů je právě testování. Mnoho druhů testů je nyní prováděno automaticky bez potřeby testera (např. jednotkové či integrační testy), avšak příprava testů je převážně manuální proces, při kterém musí být většina kódu vytvořena ručně.
 
-	Jedním z~hlavních problémů testování aplikací je příprava testovacích dat. V~některých typech testů (např. testy uživatelských rozhraní) jsou testovány pouze jednoduché hodnoty jako jsou čísla, data, řetězce, aj. Jiné testy jsou však zaměřeny na samotné jádro aplikace (např. doménový model), kde je často potřeba vytvářet netriviální testovací objekty, které se skládají nejenom z~již zmiňovaných jednoduchých hodnot, ale také obsahují odkazy na jiné objekty a tím vytvářejí různě komplexní struktury. 
+	Jedním z~hlavních problémů testování aplikací je příprava testovacích dat. V~některých typech testů (např. testy uživatelských rozhraní) jsou testovány pouze jednoduché hodnoty jako jsou čísla, data, řetězce, aj. Jiné testy jsou však zaměřeny na samotné jádro aplikace (např. doménový model), kde je často potřeba vytvářet netriviální testovací objekty, které se skládají nejenom z~již zmiňovaných jednoduchých hodnot, ale také obsahují odkazy na jiné objekty, a~tím vytvářejí různě komplexní struktury. 
 	
-	Příprava testovacích dat je navíc únavný a stále se opakující úkol, a proto si testeři pomáhají využitím náhodných generátorů, které jsou k~dispozici ve většině programovacích jazyků. Tyto generátory mohou být snadno použity pro vytvoření testovacích dat, ale obvykle jsou určeny pouze pro generování číselných či logických hodnot, a proto si musí testeři připravit vlastní generátory. To ale vyžaduje, aby měli hlubší znalost testovaných datových struktur, aby mohli jednotlivé generátory správně nakonfigurovat. Navíc některé atributy testovaných objektů mohou být závislé na ostatních (například hmotnost a velikost objektu), a tato závislost by měla být respektována při jejich generování. 
+	Některé druhy testů, především funkcionální a~zátěžové testy, vyžadují velké množství realistických testovacích dat. Jejich příprava je únavný a~stále se opakující úkol, a~proto si testeři pomáhají využitím náhodných generátorů, které jsou k~dispozici ve většině programovacích jazyků. Tyto generátory mohou být snadno použity pro vytvoření testovacích dat, ale obvykle jsou určeny pouze pro generování číselných či logických hodnot, a proto si musí testeři připravit vlastní generátory. To ale vyžaduje, aby měli hlubší znalost testovaných datových struktur, aby mohli jednotlivé generátory správně nakonfigurovat. Navíc některé atributy testovaných objektů mohou být závislé na ostatních (například hmotnost a~velikost objektu), a~tato závislost by měla být respektována při jejich generování. 
 	
-	Tento způsob přípravy přináší mnoho kódu, který jsou testeři nuceni manuálně vytvořit, protože je nutné připravit a nastavit všechny objekty před tím, než mohou být použity pro testování. To obnáší často tvorbu obsáhlých metod, které obsahují pouze volání odpovídajících konstruktorů a \textit{setterů}. Údržba těchto metod může být velice obtížná, protože se struktura jednotlivých objektů může časem změnit, a tím znehodnotit celý test. To narušuje výhody automatizovaného testování a obvykle nutí testery k~úpravě testů při každé změně. 	
+	Tento způsob přípravy testů přináší mnoho kódu, který jsou testeři nuceni manuálně vytvořit, protože je nutné připravit a~nastavit všechny objekty před tím, než mohou být použity pro testování. To obnáší často tvorbu obsáhlých metod, které obsahují pouze volání odpovídajících konstruktorů a~\textit{setterů}. Údržba těchto metod může být velice obtížná, protože se struktura jednotlivých objektů může časem změnit, a~tím znehodnotit celý test. To narušuje výhody automatizovaného testování a~obvykle nutí testery k~úpravě testů při každé změně. 	
 
-	Proto vznikla tato práce, jejíž cílem je návrh a implementace knihovny, která bude schopna vygenerovat (náhodná) data pro atributy libovolného \emph{Java} objektu a případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi, v~závislosti na pravidlech, která jsou součástí definice tříd v~podobě anotací u~jednotlivých atributů. Tím by mělo dojít k~eliminaci manuálních příprav testovacích dat a problémů s~tím souvisejících.
+	Proto vznikla tato práce, jejíž cílem je návrh a~implementace knihovny, která bude schopna vygenerovat (náhodná) data pro atributy libovolného \emph{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi, v~závislosti na pravidlech, která jsou součástí definice tříd v~podobě anotací u~jednotlivých atributů. Tím by mělo dojít k~eliminaci manuálních příprav testovacích dat a~problémů s~tím souvisejících.
 
-	V rámci teoretické části jsou popsány základy testování aplikací se zaměřením na druhy testů, které vyžadují realistická testovací data. Tato data musí být připravena, a proto jsou zde popsány metody generování náhodných čísel a dat, které mohou být vyžity právě pro jejich přípravu. Závěr teoretické části je věnován popisu existujících nástrojů a technik pro generování náhodných testovacích dat. Praktická část je zaměřena na samotný návrh a implementaci knihovny pro automatické generování testovacích dat na základě anotací.
-
-	\comment{
-	\chapter{Testování software}
-	\label{chap:software_testing}
-	}
+	V rámci teoretické části jsou popsány metody generování náhodných čísel a~dat, které bude možné využít během návrhu a~implementace knihovny. Dále jsou popsány existující nástroje a~techniky pro generování náhodných testovacích dat. Praktická část je zaměřena na samotný návrh a~implementaci knihovny pro automatické generování testovacích dat na základě anotací. Závěr praktické části bude věnován možnostem dalšího rozšíření implementované knihovny a~možnostem jejího praktického využití při testování software.
 
 	\chapter{Generování náhodných dat}
 	\label{chap:random_data}
@@ -306,7 +299,7 @@
 	\chapter{Existující nástroje pro generování testovacích dat}
 	\label{chap:existing_solutions}
 
-	Před samotným návrhem a implementací této práce bylo nejprve nutné najít a prozkoumat již existující řešení pro generování náhodných testovacích dat, která by mohla být použita jako inspirace během návrhu nebo využita či rozšířena během implementace.
+	Před samotným návrhem a~implementací této práce bylo nejprve nutné najít a prozkoumat již existující řešení pro generování náhodných testovacích dat, která by mohla být použita jako inspirace během návrhu nebo využita či rozšířena během implementace.
 
 	V současné době existuje mnoho nástrojů umožňujících generování komplexních testovacích dat, ale většinou jsou primárně určeny pro testování webových služeb a umožňují pouze vytváření datových souborů ve formátech \texttt{JSON}, \texttt{CSV}, \texttt{XML}, aj. Tyto soubory je poté nutné načíst, zpracovat a výsledná data poté nastavit do atributů \textit{Java} objektů.
 
@@ -863,19 +856,22 @@
 	\bigskip
 	\includelstlisting{jop/PropertyPopulatorsOrderExample.java}{Ukázka zřetězení anotací populátorů a anotace pro určení jejich pořadí}{lst:populators_order_example}{java}
 
-	\section{Uživatelské anotace}
-	\label{sec:custom_annotations}
-
-	Během návrhu knihovny byla navržena pouze základní množina anotací, které mohou být užitečné v~mnoha aplikacích. Bohužel tato množina je velice omezená, a tak se může stát, že programátor nebo tester bude vyžadovat specifickou anotaci pro otestování aplikace. Pro tuto možnost byla zvážena možnost využití uživatelských anotací, které mohou být použity pro generátory hodnot, poulátory, poskytovatele tříd, apod. Jedinou výjimkou jsou anotace pro strategie generování závislostí, které tuto možnost nenabízí.
-
-	Existují dva způsoby přípravy uživatelských anotací. Následující odstavce budou pro jednoduchost věnovány přípravě uživatelských anotací pro generátory hodnot, ale mohou být analogicky připraveny i~pro ostatní části knihovny.
-
-	První možností uživatelských rozhraní jsou anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot je připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující rozhraní \texttt{ValueGenerator}. V~případě, že dané rozhraní nevyžaduje žádné parametry, je možné 
-	
-\todo{FINISH ME!}
 
 	\chapter{Implementace knihovny}
 	\label{chap:library_implementation}
+
+	\section{Uživatelské anotace}
+	\label{sec:custom_annotations}
+
+\todo{FINISH ME!}
+
+	Během návrhu knihovny byla navržena pouze základní množina anotací, které mohou být užitečné v~mnoha aplikacích. Bohužel tato množina je velice omezená, proto se může stát, že programátor nebo tester bude vyžadovat specifickou anotaci, která není součástí knihovny. Proto byla navržena možnost použití uživatelských anotací, které mohou být použity pro generátory hodnot, populátory hodnot, poskytovatele tříd, atd. Jedinou výjimkou jsou anotace pro strategie generování závislostí, které tuto možnost nenabízí.
+
+	Existují dva způsoby přípravy uživatelských anotací. Následující odstavce budou pro jednoduchost věnovány přípravě uživatelských anotací pro generátory hodnot, ale mohou být analogicky připraveny i~pro ostatní podporované anotace.
+
+	První možností je využití anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot byla připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující generické rozhraní \texttt{ValueGenerator}. Generátory obecně vyžadují pro generování hodnot parametry, které jsou předány generující metodě v~podobě anotace, kterou je anotován atribut. Typ vyžadovaných parametrů je deklarován v generickém parametru rozhraní. Pokud generátor nevyžaduje žádné parametry, je možné použít pomocnou anotaci \texttt{@EmptyParameters}. 
+
+	Pokud generátor vyžaduje parametry, je možné vytvořit uživatelskou anotaci, která bude sloužit jako parametry pro uživatelský generátor, a která musí být anotována anotací \texttt{@CustomParameters}.
 
 	\chapter{Možnosti rozšíření knihovny}
 	\label{chap:library_extension}
@@ -897,6 +893,7 @@
 		\item[HTTP]		Hypertext Transfer Protocol --  internetový protokol určený pro výměnu hypertextových dokumentů.
 		\item[JAR]			Java Archive -- kompresní souborový formát, používaný platformou \textit{Java} k~distribuci programů a knihoven.
 		\item[JSON]		JavaScript Object Notation -- datový formát nezávislý na počítačové platformě, který je určený pro přenos dat.
+		\item[JVM]			Java Virtual Machine -- virtuální stroj, který slouží ke spuštění počítačových programů vytvořených v~jazyce Java.
 		\item[LDIF]		LDAP Data Interchange Format -- je standardizovaný formát pro textovou reprezentaci záznamů v~adresáři (adresářového serveru).
 		\item[POJO]		Plain old Java object -- obyčejný \textit{Java} objekt, který je tvořen pouze atributy a jejich \textit{gettery} a \textit{settery}.
 		\item[REST]		Representational state transfer -- způsob jednoduchého vytvoření, čtení, úpravy nebo smazání informací ze serveru s~použitím HTTP volání.
