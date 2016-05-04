@@ -216,7 +216,7 @@
 \titlett{z~anotací}
 \university{Západočeská univerzita v~Plzni}
 \faculty{Fakulta aplikovaných věd}
-\department{Katedra informatiky a výpočetní techniky}
+\department{Katedra informatiky a~výpočetní techniky}
 \subject{\DocSubject}
 \town{Plzeň}
 % End
@@ -284,7 +284,7 @@
 
 	Jedním z~hlavních problémů testování aplikací je příprava testovacích dat. V~některých typech testů (např. testy uživatelských rozhraní) jsou testovány pouze jednoduché hodnoty jako jsou čísla, data, řetězce, aj. Jiné testy jsou však zaměřeny na samotné jádro aplikace (např. doménový model), kde je často potřeba vytvářet netriviální testovací objekty, které se skládají nejenom z~již zmiňovaných jednoduchých hodnot, ale také obsahují odkazy na jiné objekty, a~tím vytvářejí různě komplexní struktury. 
 	
-	Některé druhy testů, především funkcionální a~zátěžové testy, vyžadují velké množství realistických testovacích dat. Jejich příprava je únavný a~stále se opakující úkol, a~proto si testeři pomáhají využitím náhodných generátorů, které jsou k~dispozici ve většině programovacích jazyků. Tyto generátory mohou být snadno použity pro vytvoření testovacích dat, ale obvykle jsou určeny pouze pro generování číselných či logických hodnot, a proto si musí testeři připravit vlastní generátory. To ale vyžaduje, aby měli hlubší znalost testovaných datových struktur, aby mohli jednotlivé generátory správně nakonfigurovat. Navíc některé atributy testovaných objektů mohou být závislé na ostatních (například hmotnost a~velikost objektu), a~tato závislost by měla být respektována při jejich generování. 
+	Některé druhy testů, především funkcionální a~zátěžové testy, vyžadují velké množství realistických testovacích dat. Jejich příprava je únavný a~stále se opakující úkol, a~proto si testeři pomáhají využitím náhodných generátorů, které jsou k~dispozici ve většině programovacích jazyků. Tyto generátory mohou být snadno použity pro vytvoření testovacích dat, ale obvykle jsou určeny pouze pro generování číselných či logických hodnot, a~proto si musí testeři připravit vlastní generátory. To ale vyžaduje, aby měli hlubší znalost testovaných datových struktur, aby mohli jednotlivé generátory správně nakonfigurovat. Navíc některé atributy testovaných objektů mohou být závislé na ostatních (například hmotnost a~velikost objektu), a~tato závislost by měla být respektována při jejich generování. 
 	
 	Tento způsob přípravy testů přináší mnoho kódu, který jsou testeři nuceni manuálně vytvořit, protože je nutné připravit a~nastavit všechny objekty před tím, než mohou být použity pro testování. To obnáší často tvorbu obsáhlých metod, které obsahují pouze volání odpovídajících konstruktorů a~\textit{setterů}. Údržba těchto metod může být velice obtížná, protože se struktura jednotlivých objektů může časem změnit, a~tím znehodnotit celý test. To narušuje výhody automatizovaného testování a~obvykle nutí testery k~úpravě testů při každé změně. 	
 
@@ -299,34 +299,34 @@
 	\chapter{Existující nástroje pro generování testovacích dat}
 	\label{chap:existing_solutions}
 
-	Před samotným návrhem a~implementací této práce bylo nejprve nutné najít a prozkoumat již existující řešení pro generování náhodných testovacích dat, která by mohla být použita jako inspirace během návrhu nebo využita či rozšířena během implementace.
+	Před samotným návrhem a~implementací této práce bylo nejprve nutné najít a~prozkoumat již existující řešení pro generování náhodných testovacích dat, která by mohla být použita jako inspirace během návrhu nebo využita či rozšířena během implementace.
 
-	V současné době existuje mnoho nástrojů umožňujících generování komplexních testovacích dat, ale většinou jsou primárně určeny pro testování webových služeb a umožňují pouze vytváření datových souborů ve formátech \texttt{JSON}, \texttt{CSV}, \texttt{XML}, aj. Tyto soubory je poté nutné načíst, zpracovat a výsledná data poté nastavit do atributů \textit{Java} objektů.
+	V současné době existuje mnoho nástrojů umožňujících generování komplexních testovacích dat, ale většinou jsou primárně určeny pro testování webových služeb a~umožňují pouze vytváření datových souborů ve formátech \texttt{JSON}, \texttt{CSV}, \texttt{XML}, aj. Tyto soubory je poté nutné načíst, zpracovat a~výsledná data poté nastavit do atributů \textit{Java} objektů.
 
-	Tato kapitola bude především zaměřena na řešení, která umožňují automatické nebo alespoň poloautomatické generování náhodných \textit{Java} objektů a jejich atributů. Pro každé řešení bude uveden obecný popis funkcionality a možností využití, základní informace o~projektu, jeho klady a zápory a případně bude uvedena krátká ukázka. 
+	Tato kapitola bude především zaměřena na řešení, která umožňují automatické nebo alespoň poloautomatické generování náhodných \textit{Java} objektů a~jejich atributů. Pro každé řešení bude uveden obecný popis funkcionality a~možností využití, základní informace o~projektu, jeho klady a~zápory a~případně bude uvedena krátká ukázka. 
 
-	Předem je důležité uvést, že ani jedno z~nalezených řešení plně nevyhovovalo požadavkům, především kvůli jejich nárokům či chybějící funkcionalitě, a proto nebylo využito ani rozšířeno. Avšak mnoho z~nich posloužilo jako vhodná inspirace běhen návrhu a implementace.
+	Předem je důležité uvést, že ani jedno z~nalezených řešení plně nevyhovovalo požadavkům, především kvůli jejich nárokům či chybějící funkcionalitě, a~proto nebylo využito ani rozšířeno. Avšak mnoho z~nich posloužilo jako vhodná inspirace běhen návrhu a~implementace.
 	
 	\section{DataFactory}
 	\label{sec:datafactory}
 
-	Knihovna \textit{DataFactory}\footnote{\url{https://github.com/andygibson/datafactory}} umožňuje jednoduché generování testovacích dat a byla primárně vytvořena pro plnění databází vývojových či testovacích prostředí náhodnými daty jako jsou jména, adresy, e-maily, telefonní čísla, texty a data.
+	Knihovna \textit{DataFactory}\footnote{\url{https://github.com/andygibson/datafactory}} umožňuje jednoduché generování testovacích dat a~byla primárně vytvořena pro plnění databází vývojových či testovacích prostředí náhodnými daty jako jsou jména, adresy, e-maily, telefonní čísla, texty a~data.
 
 	Projekt pro \textit{DataFactory} byl založen 4.~února 2011 vývojářem Andym Gibsonem na stránkách \textit{GitHubu} pod licencí \textit{LGPL Version 3}. Knihovna je aktuálně volně dostupná ve verzi 0.8 v~podobě \textit{Maven} závislosti, která byla vydána 8.~září 2015.
 
 	\bigskip
 	\includelstlisting{data_factory/DataFactoryMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{DataFactory}}{lst:datafactory_maven}{xml}
 
-	\textit{DataFactory} nepodporuje generování \textit{Java} objektů a jejich atributů, ale podporuje pouze generování náhodných hodnot, které musí být do atributů nastaveny ručně. 
+	\textit{DataFactory} nepodporuje generování \textit{Java} objektů a~jejich atributů, ale podporuje pouze generování náhodných hodnot, které musí být do atributů nastaveny ručně. 
 	
-	Jak už bylo uvedeno, \textit{DataFactory} umožňuje generování náhodných jmen, adres, slov nebo vět obsahujících náhodná slova. K~tomu využívá připravené slovníky, které jsou umístěny v~kódu, a proto není možné je snadno změnit. Navíc tyto slovníky jsou dostupné pouze v~anglickém jazyce. To ovšem není zásadní problém, protože slovníky mají připravené rozhraní, které je možné implementovat a nastavit generátoru. Přesto je například formát generování adres a e-mailů napevno v~kódu generátoru a nelze jej nijak jednoduše změnit.
+	Jak už bylo uvedeno, \textit{DataFactory} umožňuje generování náhodných jmen, adres, slov nebo vět obsahujících náhodná slova. K~tomu využívá připravené slovníky, které jsou umístěny v~kódu, a~proto není možné je snadno změnit. Navíc tyto slovníky jsou dostupné pouze v~anglickém jazyce. To ovšem není zásadní problém, protože slovníky mají připravené rozhraní, které je možné implementovat a~nastavit generátoru. Přesto je například formát generování adres a~e-mailů napevno v~kódu generátoru a~nelze jej nijak jednoduše změnit.
 	
-	\textit{DataFactory} dále umožňuje generování náhodné hodnoty ze seznamu hodnot, náhodných čísel s~rovnoměrným rozdělením, náhodných znaků a řetězců a náhodných dat.
+	\textit{DataFactory} dále umožňuje generování náhodné hodnoty ze seznamu hodnot, náhodných čísel s~rovnoměrným rozdělením, náhodných znaků a~řetězců a~náhodných dat.
 
 	\bigskip
 	\includelstlisting{data_factory/DataFactoryExample.java}{Ukázka generování objektu osoby s~využitím knihovny \textit{DataFactory}}{lst:datafactory_example}{java}
 
-	Mezi přední výhody \textit{DataFactory} patří její jednoduchost, požadavek minimálně \textit{Javy} verze 5 a to, že není závislá na jiných knihovnách. Na druhou stranu je velikou nevýhodou chybějící možnost generování \textit{Java} objektů a jejich atributů a chybějící podpora vícejazyčnosti nebo snadné úpravy slovníků. Avšak přes tyto nevýhody může být knihovna užitečná v~mnoha aplikacích, kde jsou výše uvedené způsoby generování dat dostačující.
+	Mezi přední výhody \textit{DataFactory} patří její jednoduchost, požadavek minimálně \textit{Javy} verze 5 a~to, že není závislá na jiných knihovnách. Na druhou stranu je velikou nevýhodou chybějící možnost generování \textit{Java} objektů a~jejich atributů a~chybějící podpora vícejazyčnosti nebo snadné úpravy slovníků. Avšak přes tyto nevýhody může být knihovna užitečná v~mnoha aplikacích, kde jsou výše uvedené způsoby generování dat dostačující.
 
 	\section{Java Faker}
 	\label{sec:java_faker}
@@ -338,9 +338,9 @@
 	\bigskip
 	\includelstlisting{java_faker/JavaFakerMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{Java Faker}}{lst:java_faker_maven}{xml}
 
-	Způsob a možnosti generování dat jsou velice podobné jako u~knihovny \textit{DataFactory} \seesection{sec:datafactory}. Stejně jako \textit{DataFactory} nepodporuje generování \textit{Java} objektů a jejich atributů, ale podporuje pouze generování náhodných hodnot, které musí být do atributů nastaveny ručně. 
+	Způsob a~možnosti generování dat jsou velice podobné jako u~knihovny \textit{DataFactory} \seesection{sec:datafactory}. Stejně jako \textit{DataFactory} nepodporuje generování \textit{Java} objektů a~jejich atributů, ale podporuje pouze generování náhodných hodnot, které musí být do atributů nastaveny ručně. 
 
-	\textit{Java Faker} umožňuje generování náhodných jmen, adres, e-mailů, telefonních čísel, barev, dat a časů, aj. Všechny generované hodnoty, kromě dat a časů, jsou dostupné pouze v~podobě řetězců. 
+	\textit{Java Faker} umožňuje generování náhodných jmen, adres, e-mailů, telefonních čísel, barev, dat a~časů, aj. Všechny generované hodnoty, kromě dat a~časů, jsou dostupné pouze v~podobě řetězců. 
 
 	\bigskip
 	\includelstlisting{java_faker/JavaFakerExample.java}{Ukázka generování objektu osoby s~využitím knihovny \textit{Java Faker}}{lst:java_faker_example}{java}
@@ -350,16 +350,16 @@
 	\bigskip
 	\includelstlisting{java_faker/JavaFakerCS.yml}{Ukázka definice českého slovníku pro knihovnu \textit{Java Faker}}{lst:java_faker_dictionary}{other}	
 
-	\textit{Java Faker} vyžaduje minimálně \textit{Javu} verze 6 a má dvě závislosti. První z~nich je knihovna \texttt{snakeyaml} umožňující práci se soubory \texttt{YAML}, ve kterých jsou uloženy slovníky. Druhou závislostí je knihovna \texttt{commons-lang} poskytující užitečné nástroje pro práci s~řetězci, reflexí \cite{forman:reflection}, náhodnými generátory,\ldots
+	\textit{Java Faker} vyžaduje minimálně \textit{Javu} verze 6 a~má dvě závislosti. První z~nich je knihovna \texttt{snakeyaml} umožňující práci se soubory \texttt{YAML}, ve kterých jsou uloženy slovníky. Druhou závislostí je knihovna \texttt{commons-lang} poskytující užitečné nástroje pro práci s~řetězci, reflexí \cite{forman:reflection}, náhodnými generátory,\ldots
 
-	Vícejazyčnost a možnost úpravy slovníků pro generování textových hodnot patří mezi hlavní výhody \textit{Java Fakeru}. Mezi výhody patří chybějící možnost generování objektů a jejich atributů a to, že neumožňuje generování jiných hodnot než těch slovníkových. Přesto může být knihovna \textit{Java Faker} užitečná v~mnoha aplikacích, kde jsou výše uvedené způsoby generování dat dostačující. Příkladem může být knihovna \textit{Random Beans} \seesection{sec:random_beans}, která obsahuje rozšíření využívající právě možnosti \textit{Java Fakeru}.
+	Vícejazyčnost a~možnost úpravy slovníků pro generování textových hodnot patří mezi hlavní výhody \textit{Java Fakeru}. Mezi výhody patří chybějící možnost generování objektů a~jejich atributů a~to, že neumožňuje generování jiných hodnot než těch slovníkových. Přesto může být knihovna \textit{Java Faker} užitečná v~mnoha aplikacích, kde jsou výše uvedené způsoby generování dat dostačující. Příkladem může být knihovna \textit{Random Beans} \seesection{sec:random_beans}, která obsahuje rozšíření využívající právě možnosti \textit{Java Fakeru}.
 
 	\section{generatedata}
 	\label{sec:generatedata}
 
 	Volně dostupný nástroj \textit{generatedata}\footnote{\url{http://www.generatedata.com}} s~otevřeným zdrojovým kódem slouží ke snadnému generování velkého množství náhodných dat za účelem testování software, naplnění databází,\ldots Tato náhodná data mohou být generována v~různých formátech či jazycích. Stejně jako většina ostatních nástrojů \textit{generatedata} nepodporuje český ani slovenský jazyk.
 
-	Tento nástroj má připravené přehledné a interaktivní GUI \seefigure{fig:generatedata}, které umožňuje snadné nastavení množství a formátu generovaných dat včetně cílového formátu pro export. Pokud uživatel tohoto nástroje nechce využívat připravené GUI, je zde možnost generování dat programově přes připravené \textit{REST API}.
+	Tento nástroj má připravené přehledné a~interaktivní GUI \seefigure{fig:generatedata}, které umožňuje snadné nastavení množství a~formátu generovaných dat včetně cílového formátu pro export. Pokud uživatel tohoto nástroje nechce využívat připravené GUI, je zde možnost generování dat programově přes připravené \textit{REST API}.
 
 	\begin{figure}[!htmb]
 		\begin{center}
@@ -369,7 +369,7 @@
 		\end{center}
 	\end{figure}
 
-	Tento nástroj je implementovaný v~\textit{JavaScriptu}, \textit{PHP} a \textit{MySQL}. Umožňuje generování přibližně 30 druhů dat jako jsou jména, příjmení, adresy, e-maily, data,\ldots Vygenerovaná data je možno exportovat do formátů: \texttt{CSV}, \texttt{Excel}, \texttt{HTML}, \texttt{JSON}, \texttt{LDIF}, \texttt{SQL} a \texttt{XML}. Dále umožňuje export do konstrukcí programovacích jazyků: \textit{JavaScript}, \textit{Perl}, \textit{PHP} a \textit{Ruby}.
+	Tento nástroj je implementovaný v~\textit{JavaScriptu}, \textit{PHP} a~\textit{MySQL}. Umožňuje generování přibližně 30 druhů dat jako jsou jména, příjmení, adresy, e-maily, data,\ldots Vygenerovaná data je možno exportovat do formátů: \texttt{CSV}, \texttt{Excel}, \texttt{HTML}, \texttt{JSON}, \texttt{LDIF}, \texttt{SQL} a~\texttt{XML}. Dále umožňuje export do konstrukcí programovacích jazyků: \textit{JavaScript}, \textit{Perl}, \textit{PHP} a~\textit{Ruby}.
 
 	\bigskip
 	\includelstlisting{generatedata/GeneratedataExport.js}{Ukázka exportu vygenerovaných dat do \textit{JavaScriptu}}{lst:generatedata_export}{JavaScript}	
@@ -383,35 +383,35 @@
 
 	Generování realistických dat nástrojem \textit{generatedata} je dále možné integrovat do \textit{Javy} (nebo jiného programovacího jazyka) využitím připraveného \textit{REST API}. Tímto způsobem by mohla být některá z~existujících knihoven rozšířena o~funkce generování, které nabízí právě \textit{generatedata}. Další možností je implementace zcela nové knihovny.
 
-	Nástroj \textit{generatedata} má spoustu výhod a možností využití v~praxi, ale má zásadní nevýhodu, kterou je zvolená licence \textit{GNU GPL 3.0}. Ta striktně vynucuje použití stejné či kompatibilní licence v~aplikacích odvozených či využívajících takto licencovaný software. Zároveň tento nástroj nelze snadno zahrnout do komerčního software, protože tato licence vyžaduje, aby i~tento software byl s~otevřeným zdrojovým kódem (open-source).
+	Nástroj \textit{generatedata} má spoustu výhod a~možností využití v~praxi, ale má zásadní nevýhodu, kterou je zvolená licence \textit{GNU GPL 3.0}. Ta striktně vynucuje použití stejné či kompatibilní licence v~aplikacích odvozených či využívajících takto licencovaný software. Zároveň tento nástroj nelze snadno zahrnout do komerčního software, protože tato licence vyžaduje, aby i~tento software byl s~otevřeným zdrojovým kódem (open-source).
 
 	\section{jeneratedata}
 	\label{sec:jeneratedata}
 
 	Knihovna \textit{jeneratedata}\footnote{\url{https://code.google.com/archive/p/jeneratedata}} je pouhým souborem nástrojů pro generování náhodných hodnot. Hlavní motivací pro její vznik byla náhrada online nástroje \textit{generatedata} \seesection{sec:generatedata}, který slouží ke snadnému generování velkého množství náhodných dat za účelem testování software, naplnění databází,\ldots
 
-	Projekt pro \textit{jeneratedata} byl založen 24.~dubna 2010 vývojářem Agustinem Barto \textit{Google Code} pod licencí \textit{Apache License 2.0}. Knihovna je aktuálně dostupná ve verzi 0.2, která byla vydána 25.~července 2010. I~přesto, že se jedná o~\textit{Maven} projekt, knihovna není dostupná v~centrálním úložišti \textit{Maven} projektů, ale je dostupná pouze na stránkách projektu. Od vydání poslední verze nedošlo k~žádným dalším změnám, a proto můžeme tento projekt považovat za uzavřený.
+	Projekt pro \textit{jeneratedata} byl založen 24.~dubna 2010 vývojářem Agustinem Barto \textit{Google Code} pod licencí \textit{Apache License 2.0}. Knihovna je aktuálně dostupná ve verzi 0.2, která byla vydána 25.~července 2010. I~přesto, že se jedná o~\textit{Maven} projekt, knihovna není dostupná v~centrálním úložišti \textit{Maven} projektů, ale je dostupná pouze na stránkách projektu. Od vydání poslední verze nedošlo k~žádným dalším změnám, a~proto můžeme tento projekt považovat za uzavřený.
 
-	Základem všech generátorů je generické rozhraní \texttt{Generator}, které je implementováno generátory náhodných jmen, dat, čísel, textů,\ldots Některé generátory, např. generátory polí a kolekcí, jsou tvořeny kombinací jednoho či více generátorů. Přístup skládání a využívání připravených generátorů je základem celé knihovny \seelstlisting{lst:jenerate_example}. Dále je zde připravené generické rozhraní \texttt{Transformer}, které slouží k~transformaci dat ze vstupního do cílového datového typu. Transformátory mohou být vhodné pro převod mezi číselnými formáty, hodnot na řetězce a nebo naopak pro převod z~řetězců na hodnoty (např. číselné hodnoty, data,\ldots).
+	Základem všech generátorů je generické rozhraní \texttt{Generator}, které je implementováno generátory náhodných jmen, dat, čísel, textů,\ldots Některé generátory, např. generátory polí a~kolekcí, jsou tvořeny kombinací jednoho či více generátorů. Přístup skládání a~využívání připravených generátorů je základem celé knihovny \seelstlisting{lst:jenerate_example}. Dále je zde připravené generické rozhraní \texttt{Transformer}, které slouží k~transformaci dat ze vstupního do cílového datového typu. Transformátory mohou být vhodné pro převod mezi číselnými formáty, hodnot na řetězce a~nebo naopak pro převod z~řetězců na hodnoty (např. číselné hodnoty, data,\ldots).
 
 	\bigskip
 	\includelstlisting{jeneratedata/JeneratedataExample.java}{Ukázka implementace generátoru osob s~využitím knihovny \textit{jeneratedata}}{lst:jenerate_example}{java}	
 
-	Knihovna \textit{jeneratedata} vyžaduje minimálně \textit{Javu} verze 6 a je závislá pouze na knihovně \texttt{commons-lang}, ze které jsou využity pouze nástroje pro generování náhodných řetězců. Její hlavní výhodou je jednoduchost a také velké množství připravených generátorů. Bohužel má ale mnoho nevýhod. Jednou z~nich je to, že už není déle vyvíjená. Další nevýhodou je chybějící vícejazyčnost generovaných dat a to, že slovníky pro generování náhodných jmen jsou součástí zdrojového kódu.
+	Knihovna \textit{jeneratedata} vyžaduje minimálně \textit{Javu} verze 6 a~je závislá pouze na knihovně \texttt{commons-lang}, ze které jsou využity pouze nástroje pro generování náhodných řetězců. Její hlavní výhodou je jednoduchost a~také velké množství připravených generátorů. Bohužel má ale mnoho nevýhod. Jednou z~nich je to, že už není déle vyvíjená. Další nevýhodou je chybějící vícejazyčnost generovaných dat a~to, že slovníky pro generování náhodných jmen jsou součástí zdrojového kódu.
 
 	\section{random-data-generator}
 	\label{sec:random-data-generator}
 
-	Knihovna \textit{random-data-generator}\footnote{\url{https://code.google.com/archive/p/random-data-generator}} je velmi jednoduchá a umožňuje vytváření datových struktur (doménového modelu) s~náhodnými daty. Slouží především ke generování testovacích dat pro databáze bez nutnosti použití dat uložených v~externích souborech (např. \texttt{XML} používané v~\textit{DBUnit}\footnote{Rozšíření \textit{jUnit} testů, které umožňuje snadné testování databázové vrstvy aplikace.}). 
+	Knihovna \textit{random-data-generator}\footnote{\url{https://code.google.com/archive/p/random-data-generator}} je velmi jednoduchá a~umožňuje vytváření datových struktur (doménového modelu) s~náhodnými daty. Slouží především ke generování testovacích dat pro databáze bez nutnosti použití dat uložených v~externích souborech (např. \texttt{XML} používané v~\textit{DBUnit}\footnote{Rozšíření \textit{jUnit} testů, které umožňuje snadné testování databázové vrstvy aplikace.}). 
 
-	 Projekt pro \textit{random-data-generator} byl založen 16.~září 2011 vývojářem Ramonem Bucklandem na stránkách \textit{Google Code} pod licencí \textit{Apache License 2.0}. Knihovna je aktuálně dostupná ve verzi 0.01, která byla vydána v~den založení projektu, a která je dostupná pouze na stránkách projektu. Od vydání první verze nedošlo k~žádným dalším změnám, a proto můžeme tento projekt považovat za uzavřený, avšak se před více jak rokem objevila na \mbox{\textit{GitHubu}} \textqu{druhá} verze\footnote{\url{https://github.com/rbuckland/random-data-generator}}, která je dostupná pouze pro programovací jazyk \textit{Scala}. Bohužel ani u~této verze nedošlo od 4.~února 2015 k~žádné změně.
+	 Projekt pro \textit{random-data-generator} byl založen 16.~září 2011 vývojářem Ramonem Bucklandem na stránkách \textit{Google Code} pod licencí \textit{Apache License 2.0}. Knihovna je aktuálně dostupná ve verzi 0.01, která byla vydána v~den založení projektu, a~která je dostupná pouze na stránkách projektu. Od vydání první verze nedošlo k~žádným dalším změnám, a~proto můžeme tento projekt považovat za uzavřený, avšak se před více jak rokem objevila na \mbox{\textit{GitHubu}} \textqu{druhá} verze\footnote{\url{https://github.com/rbuckland/random-data-generator}}, která je dostupná pouze pro programovací jazyk \textit{Scala}. Bohužel ani u~této verze nedošlo od 4.~února 2015 k~žádné změně.
 
 	S použitím \textit{random-data-genrator} by mělo být možné generovat \textit{Java} objekty s~atributy naplněnými náhodnými daty. K~tomu je možné využít připravené generátory pro křestní jména, příjmení, data\ldots Další možností je využití možnosti výběru náhodné hodnoty ze seznamu hodnot. Dále knihovna umožňuje generování \textqu{vnořených} objektů, tzn. generování atributů obsahujících reference na jiné objekty. Generování lze konfigurovat pouze programově přiřazováním generátorů k~jednotlivých atributům podle jejich jména.
 
 	\bigskip
 	\includelstlisting{random_data_generator/RandomDataGeneratorExample.java}{Ukázka generování objektu osoby s~využitím knihovny \textit{random-data-generator}}{lst:random_data_generator_example}{java}
 
-	Výhodou knihovny je její jednoduchost a to, že vyžaduje minimálně \textit{Javu} verze 5. Hlavní nevýhodou je to, že projekt není udržovaný a dále se nevyvíjí. Další nevýhodou je omezená a nedokončená funkcionalita generování a také nutnost programové konfigurace generování, která může přinést problémy v~případě, že dojde ke změně názvu některého z~atributů.	
+	Výhodou knihovny je její jednoduchost a~to, že vyžaduje minimálně \textit{Javu} verze 5. Hlavní nevýhodou je to, že projekt není udržovaný a~dále se nevyvíjí. Další nevýhodou je omezená a~nedokončená funkcionalita generování a~také nutnost programové konfigurace generování, která může přinést problémy v~případě, že dojde ke změně názvu některého z~atributů.	
 
 	\section{Random Beans}
 	\label{sec:random_beans}
@@ -426,12 +426,12 @@
 		\item{Generování náhodných formulářových dat k~testování jejich validace.}
 	\end{itemize}
 
-	 Projekt pro \textit{Random Beans} byl založen 18.~května 2013 vývojářem Mahmoudem Benem Hassinem na stránkách \textit{GitHub} pod licencí \textit{MIT}. Původním názvem byl \textit{jPopulator}, ale 20.~prosince 2015 byl změněn na \textit{Random Beans}. Knihovna je aktuálně volně dostupná v~podobě \textit{Maven} závislosti ve verzi 2.0.0 vydané 19.~února 2016. Nyní je aktivně vyvíjená nová verze 3.0.0, tzn.~že lze očekávat novou funkcionalitu a podporu v~případě chybné či chybějící funkcionality. 
+	 Projekt pro \textit{Random Beans} byl založen 18.~května 2013 vývojářem Mahmoudem Benem Hassinem na stránkách \textit{GitHub} pod licencí \textit{MIT}. Původním názvem byl \textit{jPopulator}, ale 20.~prosince 2015 byl změněn na \textit{Random Beans}. Knihovna je aktuálně volně dostupná v~podobě \textit{Maven} závislosti ve verzi 2.0.0 vydané 19.~února 2016. Nyní je aktivně vyvíjená nová verze 3.0.0, tzn.~že lze očekávat novou funkcionalitu a~podporu v~případě chybné či chybějící funkcionality. 
 
 	\bigskip
 	\includelstlisting{random_beans/RandomBeansMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{Random Beans}}{lst:random_beans_maven}{xml}
 
-	\textit{Random Beans} umožňuje generování objektů a jejich atributů na základě anotací, kterými jsou atributy anotovány. V~případě, že atribut není anotován, je použit výchozí generátor pro daný typ (pokud je podporován). Pro vyřazení atributu z~generování slouží anotace \texttt{@Exclude}. Pro určení vlastního generátoru anotovaného atributu slouží anotace \texttt{@Randomizer}, která má jediný parametr pro určení implementace generátoru hodnot, který musí implementovat generické rozhraní \texttt{Randomizer}.
+	\textit{Random Beans} umožňuje generování objektů a~jejich atributů na základě anotací, kterými jsou atributy anotovány. V~případě, že atribut není anotován, je použit výchozí generátor pro daný typ (pokud je podporován). Pro vyřazení atributu z~generování slouží anotace \texttt{@Exclude}. Pro určení vlastního generátoru anotovaného atributu slouží anotace \texttt{@Randomizer}, která má jediný parametr pro určení implementace generátoru hodnot, který musí implementovat generické rozhraní \texttt{Randomizer}.
 
 	\bigskip
 	\includelstlisting{random_beans/RandomBeansAnnotationsExample.java}{Ukázka generování objektu osoby s~využitím anotací knihovny \textit{RandomBeans}}{lst:random_beans_annotations_example}{java}
@@ -443,7 +443,7 @@
 
 	Pro knihovnu \textit{Random Beans} je připraveno několik rozšíření, která rozšiřují možnosti generování dat nebo integrace knihovny. Jedním z~nich je například integrace již zmiňované knihovny \textit{Java Faker} \seesection{sec:java_faker}.
 
-	Jak už bylo v~předchozích odstavcích uvedeno, knihovna \textit{Random Beans} může být velice užitečná, protože nabízí mnoho možností využití. Bohužel má ale veliké nároky, protože aktuálně vyvíjená verze 3.0.0 vyžaduje minimálně \textit{Javu} verze 8, která aktuálně není příliš hojně používána. Oproti tomu verze 2.0.0 vyžaduje minimální verzi 7, která je nyní už běžně používána. Avšak předchozí verze (\textit{jPopulator}) vyžadovaly pouze minimální verzi 6. Dalším nárokem je to, že mimo požadavky na minimální verzi \textit{Javy} obsahuje také mnoho závislostí na jiné knihovny. Pokud ale uvedené nároky nejsou žádnou překážkou, může tato knihovna sloužit jako užitečný nástroj pro vývoj a testování software.
+	Jak už bylo v~předchozích odstavcích uvedeno, knihovna \textit{Random Beans} může být velice užitečná, protože nabízí mnoho možností využití. Bohužel má ale veliké nároky, protože aktuálně vyvíjená verze 3.0.0 vyžaduje minimálně \textit{Javu} verze 8, která aktuálně není příliš hojně používána. Oproti tomu verze 2.0.0 vyžaduje minimální verzi 7, která je nyní už běžně používána. Avšak předchozí verze (\textit{jPopulator}) vyžadovaly pouze minimální verzi 6. Dalším nárokem je to, že mimo požadavky na minimální verzi \textit{Javy} obsahuje také mnoho závislostí na jiné knihovny. Pokud ale uvedené nároky nejsou žádnou překážkou, může tato knihovna sloužit jako užitečný nástroj pro vývoj a~testování software.
 
 	\section{Feed4JUnit}
 	\label{sec:feed4junit}
@@ -456,7 +456,7 @@
 		\item{Provádění testů s~náhodnými, ale platnými daty, která mohou výrazně vylepšit pokrytí kódu, což může vést k~odhalení chyb způsobených speciálními kombinacemi vstupních dat.}
 	\end{itemize}
 	
-	Konfigurace parametrických testů je velice jednoduchá a je založena na \textit{Java} anotacích. S~jejich využitím, jak už bylo uvedeno, je možné definovat (a konfigurovat) import dat ze souboru, databáze nebo datového zdroje. \mbox{Generování} náhodných dat je možné definovat anotacemi, které odpovídají (až na pár výjimek) anotacím z~\textit{API for JavaBean validation}\footnote{\url{http://beanvalidation.org/1.1/spec/}}.
+	Konfigurace parametrických testů je velice jednoduchá a~je založena na \textit{Java} anotacích. S~jejich využitím, jak už bylo uvedeno, je možné definovat (a konfigurovat) import dat ze souboru, databáze nebo datového zdroje. \mbox{Generování} náhodných dat je možné definovat anotacemi, které odpovídají (až na pár výjimek) anotacím z~\textit{API for JavaBean validation}\footnote{\url{http://beanvalidation.org/1.1/spec/}}.
 
 	Projekt pro \textit{Feed4JUnit} byl založen 5.~května 2010 vývojářem Volkerem Bergmannem na stránkách \textit{Source Forge} pod licencí \textit{GNU GPL 3.0}. Knihovna je aktuálně dostupná ve verzi 1.2.0, která byla vydána 25.~září 2014 v~podobě \textit{Maven} závislosti. Od té doby nedošlo k~žádným změnám, a~proto nejspíš můžeme považovat projekt za dále nevyvíjený.
 
@@ -465,35 +465,35 @@
 
 	Podle \cite{feed4junit:guide} je pro možnost využívat parametrické testovací metody v~rámci \textit{jUnit} testů nutné použít spouštěč testů \texttt{Feeder}, který se přiřazuje testovací třídě anotací \texttt{@RunWith(Feeder.class)}. Takto anotované testovací třídy mohou mít testovací metody s~parametry. Pokud parametrické testovací metody nejsou anotovány žádnými anotacemi, jsou spouštěny s~různými kombinacemi parametrů, které určí spouštěč testu.
 
-	Pokud mají být parametry načteny ze souboru, je možné anotovat testovací metodu anotací \texttt{@Source("source.csv")}. Výše popsaný spou\-štěč testů načte a zpracuje uvedený soubor a spustí testovací metodu pro každou načtenou řádku. Počet spuštění lze ovlivnit anotací \texttt{@InvocationCount}.
+	Pokud mají být parametry načteny ze souboru, je možné anotovat testovací metodu anotací \texttt{@Source("source.csv")}. Výše popsaný spou\-štěč testů načte a~zpracuje uvedený soubor a~spustí testovací metodu pro každou načtenou řádku. Počet spuštění lze ovlivnit anotací \texttt{@InvocationCount}.
 
 	\bigskip
 	\includelstlisting{feed4junit/Feed4JUnitSourceExample.java}{Ukázka parametrického testu s~načtenými daty ze souboru}{lst:feed4junit_source_example}{java}
 
-	Pro načtení parametrů z~databáze je nutné anotovat celou třídu testu anotací \texttt{@Database} obsahující konfiguraci databázového připojení včetně unikátního identifikátoru tohoto připojení. Poté je možné libovolnou testovací metodu anotovat anotací \texttt{@Source}, ve které je uveden unikátní identifikátor databázového připojení a \texttt{SQL} dotaz pro získání testovacích dat. Stejně jako u~čtení dat ze souboru i~zde je spuštěna testovací metoda pro každý vrácený řádek pro uvedený dotaz.
+	Pro načtení parametrů z~databáze je nutné anotovat celou třídu testu anotací \texttt{@Database} obsahující konfiguraci databázového připojení včetně unikátního identifikátoru tohoto připojení. Poté je možné libovolnou testovací metodu anotovat anotací \texttt{@Source}, ve které je uveden unikátní identifikátor databázového připojení a~\texttt{SQL} dotaz pro získání testovacích dat. Stejně jako u~čtení dat ze souboru i~zde je spuštěna testovací metoda pro každý vrácený řádek pro uvedený dotaz.
 
 	\bigskip
 	\includelstlisting{feed4junit/Feed4JUnitDatabaseExample.java}{Ukázka parametrického testu s~načtenými daty z~databáze}{lst:feed4junit_database_example}{java}
 
 	Další možností je využití připraveného datového zdroje (generátoru dat). Nejprve je nutné anotovat třídu testu anotací \texttt{@Bean}, ve které se určí unikátní identifikátor zdroje společně s~dalšími parametry (třída zdroje, parametry konstruktoru, způsob konstrukce). Poté může být libovolná testovací metoda anotována anotací \texttt{@Source}, ve které musí být uveden identifikátor datového zdroje. Testovací metoda je poté spuštěna pro všechna získaná data z~uvedeného datového zdroje.
 
-	Ve výše uvedených typech parametrických testů může být parametrem libovolný objekt, jak je vidět z~ukázkového zdrojového kódu \ref{lst:feed4junit_database_example}, do jehož atributů jsou nastavena načtená data ze souboru, databáze či datového zdroje. Tyto objekty by měli mít bezparametrický konstruktor a \textit{gettery} a \textit{settery} pro všechny atributy. Dále tyto objekty mohou obsahovat \textqu{vnořené} objekty, které mohou být vytvořeny a naplněny načtenými daty. 
+	Ve výše uvedených typech parametrických testů může být parametrem libovolný objekt, jak je vidět z~ukázkového zdrojového kódu \ref{lst:feed4junit_database_example}, do jehož atributů jsou nastavena načtená data ze souboru, databáze či datového zdroje. Tyto objekty by měli mít bezparametrický konstruktor a~\textit{gettery} a~\textit{settery} pro všechny atributy. Dále tyto objekty mohou obsahovat \textqu{vnořené} objekty, které mohou být vytvořeny a~naplněny načtenými daty. 
 
-	Pro generování náhodných hodnot jednotlivých parametrů je možné využít některé z~připravených anotací, které například umožňují určit minimální a maximální hodnotu parametru, výčet akceptovaných hodnot, atd. Také je například možné určit anotací \texttt{@Generator} třídu generátoru, který bude použit pro generování anotovaného parametru. Díky této možnosti mohou být pro generování parametrů testů použity i~další knihovny umožňující automatické či poloautomatické generování \textit{Java} objektů. Zdrojový kód \ref{lst:feed4junit_generator_example} obsahuje ukázku generátoru náhodných osob s~využitím knihovny \textit{Random Beans} \seesection{sec:random_beans}.
+	Pro generování náhodných hodnot jednotlivých parametrů je možné využít některé z~připravených anotací, které například umožňují určit minimální a~maximální hodnotu parametru, výčet akceptovaných hodnot, atd. Také je například možné určit anotací \texttt{@Generator} třídu generátoru, který bude použit pro generování anotovaného parametru. Díky této možnosti mohou být pro generování parametrů testů použity i~další knihovny umožňující automatické či poloautomatické generování \textit{Java} objektů. Zdrojový kód \ref{lst:feed4junit_generator_example} obsahuje ukázku generátoru náhodných osob s~využitím knihovny \textit{Random Beans} \seesection{sec:random_beans}.
 
 	\bigskip
 	\includelstlisting{feed4junit/Feed4JUnitGeneratorExample.java}{Ukázka parametrického testu s~generátorem osob založeného na knihovně \textit{Random Beans}}{lst:feed4junit_generator_example}{java}
 
-	\textit{Feed4JUnit} nabízí velice užitečná rozšíření \textit{jUnit} testů, která přináší zcela odlišný způsob generování náhodných dat oproti ostatním knihovnám. Anotace jsou přímou součástí testů, a proto není nutné jimi \textqu{zatěžovat} jednotlivé datové objekty aplikace. Tím je zcela zajištěno oddělení testů od samotné aplikace. Zároveň umožňuje snadnou přípravu testů pro připravená testovací data v~souborech, databázi nebo jiných datových zdrojích. Dále umožňuje přípravu testů pro náhodně generovaná data, která mohou být generována knihovnou podporující automatické či poloautomatické generování \textit{Java} objektů.
+	\textit{Feed4JUnit} nabízí velice užitečná rozšíření \textit{jUnit} testů, která přináší zcela odlišný způsob generování náhodných dat oproti ostatním knihovnám. Anotace jsou přímou součástí testů, a~proto není nutné jimi \textqu{zatěžovat} jednotlivé datové objekty aplikace. Tím je zcela zajištěno oddělení testů od samotné aplikace. Zároveň umožňuje snadnou přípravu testů pro připravená testovací data v~souborech, databázi nebo jiných datových zdrojích. Dále umožňuje přípravu testů pro náhodně generovaná data, která mohou být generována knihovnou podporující automatické či poloautomatické generování \textit{Java} objektů.
 
-	Za jedinou nevýhodu můžeme považovat zvolenou licenci \textit{GNU GPL 3.0}, která striktně vynucuje použití stejné či kompatibilní licence v~aplikacích odvozených či využívajících takto licencovaný software. Avšak autor dává možnost žádosti o~udělení komerční licence pro aplikace, které využívají či rozšiřují tuto knihovnu a jsou distribuovány s~nekompatibilní licencí.
+	Za jedinou nevýhodu můžeme považovat zvolenou licenci \textit{GNU GPL 3.0}, která striktně vynucuje použití stejné či kompatibilní licence v~aplikacích odvozených či využívajících takto licencovaný software. Avšak autor dává možnost žádosti o~udělení komerční licence pro aplikace, které využívají či rozšiřují tuto knihovnu a~jsou distribuovány s~nekompatibilní licencí.
 
 	\section{PoDaM}
 	\label{sec:podam}
 
-	Knihovna \textit{PoDaM}\footnote{\url{https://github.com/mtedone/podam}} (\textit{POJO Data Mocker}) je užitečný nástroj pro testování, který slouží ke generování a naplnění \texttt{POJO} objektů \textqu{falešnými} daty. Umožňuje naplnění libovolného stromu objektů náhodnými daty na základě anotací. Podporuje generování generických tříd a atributů, kolekcí, polí a základních typů jazyka \textit{Java}.
+	Knihovna \textit{PoDaM}\footnote{\url{https://github.com/mtedone/podam}} (\textit{POJO Data Mocker}) je užitečný nástroj pro testování, který slouží ke generování a~naplnění \texttt{POJO} objektů \textqu{falešnými} daty. Umožňuje naplnění libovolného stromu objektů náhodnými daty na základě anotací. Podporuje generování generických tříd a~atributů, kolekcí, polí a~základních typů jazyka \textit{Java}.
 
-	 Projekt pro knihovnu \textit{PoDaM} byl založen 1.~května 2011 vývojářem Marcem Tedonem na stránkách \textit{GitHub} pod licencí \textit{MIT}. Aktuálně je dostupná v~podobě \textit{Maven} závislosti ve verzi 6.0.2, která byla vydána 27.~prosince 2015. Z~historie commitů a vydaných verzí je vidět, že knihovna je aktivně vyvíjená, a proto lze očekávat podporu v~případě chybné či chybějící funkcionality.
+	 Projekt pro knihovnu \textit{PoDaM} byl založen 1.~května 2011 vývojářem Marcem Tedonem na stránkách \textit{GitHub} pod licencí \textit{MIT}. Aktuálně je dostupná v~podobě \textit{Maven} závislosti ve verzi 6.0.2, která byla vydána 27.~prosince 2015. Z~historie commitů a~vydaných verzí je vidět, že knihovna je aktivně vyvíjená, a~proto lze očekávat podporu v~případě chybné či chybějící funkcionality.
 	
 	\bigskip
 	\includelstlisting{podam/PoDaMMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{PoDaM}}{lst:podam_maven}{xml}
@@ -501,19 +501,19 @@
 	Podle \cite{podam:doc} mezi hlavní vlastnosti \textit{PoDaMu} patří:
 
 	\begin{itemize} 
-		\item{Automatické prozkoumání zadaných \texttt{POJO} objektů a naplnění všech podporovaných atributů náhodnými daty s~tím, že chování generování je možné upravit.}
+		\item{Automatické prozkoumání zadaných \texttt{POJO} objektů a~naplnění všech podporovaných atributů náhodnými daty s~tím, že chování generování je možné upravit.}
 		\item{Podpora uživatelských anotací pro poskytování náhodných dat či vyloučení atributů z~generování.}
 		\item{Možnost volby, které konstruktory budou využívány pro konstrukci objektů. Zda budou využívány konstruktory s~nejmenším počtem parametrů (tzv. odlehčené \texttt{POJO} objekty) nebo konstruktory s~největším počtem parametrů.}
 		\item{Podpora základních typů jazyka \textit{Java}, výčtových typů, polí, kolekcí (seznamy, sady, mapy).}
-		\item{Podpora generických typů (generických tříd a atributů).}
-		\item{Podpora uživatelských továren objektů, které není \textit{PoDaM} schopen vygenerovat a naplnit (např. kvůli chybějícím anotacím).}
-		\item{Podpora pro dodatečné vykonávání libovolných metod objektu po dokončení jeho generování a plnění.}
+		\item{Podpora generických typů (generických tříd a~atributů).}
+		\item{Podpora uživatelských továren objektů, které není \textit{PoDaM} schopen vygenerovat a~naplnit (např. kvůli chybějícím anotacím).}
+		\item{Podpora pro dodatečné vykonávání libovolných metod objektu po dokončení jeho generování a~plnění.}
 	\end{itemize}
 
-	Jak již bylo uvedeno, \textit{PoDaM} umožňuje vytvoření objektu s~použitím konstruktoru s~nejmenším či největším počtem parametrů. Zároveň podporuje naplnění již vytvořeného objektu náhodnými daty. Zdrojový kód \ref{lst:podam_example} obsahuje ukázku těchto způsobů generování objektů a jejich naplnění náhodnými daty.
+	Jak již bylo uvedeno, \textit{PoDaM} umožňuje vytvoření objektu s~použitím konstruktoru s~nejmenším či největším počtem parametrů. Zároveň podporuje naplnění již vytvořeného objektu náhodnými daty. Zdrojový kód \ref{lst:podam_example} obsahuje ukázku těchto způsobů generování objektů a~jejich naplnění náhodnými daty.
 
 	\bigskip
-	\includelstlisting{podam/PoDaMExample.java}{Ukázka generování a naplnění objektu osoby s~využitím knihovny \textit{PoDaM}}{lst:podam_example}{java}
+	\includelstlisting{podam/PoDaMExample.java}{Ukázka generování a~naplnění objektu osoby s~využitím knihovny \textit{PoDaM}}{lst:podam_example}{java}
 
 	Dále podle \cite{podam:doc} si uživatelé můžou přizpůsobit plnění generovaných objektů následujícími způsoby:
 
@@ -521,61 +521,61 @@
 		\item{Definováním globálních strategií.}
 		\item{Definováním specifické strategie pouze pro atribut.}
 		\item{Omezením číselných hodnot (určení minima, maxima, aj.) použitím anotací.}
-		\item{Přizpůsobení formátu a délky řetězců použitím anotací.}
+		\item{Přizpůsobení formátu a~délky řetězců použitím anotací.}
 		\item{Vyloučením atributu z~plnění použitím anotace nebo podle jeho jména.}
 		\item{Definováním metod, které budou vykonány po dokončení plnění generovaného objektu.}
 	\end{itemize}
 
-	\textit{PoDaM} by měl zároveň mít plnou podporu anotací z~knihovny \textit{API for JavaBean validation}, které slouží především k~určení formátu nebo okrajových podmínek anotovaných atributů a parametrů. Bohužel ale nenabízí žádné připravené generátory realistických náhodných dat jako jsou jména, adresy, apod. Avšak díky možnosti definice strategie pro některý atribut je možné využít některé z~výše popisovaných knihoven, které to umožňují. 
+	\textit{PoDaM} by měl zároveň mít plnou podporu anotací z~knihovny \textit{API for JavaBean validation}, které slouží především k~určení formátu nebo okrajových podmínek anotovaných atributů a~parametrů. Bohužel ale nenabízí žádné připravené generátory realistických náhodných dat jako jsou jména, adresy, apod. Avšak díky možnosti definice strategie pro některý atribut je možné využít některé z~výše popisovaných knihoven, které to umožňují. 
 
 	\bigskip
 	\includelstlisting{podam/PoDaMAnnotationsExample.java}{Ukázka generování objektu osoby s~využitím anotací knihovny \textit{PoDaM}}{lst:podam_annotations_example}{java}
 
-	Knihovna \textit{PoDaM} se stala velikou inspirací během návrhu a vývoje této práce, protože nabízí velkou škálu způsobů a možností generování náhodných dat. Zároveň má i~nejlépe zpracovanou dokumentaci s~detailními ukázkami funkcionality. 
+	Knihovna \textit{PoDaM} se stala velikou inspirací během návrhu a~vývoje této práce, protože nabízí velkou škálu způsobů a~možností generování náhodných dat. Zároveň má i~nejlépe zpracovanou dokumentaci s~detailními ukázkami funkcionality. 
 
-	Bohužel její hlavní nevýhodou je její závislost na mnoha knihovnách, mimo jiné i~na značné části \textit{Spring frameworku}. To není příliš vhodné pokud chceme využívat připravené anotace pro generování, které jsou pak součástí datových tříd aplikace, protože se celá aplikace stává závislá na všech závislostech \textit{PoDaMu}. Vhodnější by bylo, kdyby knihovna byla rozdělena na \texttt{API} (obsahující rozhraní, anotace apod.) a implementaci, protože potom by aplikace mohla být závislá pouze na \texttt{API} a testy na implementaci. Avšak sám autor uvádí v~dokumentaci, že je možné si projekt stáhnout a případně knihovnu upravit.
+	Bohužel její hlavní nevýhodou je její závislost na mnoha knihovnách, mimo jiné i~na značné části \textit{Spring frameworku}. To není příliš vhodné pokud chceme využívat připravené anotace pro generování, které jsou pak součástí datových tříd aplikace, protože se celá aplikace stává závislá na všech závislostech \textit{PoDaMu}. Vhodnější by bylo, kdyby knihovna byla rozdělena na \texttt{API} (obsahující rozhraní, anotace apod.) a~implementaci, protože potom by aplikace mohla být závislá pouze na \texttt{API} a~testy na implementaci. Avšak sám autor uvádí v~dokumentaci, že je možné si projekt stáhnout a~případně knihovnu upravit.
 
 	\chapter{Návrh knihovny}
 	\label{chap:library_design}
 
-	Hlavním cílem je vytvoření nástroje, který umožní snadné generování testovacích dat na základě definicí objektů (tříd) obohacených o~konkrétní anotace. Tímto způsobem je očekávaná struktura dat snadno viditelná přímo ze zdrojových kódů aplikace a není skryta v~testech. Navíc použití stejných definic ve všech testech pomáhá testerům, protože se zabraňuje chybám, které často vznikají opakováním stejného kódu.
+	Hlavním cílem je vytvoření nástroje, který umožní snadné generování testovacích dat na základě definicí objektů (tříd) obohacených o~konkrétní anotace. Tímto způsobem je očekávaná struktura dat snadno viditelná přímo ze zdrojových kódů aplikace a~není skryta v~testech. Navíc použití stejných definic ve všech testech pomáhá testerům, protože se zabraňuje chybám, které často vznikají opakováním stejného kódu.
 
-	Nové anotace budou zároveň sloužit jako detailní popis datového typu každého generovaného atributu. Například místo práce s~informací, že atribut je decimální číslo, je možné anotací specifikovat, že hodnota má normální rozdělení se zadanou střední hodnotou a směrodatnou odchylkou. Případně je možné určit minimální a maximální hodnotu (např. výška, váha nebo věk člověka). Dále je možné učit, že hodnota atributu je závislá na ostatních atributech (např. výška člověka je závislá na jeho věku). Stejného přístupu je možné využít nejenom pro čísla, ale také například pro řetězce, u~kterých je možné anotacemi určit jejich požadovanou délku, strukturu, apod. Příkladem mohou být řetězce pro IP adresy, čísla SPZ, aj. V~případě, že atribut obsahuje odkaz na jiný objekt, je možné určit třídu, která bude pro atribut vygenerována.
+	Nové anotace budou zároveň sloužit jako detailní popis datového typu každého generovaného atributu. Například místo práce s~informací, že atribut je decimální číslo, je možné anotací specifikovat, že hodnota má normální rozdělení se zadanou střední hodnotou a~směrodatnou odchylkou. Případně je možné určit minimální a~maximální hodnotu (např. výška, váha nebo věk člověka). Dále je možné učit, že hodnota atributu je závislá na ostatních atributech (např. výška člověka je závislá na jeho věku). Stejného přístupu je možné využít nejenom pro čísla, ale také například pro řetězce, u~kterých je možné anotacemi určit jejich požadovanou délku, strukturu, apod. Příkladem mohou být řetězce pro IP adresy, čísla SPZ, aj. V~případě, že atribut obsahuje odkaz na jiný objekt, je možné určit třídu, která bude pro atribut vygenerována.
 
-	Je třeba poznamenat, že i~přes skutečnost, že tato myšlenka spojení datových objektů s~popisem vlastností a struktury dat může být použita v~libovolném programovacím jazyce, implementace bude odlišná pro každý jazyk. Obzvlášť proto, že cílem je vytvoření co nejobecnějšího generování dat, a tak je vhodné využití mechanismů, které umožňují analyzovat strukturu generovaných tříd za běhu, namísto analýzy jejich zdrojových kódů. Programovací jazyk \textit{Java} toto snadno umožňuje využitím reflexe \cite{forman:reflection}, ale v~jiných jazycích by bylo nutné najít ekvivalentní mechanismus k~implementaci tohoto přístupu.
+	Je třeba poznamenat, že i~přes skutečnost, že tato myšlenka spojení datových objektů s~popisem vlastností a~struktury dat může být použita v~libovolném programovacím jazyce, implementace bude odlišná pro každý jazyk. Obzvlášť proto, že cílem je vytvoření co nejobecnějšího generování dat, a~tak je vhodné využití mechanismů, které umožňují analyzovat strukturu generovaných tříd za běhu, namísto analýzy jejich zdrojových kódů. Programovací jazyk \textit{Java} toto snadno umožňuje využitím reflexe \cite{forman:reflection}, ale v~jiných jazycích by bylo nutné najít ekvivalentní mechanismus k~implementaci tohoto přístupu.
 
-	Dále je nutné poznamenat, že tato kapitola se zabývá pouze teoretickým návrhem celé knihovny a neřeší všechny technické aspekty samotné implementace. Z~toho důvodu je možné, že se bude implementace lišit od tohoto návrhu.
+	Dále je nutné poznamenat, že tato kapitola se zabývá pouze teoretickým návrhem celé knihovny a~neřeší všechny technické aspekty samotné implementace. Z~toho důvodu je možné, že se bude implementace lišit od tohoto návrhu.
 
 	\section{Struktura knihovny}
 	\label{sec:library_structure}
 
-	Knihovnu můžeme rozdělit do dvou hlavních částí: analyzátor tříd a populátor objektů, který využívá náhodné generátory, které by mohly být považovány za třetí část knihovny.
+	Knihovnu můžeme rozdělit do dvou hlavních částí: analyzátor tříd a~populátor objektů, který využívá náhodné generátory, které by mohly být považovány za třetí část knihovny.
 
-	Analyzátor tříd je spíše logickou částí, která je rozdělena do menších částí napříč celou knihovnou. Jeho hlavním úkolem je načtení a zpracování tříd pro generování a vytvoření jejich obecného popisu, který je tvořen anotacemi třídy a všemi jejími vlastnostmi (\textit{properties}). Vlastností rozumíme atribut s~metodami pro jeho přístup \seesection{sec:using_of_the_library} a všemi jeho anotacemi. Analyzátor dále pracuje se závislostmi mezi jednotlivými třídami, aby bylo možné generovat reference mezi nimi. Vzhledem k~tomu, že všechny informace o~atributech a jejich anotacích jsou součástí \textit{bytecode} tříd, je možné jejich zpracováním prostřednictvím reflexe \cite{forman:reflection}, a proto není nutná přímá analýza zdrojových kódů.
+	Analyzátor tříd je spíše logickou částí, která je rozdělena do menších částí napříč celou knihovnou. Jeho hlavním úkolem je načtení a~zpracování tříd pro generování a~vytvoření jejich obecného popisu, který je tvořen anotacemi třídy a~všemi jejími vlastnostmi (\textit{properties}). Vlastností rozumíme atribut s~metodami pro jeho přístup \seesection{sec:using_of_the_library} a~všemi jeho anotacemi. Analyzátor dále pracuje se závislostmi mezi jednotlivými třídami, aby bylo možné generovat reference mezi nimi. Vzhledem k~tomu, že všechny informace o~atributech a~jejich anotacích jsou součástí \textit{bytecode} tříd, je možné jejich zpracováním prostřednictvím reflexe \cite{forman:reflection}, a~proto není nutná přímá analýza zdrojových kódů.
 
-	Populátor objektů slouží jako \texttt{API}, které umožňuje jednoduché vytváření kolekcí náhodných objektů v~závislosti na použitých anotacích, které určují způsob generování jednotlivých atributů. Poskytuje metody \texttt{generate} a \texttt{generateSingle} umožňující vygenerování kolekcí objektů s~náhodnými daty. Tyto metody mají parametr pro určení třídy, pro kterou bude vygenerován zadaný počet instancí (druhý parametr). V~\texttt{API} existují také jejich přetížené verze, které umožňují vygenerování pouze jediné instance zadané třídy. Metoda \texttt{generateSingle} poskytne pouze instance dané třídy, které budou mít nastaveny reference na ostatní objekty na \texttt{null}. Oproti tomu metoda \texttt{generate} umožňuje vygenerování instancí zadané třídy včetně všech referencí, které vytvoří libovolnou grafovou strukturu objektů.
+	Populátor objektů slouží jako \texttt{API}, které umožňuje jednoduché vytváření kolekcí náhodných objektů v~závislosti na použitých anotacích, které určují způsob generování jednotlivých atributů. Poskytuje metody \texttt{populate} a~\texttt{populateSingle} umožňující vygenerování kolekcí objektů s~náhodnými daty. Tyto metody mají parametr pro určení třídy, pro kterou bude vygenerován zadaný počet instancí (druhý parametr). V~\texttt{API} existují také jejich přetížené verze, které umožňují vygenerování pouze jediné instance zadané třídy. Metoda \texttt{populateSingle} poskytne pouze instance dané třídy, které budou mít nastaveny reference na ostatní objekty na \texttt{null}. Oproti tomu metoda \texttt{populate} umožňuje vygenerování instancí zadané třídy včetně všech referencí, které vytvoří libovolnou grafovou strukturu objektů.
 	
 	Generátory náhodných dat jsou zodpovědné za generování hodnot v~závislosti na pravidlech uvedených v~anotacích. Generátory mohou být použity společně s~populátory hodnot, které umožňují jejich formátování, transformaci, apod.
 
 	\section{Použití knihovny}
 	\label{sec:using_of_the_library}
 
-	Jak již bylo uvedeno, knihovna by měla sloužit jako nástroj k~zjednodušení testování aplikace. Původně byla navržena pro práci s~\textit{JavaBeans} (popř. \texttt{POJO} objekty), tj. třídami, které mají veřejné \textit{gettery} a \textit{settery} pro každý atribut, prázdný konstruktor a jsou určeny pro nesení dat v~aplikaci. Při generování instancí takových tříd je nutné nastavit všechny atributy s~využitím \textit{setterů}, kde každý \textit{setter} by měl nastavovat pouze hodnotu jednoho atributu.
+	Jak již bylo uvedeno, knihovna by měla sloužit jako nástroj k~zjednodušení testování aplikace. Původně byla navržena pro práci s~\textit{JavaBeans} (popř. \texttt{POJO} objekty), tj. třídami, které mají veřejné \textit{gettery} a~\textit{settery} pro každý atribut, prázdný konstruktor a~jsou určeny pro nesení dat v~aplikaci. Při generování instancí takových tříd je nutné nastavit všechny atributy s~využitím \textit{setterů}, kde každý \textit{setter} by měl nastavovat pouze hodnotu jednoho atributu.
 
-	Vzhledem k~tomu, že mnoho běžně používaných tříd v~aplikacích nemá přesnou formu \textit{JavaBeans}, bylo rozhodnuto, že přítomnost \textit{getterů} a \textit{setterů} pro každý atribut nebude striktně vyžadována. Zároveň nebude vyžadováno, aby tyto \textit{gettery} a \textit{settery} měly veřejný přístup (nemusí být \texttt{public}).
+	Vzhledem k~tomu, že mnoho běžně používaných tříd v~aplikacích nemá přesnou formu \textit{JavaBeans}, bylo rozhodnuto, že přítomnost \textit{getterů} a~\textit{setterů} pro každý atribut nebude striktně vyžadována. Zároveň nebude vyžadováno, aby tyto \textit{gettery} a~\textit{settery} měly veřejný přístup (nemusí být \texttt{public}).
 
 	Pro změnu přístupu k~atributům může být využita anotace \texttt{@Access}, kterou může být anotována celá třída nebo jednotlivé atributy. Tato anotace podporuje dva druhy přístupu:
 
 	\begin{itemize}
-		\item{\texttt{AccessType.FIELD} pro přímý přístup k~atributu využitím reflexe. Atribut nemusí mít veřejný přístup a v~případě potřeby zápisu nesmí být deklarován jako \texttt{final}.}
+		\item{\texttt{AccessType.FIELD} pro přímý přístup k~atributu využitím reflexe. Atribut nemusí mít veřejný přístup a~v~případě potřeby zápisu nesmí být deklarován jako \texttt{final}.}
 		\item{\texttt{AccessType.PROPERTY} pro přístup k~atributu s~využitím \textit{getteru} nebo \textit{setteru}, které nemusí mít veřejný přístup. Toto je výchozí druh přístupu k~atributům.}
 	\end{itemize}
 
 	Zároveň budou podporovány třídy s~konstruktory, které nemají veřejný přístup nebo které mají více parametrů. Pokud má třída více konstruktorů, je nutné zabránit jejich nejednoznačnosti využitím anotace \texttt{@Constructor}. Ta slouží k~označení konstruktoru, který bude použit pro vytvoření nové instance třídy. Zároveň může být použita k~označení statické (konstrukční) metody, která bude použita k~získání instance dané třídy (např. metoda \texttt{getInstance}).
 
-	Vzhledem k~tomu, že konstruktor nebo konstrukční metoda může mít více parametrů a zároveň není možné snadno najít vztahy mezi parametry a atributy třídy, je možné anotovat tyto parametry anotacemi pro generování. Pokud některý z~parametrů nebude anotován žádnou anotací, potom bude za tento parametr dosazena výchozí hodnota jeho deklarovaného typu.
+	Vzhledem k~tomu, že konstruktor nebo konstrukční metoda může mít více parametrů a~zároveň není možné snadno najít vztahy mezi parametry a~atributy třídy, je možné anotovat tyto parametry anotacemi pro generování. Pokud některý z~parametrů nebude anotován žádnou anotací, potom bude za tento parametr dosazena výchozí hodnota jeho deklarovaného typu.
 
-	Proces využití knihovny je znázorněn na obrázku \ref{fig:library_usage}. Knihovna může pracovat s~libovolnými \textit{Java} objekty, ale pokud jejich atributy nemají žádné anotace, není schopná vygenerovat náhodná data pro ně. Jedinou možností by bylo vygenerovat náhodnou hodnotu z~celého definičního prostoru každého atributu, ale tento přístup prozatím nebudeme zvažovat. Takže první věc, kterou testeři nebo programátoři musí udělat, je přidání vhodné anotace pro každému atributu, který chtějí náhodně generovat. Struktura a příklady konkrétních anotací bude popsána v~dalších kapitolách návrhu knihovny. Když jsou jednotlivé objekty a jejich atributy anotovány, je možné začít využívat metody pro vytváření instancí objektů, které mohou být libovolně použity v~rámci testů aplikace.
+	Proces využití knihovny je znázorněn na obrázku \ref{fig:library_usage}. Knihovna může pracovat s~libovolnými \textit{Java} objekty, ale pokud jejich atributy nemají žádné anotace, není schopná vygenerovat náhodná data pro ně. Jedinou možností by bylo vygenerovat náhodnou hodnotu z~celého definičního prostoru každého atributu, ale tento přístup prozatím nebudeme zvažovat. Takže první věc, kterou testeři nebo programátoři musí udělat, je přidání vhodné anotace pro každému atributu, který chtějí náhodně generovat. Struktura a~příklady konkrétních anotací bude popsána v~dalších kapitolách návrhu knihovny. Když jsou jednotlivé objekty a~jejich atributy anotovány, je možné začít využívat metody pro vytváření instancí objektů, které mohou být libovolně použity v~rámci testů aplikace.
 
 	\begin{figure}[!htmb]
 		\begin{center}
@@ -585,24 +585,24 @@
 		\end{center}
 	\end{figure}
 
-	\section{Závislost tříd a jejich atributů}
+	\section{Závislost tříd a~jejich atributů}
 	\label{sec:dependencies}
 
-	Každý \textit{Java} objekt může obsahovat reference na jiné objekty (závislosti), které je nutné nastavit v~případě rekurzivního generování. Zároveň některé atributy mohou být závislé na ostatních atributech, a nebo na atributech těchto závislostí. Generování hodnot pro nezávislé atributy je vcelku jednoduchý úkol, ale práce se závislostmi přináší několik problémů. Je nutné analyzovat strukturu generovaných tříd, aby bylo možné určit pořadí generování instancí, nastavování referencí a generování závislých atributů.
+	Každý \textit{Java} objekt může obsahovat reference na jiné objekty (závislosti), které je nutné nastavit v~případě rekurzivního generování. Zároveň některé atributy mohou být závislé na ostatních atributech, a~nebo na atributech těchto závislostí. Generování hodnot pro nezávislé atributy je vcelku jednoduchý úkol, ale práce se závislostmi přináší několik problémů. Je nutné analyzovat strukturu generovaných tříd, aby bylo možné určit pořadí generování instancí, nastavování referencí a~generování závislých atributů.
 
 	\subsection{Druhy závislostí}
 	\label{sec:types_of_dependencies}
 
-	Celkem existují dva druhy závislostí, které mohou nastat při generování dat. Nejjednodušší z~nich je závislost atributu na jednom nebo více dalších atributů ze stejné třídy. Tato situace může nastat i~v~případě, kdy generování není rekurzivní a všechny reference na objekty jsou nastaveny na \texttt{null}. Složitější situace nastává pro závislosti na jiných objektech nebo na jejich atributech. Tato situace může nastat pouze v~případě, kdy je generování rekurzivní a referované objekty jsou také generovány. Potom je během generování nutné zajistit, aby všechny reference na ostatní objekty byly nastaveny tak, aby mohly být všechny závislé atributy vyřešeny.
+	Celkem existují dva druhy závislostí, které mohou nastat při generování dat. Nejjednodušší z~nich je závislost atributu na jednom nebo více dalších atributů ze stejné třídy. Tato situace může nastat i~v~případě, kdy generování není rekurzivní a~všechny reference na objekty jsou nastaveny na \texttt{null}. Složitější situace nastává pro závislosti na jiných objektech nebo na jejich atributech. Tato situace může nastat pouze v~případě, kdy je generování rekurzivní a~referované objekty jsou také generovány. Potom je během generování nutné zajistit, aby všechny reference na ostatní objekty byly nastaveny tak, aby mohly být všechny závislé atributy vyřešeny.
 
-	V současném návrhu může být atribut závislý pouze na atributech ze stejné třídy nebo atributech objektů, které jsou přímo referované z~třídy. Atributy nemohou být závislé na volání libovolných metod ze stejné či referované třídy, protože by tyto metody mohly využívat některý z~atributů. O~těchto omezení bylo rozhodnuto především proto, aby bylo možné snadno určit pořadí generování atributů pouze z~jejich deklarací a anotací. V~opačném případě by byla nutná analýza zdrojových kódů metod nebo grafu závislostí mezi objekty.
+	V současném návrhu může být atribut závislý pouze na atributech ze stejné třídy nebo atributech objektů, které jsou přímo referované z~třídy. Atributy nemohou být závislé na volání libovolných metod ze stejné či referované třídy, protože by tyto metody mohly využívat některý z~atributů. O~těchto omezení bylo rozhodnuto především proto, aby bylo možné snadno určit pořadí generování atributů pouze z~jejich deklarací a~anotací. V~opačném případě by byla nutná analýza zdrojových kódů metod nebo grafu závislostí mezi objekty.
 
-	Na obrázku \ref{fig:dependencies} je uveden příklad závislostí mezi objekty. Atributy třídy \texttt{Class1} mohou být závislé na atributech \texttt{attr1} a \texttt{attr2} z~třídy \texttt{Class1} a na atributu \texttt{attr1} z~třídy \texttt{Class2}. Atributy z~tříd \texttt{Class3} a \texttt{Class4} nejsou dostupné.
+	Na obrázku \ref{fig:dependencies} je uveden příklad závislostí mezi objekty. Atributy třídy \texttt{Class1} mohou být závislé na atributech \texttt{attr1} a~\texttt{attr2} z~třídy \texttt{Class1} a~na atributu \texttt{attr1} z~třídy \texttt{Class2}. Atributy z~tříd \texttt{Class3} a~\texttt{Class4} nejsou dostupné.
 
 	\begin{figure}[!htmb]
 		\begin{center}
 			\includegraphics[scale=1.0]{dependencies}
-			\caption{Ukázka závislostí mezi objekty a viditelnost atributů}
+			\caption{Ukázka závislostí mezi objekty a~viditelnost atributů}
 			\label{fig:dependencies}
 		\end{center}
 	\end{figure}
@@ -610,13 +610,13 @@
 	\subsection{Závislosti v~rámci jedné třídy}
 	\label{sec:dependencies_within_one_class}
 
-	V případě závislostí v~rámci jedné třídy je určení pořadí generovaných atributů velice jednoduché a bude prováděno následujícím způsobem:
+	V případě závislostí v~rámci jedné třídy je určení pořadí generovaných atributů velice jednoduché a~bude prováděno následujícím způsobem:
 
 	\begin{enumerate}
-		\item{Vytvoří se množina všech atributů $A$ a prázdná množina atributů $N$.}
-		\item{Naleznou se všechny atributy, které nemají žádné závislosti a vygeneruje se pro ně hodnota. Po vygenerování hodnoty jsou atributy přesunuty z~množiny $A$ do množiny $N$.}
-		\item{V~množině $A$ se naleznou všechny atributy, které jsou závislé pouze na atributech v~množině $N$. Ty jsou přesunuty z~množiny $A$ do množiny $N$ a zároveň je pro ně vygenerována jejich hodnota, protože jsou závislé pouze na atributech z~množiny $N$, tzn. že všechny vyžadované hodnoty již existují.}
-		\item{Je opakován krok 3 do té doby, dokud byl některý atribut přesunut z~množiny $A$. Pokud nedojde k~přesunu žádného atributu a zároveň množina $A$ není prázdná, potom zbývající atributy obsahují cyklické závislosti, které nemůžou být vyřešeny. V~takovém případě dojde k~vyhození výjimky se zprávou, které atributy a anotace problém způsobily.}
+		\item{Vytvoří se množina všech atributů $A$ a~prázdná množina atributů $N$.}
+		\item{Naleznou se všechny atributy, které nemají žádné závislosti a~vygeneruje se pro ně hodnota. Po vygenerování hodnoty jsou atributy přesunuty z~množiny $A$ do množiny $N$.}
+		\item{V~množině $A$ se naleznou všechny atributy, které jsou závislé pouze na atributech v~množině $N$. Ty jsou přesunuty z~množiny $A$ do množiny $N$ a~zároveň je pro ně vygenerována jejich hodnota, protože jsou závislé pouze na atributech z~množiny $N$, tzn. že všechny vyžadované hodnoty již existují.}
+		\item{Je opakován krok 3 do té doby, dokud byl některý atribut přesunut z~množiny $A$. Pokud nedojde k~přesunu žádného atributu a~zároveň množina $A$ není prázdná, potom zbývající atributy obsahují cyklické závislosti, které nemůžou být vyřešeny. V~takovém případě dojde k~vyhození výjimky se zprávou, které atributy a~anotace problém způsobily.}
 	\end{enumerate}
 
 	\subsection{Anotace pro závislosti tříd}
@@ -627,7 +627,7 @@
 	\subsubsection{Anotace \texttt{@Ignore}}
 	\label{sec:strategy_ignore}
 
-	Použitím anotace \texttt{@Ignore} je možné zakázat generování anotovaného atributu. V~takovém případě bude anotovaný atribut přeskočen a nebude pro něj generována žádná hodnota. Zároveň nedojde ke změně jeho aktuální hodnoty. Tato strategie je výchozí pro všechny atributy, které nemají žádnou anotaci.
+	Použitím anotace \texttt{@Ignore} je možné zakázat generování anotovaného atributu. V~takovém případě bude anotovaný atribut přeskočen a~nebude pro něj generována žádná hodnota. Zároveň nedojde ke změně jeho aktuální hodnoty. Tato strategie je výchozí pro všechny atributy, které nemají žádnou anotaci.
 
 	\bigskip
 	\includelstlisting{jop/IgnoreExample.java}{Ukázka použití anotace \texttt{@Ignore}}{lst:ignore_example}{java}	
@@ -653,7 +653,7 @@
 		\item{\texttt{@RandomClass} -- určuje seznam tříd, které budou podle zadaných pravděpodobností (nepovinný parametr) použity pro vytvoření nové instance. Pro výběr třídy je použit kategorický generátor.}
 		\item{\texttt{@RandomClassForName} -- určuje seznam tříd jejich plně kvalifikovaným jménem, které budou podle zadaných pravděpodobností (nepovinný parametr) použity pro vytvoření nové instance. Pro výběr třídy je stejně jako u~anotace \texttt{@RandomClass} použit kategorický generátor. Zároveň má stejné výhody jako anotace \texttt{@TargetClassForName}.}
 		\item{\texttt{@CustomClassProvider} -- speciální typ uživatelské anotace, která slou\-ží k~určení třídy implementující rozhraní \texttt{ClassProvider}, která bude použita pro získání třídy jejíž instance bude vytvořena. Pro více informací o~uživatelských anotací viz kapitola \ref{sec:custom_annotations}.}
-		\item{Libovolná uživatelská anotace, která musí být anotována pomocnou anotací \texttt{@ClassProviderAnnotation}, a která musí sloužit k~určení třídy pro vytvoření nové instance. Pro více informací o~uživatelských anotací viz kapitola \ref{sec:custom_annotations}.}
+		\item{Libovolná uživatelská anotace, která musí být anotována pomocnou anotací \texttt{@ClassProviderAnnotation}, a~která musí sloužit k~určení třídy pro vytvoření nové instance. Pro více informací o~uživatelských anotací viz kapitola \ref{sec:custom_annotations}.}
 	\end{itemize}
 
 	Pro vytvoření nové instance bude použit standardní postup, při kterém dojde k~nalezení konstruktoru nebo konstrukční metody anotované anotací \texttt{@Constructor} \seesection{sec:using_of_the_library}. V~případě, že nebude nalezen žádný takový konstruktor nebo konstrukční metoda, třída musí mít jediný konstruktor, protože jinak bude vyhozena výjimka kvůli nejednoznačnosti konstruktorů. Poté bude vytvořena nová instance s~použitím vybraného konstruktoru či konstrukční metody.
@@ -668,13 +668,13 @@
 
 	V~případě, že chceme využít již existující instanci pro atribut obsahující referenci na jiný objekt, je možné využít anotaci \texttt{@SearchInstance}. Její využití může vést ke kruhovým závislostem mezi objekty.
 
-	Během generování objektů budou ukládány vytvořené instance (pro anotaci \texttt{@NewInstance}) do společné kolekce (\textit{session}), takže bude možné některou z~již vytvořených instancí nalézt a použít. Jelikož generování závislých objektů může vyžadovat více volání populátoru objektů \seesection{sec:library_structure}, budou instance ve společné kolekci dostupné mezi jednotlivými voláními. Splečnou kolekci instancí bude možné kdykoliv vyprázdnit.
+	Během generování objektů budou ukládány vytvořené instance (pro anotaci \texttt{@NewInstance}) do společné kolekce (\textit{session}), takže bude možné některou z~již vytvořených instancí nalézt a~použít. Jelikož generování závislých objektů může vyžadovat více volání populátoru objektů \seesection{sec:library_structure}, budou instance ve společné kolekci dostupné mezi jednotlivými voláními. Splečnou kolekci instancí bude možné kdykoliv vyprázdnit.
 
-	S~využitím této anotace budou prozkoumány všechny již vytvořené instance, zda některá z~nich nemůže být dosazena do anotovaného atributu, a první vyhovující instance bude použita. Pokud tento přístup vyhledávání instancí není vhodný, je možné anotaci \texttt{@SearchInstance} zkombinovat s~anotací pro vyhledávání instancí. Vzhledem k~tomu, že nebylo možné navrhnout univerzální anotaci pro určení podmínek vyhledávání, jsou dostupné pouze uživatelské anotace:
+	S~využitím této anotace budou prozkoumány všechny již vytvořené instance, zda některá z~nich nemůže být dosazena do anotovaného atributu, a~první vyhovující instance bude použita. Pokud tento přístup vyhledávání instancí není vhodný, je možné anotaci \texttt{@SearchInstance} zkombinovat s~anotací pro vyhledávání instancí. Vzhledem k~tomu, že nebylo možné navrhnout univerzální anotaci pro určení podmínek vyhledávání, jsou dostupné pouze uživatelské anotace:
 
 	\begin{itemize}
-		\item{\texttt{@CustomInstanceMatcher} -- speciální typ uživatelské anotace, která slouží k~určení třídy implementující rozhraní \texttt{InstanceMatcher}, které slouží k~určení instance třídy, která vyhovuje kritériím a může být použita pro anotovaný atribut. Pro více informací o~uživatelských anotací viz kapitola \ref{sec:custom_annotations}.}
-		\item{Libovolná uživatelská anotace, která musí být anotována pomocnou anotací \texttt{@InstanceMatcherAnnotation}, a která musí sloužit k~určení použitelné instance pro anotovaný atribut. Pro více informací o~uživatelských anotací viz kapitola \ref{sec:custom_annotations}.}
+		\item{\texttt{@CustomInstanceMatcher} -- speciální typ uživatelské anotace, která slouží k~určení třídy implementující rozhraní \texttt{InstanceMatcher}, které slouží k~určení instance třídy, která vyhovuje kritériím a~může být použita pro anotovaný atribut. Pro více informací o~uživatelských anotací viz kapitola \ref{sec:custom_annotations}.}
+		\item{Libovolná uživatelská anotace, která musí být anotována pomocnou anotací \texttt{@InstanceMatcherAnnotation}, a~která musí sloužit k~určení použitelné instance pro anotovaný atribut. Pro více informací o~uživatelských anotací viz kapitola \ref{sec:custom_annotations}.}
 	\end{itemize}
 
 	\bigskip
@@ -683,43 +683,43 @@
 	\subsection{Generování závislých tříd}
 	\label{sec:generating_of_dependent_classes}
 
-	Je-li použito rekurzivní generování, musí být celý proces generování rozdělen do dvou částí. Nejprve jsou vygenerovány všechny instance tříd, které jsou spojeny referencemi. Poté jsou vygenerovány hodnoty atributů a jsou vyřešeny závislosti mezi nimi. Je možné, že datové objekty obsahují kruhovou závislost, ale na rozdíl od kruhové závislosti mezi atributy, lze tuto závislost snadno vyřešit využitím strategie pro hledání instancí. Algoritmus pro generování závislých tříd bude pracovat následujícím způsobem:
+	Je-li použito rekurzivní generování, musí být celý proces generování rozdělen do dvou částí. Nejprve jsou vygenerovány všechny instance tříd, které jsou spojeny referencemi. Poté jsou vygenerovány hodnoty atributů a~jsou vyřešeny závislosti mezi nimi. Je možné, že datové objekty obsahují kruhovou závislost, ale na rozdíl od kruhové závislosti mezi atributy, lze tuto závislost snadno vyřešit využitím strategie pro hledání instancí. Algoritmus pro generování závislých tříd bude pracovat následujícím způsobem:
 
 	\begin{enumerate}
-		\item{Vytvoří se prázdná množina $A$ pro generované atributy, prázdná množina $S$ pro atributy s~anotací \texttt{@SearchInstance}, fronta vytvořených instancí $Q$, množina vytvořených instancí $I$ a graf závislostí $G$.}
+		\item{Vytvoří se prázdná množina $A$ pro generované atributy, prázdná množina $S$ pro atributy s~anotací \texttt{@SearchInstance}, fronta vytvořených instancí $Q$, množina vytvořených instancí $I$ a~graf závislostí $G$.}
 		\item{Vytvoří se kopie společné kolekce instancí, kterou označíme jako množinu $I_G$.}
-		\item{Začne se s~generovanou třídou, pro kterou je vytvořena nová instance, která je vložena do fronty $Q$ a do množiny $I$.}
+		\item{Začne se s~generovanou třídou, pro kterou je vytvořena nová instance, která je vložena do fronty $Q$ a~do množiny $I$.}
 		\item{Vybere se první instance z~$Q$. Pokud je fronta prázdná, je algoritmus ukončen.}
-		\item{Vyhledají se všechny atributy pro generování hodnot a vloží se do množiny $A$.}
-		\item{Vyhledají se všechny atributy s~anotací \texttt{@SearchInstance} a vloží se do množiny $S$.}
-		\item{Vyhledají se všechny atributy s~anotací \texttt{@NewInstance}, pro které se zkontroluje, zda nevytvoří kruhovou závislost v~grafu $G$. Pokud ano, je jejich hodnota nastavena na \texttt{null}. V~opačném případě je pro ně vytvořena nová instance, která je vložena do fronty $Q$ a do množiny $I$. Zároveň je třída přidána jako nový uzel do grafu $G$.}
+		\item{Vyhledají se všechny atributy pro generování hodnot a~vloží se do množiny $A$.}
+		\item{Vyhledají se všechny atributy s~anotací \texttt{@SearchInstance} a~vloží se do množiny $S$.}
+		\item{Vyhledají se všechny atributy s~anotací \texttt{@NewInstance}, pro které se zkontroluje, zda nevytvoří kruhovou závislost v~grafu $G$. Pokud ano, je jejich hodnota nastavena na \texttt{null}. V~opačném případě je pro ně vytvořena nová instance, která je vložena do fronty $Q$ a~do množiny $I$. Zároveň je třída přidána jako nový uzel do grafu $G$.}
 		\item{Pokračujeme na krok 4.}
 	\end{enumerate}
 
-	Vzhledem k~tomu, že hledání instancí může být prováděno na základě zadaných kritérií, je nutné vygenerovat hodnoty pro atributy, které nejsou závislé. Proto musí být vytvořena prázdná množina atributů $N$. Poté jsou postupně procházeny množiny $A_i$ pro všechny vytvořené instance z~$I$, a pro atributy, které nemají žádné závislosti, jsou vygenerovány hodnoty. Tyto atributy jsou poté přesunuty z~množiny $A_i$ do množiny $N_i$.
+	Vzhledem k~tomu, že hledání instancí může být prováděno na základě zadaných kritérií, je nutné vygenerovat hodnoty pro atributy, které nejsou závislé. Proto musí být vytvořena prázdná množina atributů $N$. Poté jsou postupně procházeny množiny $A_i$ pro všechny vytvořené instance z~$I$, a~pro atributy, které nemají žádné závislosti, jsou vygenerovány hodnoty. Tyto atributy jsou poté přesunuty z~množiny $A_i$ do množiny $N_i$.
 
-	Nyní je možné provést hledání instancí v~množinách $I$ a $I_G$ pro všechny atributy z~množiny~$S$. Pokud není nalezena vhodná instance pro některý z~atributů, je jeho hodnota nastavena na \texttt{null}. V~opačném případě je atributu nastavena nalezená instance.
+	Nyní je možné provést hledání instancí v~množinách $I$ a~$I_G$ pro všechny atributy z~množiny~$S$. Pokud není nalezena vhodná instance pro některý z~atributů, je jeho hodnota nastavena na \texttt{null}. V~opačném případě je atributu nastavena nalezená instance.
 	
-	Nyní je možné vygenerovat hodnoty pro zbývající atributy z~množiny~$A$. Proto je nutné projít množiny~$A_i$ pro všechny vytvořené instance z~$I$ a vygenerovat hodnoty atributů algoritmem z~kapitoly~\ref{sec:dependencies_within_one_class}.
+	Nyní je možné vygenerovat hodnoty pro zbývající atributy z~množiny~$A$. Proto je nutné projít množiny~$A_i$ pro všechny vytvořené instance z~$I$ a~vygenerovat hodnoty atributů algoritmem z~kapitoly~\ref{sec:dependencies_within_one_class}.
 
 	\subsection{Závislost atributů}
 	\label{sec:expressions}
 
-	Jak již bylo uvedeno, hodnoty některých atributů mohou být závislé na ostatních atributech, a nebo na atributech závislostí. V~takovém případě může být využita anotace \texttt{@Expression}, která může být použita společně s~ostatními anotacemi pro generování a osazování hodnot, a která obsahuje výraz, který bude vyhodnocen po dokončení generování a osazení všech atributů. Momentálně je zvažována podpora pouze matematických výrazů pro číselné atributy, avšak tato anotace by mohla být použita i~pro atributy jiných primitivních typů. Příkladem by mohl být výraz pro spojení dvou řetězců do jednoho, dosazení logické hodnoty v~závislosti na uvedených podmínkách, apod. Formát a možnosti výrazů jsou silně závislé na použité implementaci (knihovně) pro jejich zpracování a vyhodnocení.
+	Jak již bylo uvedeno, hodnoty některých atributů mohou být závislé na ostatních atributech, a~nebo na atributech závislostí. V~takovém případě může být využita anotace \texttt{@Expression}, která může být použita společně s~ostatními anotacemi pro generování a~osazování hodnot, a~která obsahuje výraz, který bude vyhodnocen po dokončení generování a~osazení všech atributů. Momentálně je zvažována podpora pouze matematických výrazů pro číselné atributy, avšak tato anotace by mohla být použita i~pro atributy jiných primitivních typů. Příkladem by mohl být výraz pro spojení dvou řetězců do jednoho, dosazení logické hodnoty v~závislosti na uvedených podmínkách, apod. Formát a~možnosti výrazů jsou silně závislé na použité implementaci (knihovně) pro jejich zpracování a~vyhodnocení.
 
 	\bigskip
 	\includelstlisting{jop/ExpressionExample.java}{Ukázka použití anotace \texttt{@Expression}}{lst:expression_example}{java}	
 
-	Ve zdrojovém kódu \ref{lst:expression_example} je uvedena ukázka matematického výrazu pro atribut \texttt{rnd1}, který může obsahovat proměnné pro všechny atributy v~rámci stejné třídy (\texttt{rdn1}, \texttt{atr1}) nebo pro atributy závislostí (\texttt{ref1.atr1}, kde \texttt{ref1} je název atributu obsahujícího závislost a \texttt{atr1} je název atributu v~třídě závislosti). V~matematických výrazech je očekávaná podpora základních aritmetických operací a možnost volání funkcí z~třídy \texttt{Math}.
+	Ve zdrojovém kódu \ref{lst:expression_example} je uvedena ukázka matematického výrazu pro atribut \texttt{rnd1}, který může obsahovat proměnné pro všechny atributy v~rámci stejné třídy (\texttt{rdn1}, \texttt{atr1}) nebo pro atributy závislostí (\texttt{ref1.atr1}, kde \texttt{ref1} je název atributu obsahujícího závislost a~\texttt{atr1} je název atributu v~třídě závislosti). V~matematických výrazech je očekávaná podpora základních aritmetických operací a~možnost volání funkcí z~třídy \texttt{Math}.
 
-	Vzhledem k~tomu, že je ve výrazech možné použít proměnné pro všechny atributy v~rámci jedné třídy, je tedy možné použít je i~pro atributy rodičovských tříd. To ovšem může přinést problém s~nejednoznačností proměnných, protože je možné v~třídách deklarovat atributy s~názvy, které jsou již použity v~rodičovských třídách. Proto byla navržena anotace \texttt{@ExpressionVariable}, která umožňuje určit přesný název proměnné pro daný atribut, a tím zabránit překrytí názvů atributů ve výrazech \seelstlisting{lst:expression_variable_example}. Určení názvu proměnné pro atribut může být využito pro atributy, které mají příliš dlouhý či nevhodný název. Dalším případem může být využití může být situace, kdy dojde k~přejmenování atributu, protože v~takovém případě by musely být upraveny všechny výrazy obsahující proměnné pro změněný atribut. 
+	Vzhledem k~tomu, že je ve výrazech možné použít proměnné pro všechny atributy v~rámci jedné třídy, je tedy možné použít je i~pro atributy rodičovských tříd. To ovšem může přinést problém s~nejednoznačností proměnných, protože je možné v~třídách deklarovat atributy s~názvy, které jsou již použity v~rodičovských třídách. Proto byla navržena anotace \texttt{@ExpressionVariable}, která umožňuje určit přesný název proměnné pro daný atribut, a~tím zabránit překrytí názvů atributů ve výrazech \seelstlisting{lst:expression_variable_example}. Určení názvu proměnné pro atribut může být využito pro atributy, které mají příliš dlouhý či nevhodný název. Dalším případem může být využití může být situace, kdy dojde k~přejmenování atributu, protože v~takovém případě by musely být upraveny všechny výrazy obsahující proměnné pro změněný atribut. 
 
 	\bigskip
 	\includelstlisting{jop/ExpressionVariableExample.java}{Ukázka použití anotace \texttt{@ExpressionVariable}}{lst:expression_variable_example}{java}	
 
-	Pokud by došlo k~překrytí názvů atributů a nebyla by využita anotace \texttt{@ExpressionVariable}, je možné, že bude vyhozena výjimka při vyhodnocení výrazu, který obsahuje proměnnou pro takový atribut. Další možností by bylo využití atributu, který je \textqu{nejblíže} v~hierarchii tříd.
+	Pokud by došlo k~překrytí názvů atributů a~nebyla by využita anotace \texttt{@ExpressionVariable}, je možné, že bude vyhozena výjimka při vyhodnocení výrazu, který obsahuje proměnnou pro takový atribut. Další možností by bylo využití atributu, který je \textqu{nejblíže} v~hierarchii tříd.
 
-	\section{Generátory a jejich anotace}
+	\section{Generátory a~jejich anotace}
 	\label{sec:generators_and_annotations}
 	
 	Generátory náhodných hodnot můžeme rozdělit do tří hlavních skupin: 
@@ -737,7 +737,7 @@
 	
 	\textit{Java} umožňuje generování náhodných čísel, ale obsahuje pouze omezený počet generátorů s~různými rozděleními pravděpodobnosti. Aktuálně podporuje pouze diskrétní rovnoměrné rozdělení pro celočíselné hodnoty na celém jejich intervalu. Pro desetinné hodnoty podporuje generování pouze na intervalu $[0, 1)$ se spojitým rovnoměrným či normálním (Gaussovo) rozdělením. 
 
-	Kvůli omezeným možnostem \textit{Javy} bude nutná implementace vlastních generátorů pro další druhy pravděpodobnostních rozdělení, nebo bude nutné využít knihovny, která tyto generátory má již připravené. Jednou z~nich je například knihovna \textit{Uncommons Maths}\footnote{\url{http://maths.uncommons.org}}, která je dostupná pod licencí \textit{Apache License 2.0} a poskytuje mimo jiné sadu různých generátorů náhodných čísel. 
+	Kvůli omezeným možnostem \textit{Javy} bude nutná implementace vlastních generátorů pro další druhy pravděpodobnostních rozdělení, nebo bude nutné využít knihovny, která tyto generátory má již připravené. Jednou z~nich je například knihovna \textit{Uncommons Maths}\footnote{\url{http://maths.uncommons.org}}, která je dostupná pod licencí \textit{Apache License 2.0} a~poskytuje mimo jiné sadu různých generátorů náhodných čísel. 
 
 	Knihovna \textit{Uncommons Maths} obsahuje následující generátory náhodných číselných hodnot:
 
@@ -750,21 +750,21 @@
 		\item{Generátor desetinných hodnot s~exponenciálním rozdělením.}
 	\end{itemize}
 
-	V~prvotním návrhu knihovny byla zvažována pouze jediná anotace pro všechny číselné generátory, která by měla povinný parametr pro určení pravděpodobnostního rozdělení a povinný parametr pro pole parametrů pro toto rozdělení \seelstlisting{lst:old_categorical_generator_example}. Dalšími nepovinnými parametry bylo možné omezit generované hodnoty na zadaný interval. Zároveň bylo uvažováno o~automatickém ořezávání vygenerovaných hodnot na definiční obor datového typu atributu (např. na hodnotu \texttt{byte}). Tento návrh přinášel řadu nevýhod:
+	V~prvotním návrhu knihovny byla zvažována pouze jediná anotace pro všechny číselné generátory, která by měla povinný parametr pro určení pravděpodobnostního rozdělení a~povinný parametr pro pole parametrů pro toto rozdělení \seelstlisting{lst:old_categorical_generator_example}. Dalšími nepovinnými parametry bylo možné omezit generované hodnoty na zadaný interval. Zároveň bylo uvažováno o~automatickém ořezávání vygenerovaných hodnot na definiční obor datového typu atributu (např. na hodnotu \texttt{byte}). Tento návrh přinášel řadu nevýhod:
 
 	\begin{enumerate}
 		\item{Pro nově vytvořený číselný generátor by musela být vytvořena nová konstanta ve výčtovým typu pro pravděpodobnostní rozdělení (druhy generátorů).}
-		\item{Pro parametry generátorů může být použito pouze jednorozměrné pole, což ztěžovalo například definici parametrů pro kategorický generátor, který vyžaduje dvourozměrné pole parametrů. Každý generátor má rozdílný počet parametrů s~různými významy a použití pole parametrů ruší jejich jednoznačnost.}
-		\item{Pro podporu ořezávání generovaných hodnot by generátory musely mít znalost o~deklaraci atributů a musely by řešit jak vygenerovanou hodnotu oříznout na cílový datový typ.}
+		\item{Pro parametry generátorů může být použito pouze jednorozměrné pole, což ztěžovalo například definici parametrů pro kategorický generátor, který vyžaduje dvourozměrné pole parametrů. Každý generátor má rozdílný počet parametrů s~různými významy a~použití pole parametrů ruší jejich jednoznačnost.}
+		\item{Pro podporu ořezávání generovaných hodnot by generátory musely mít znalost o~deklaraci atributů a~musely by řešit jak vygenerovanou hodnotu oříznout na cílový datový typ.}
 	\end{enumerate}
 
 	\bigskip
 	\includelstlisting{jop/OldCategoricalGeneratorExample.java}{Ukázka původního návrhu anotace pro kategorický generátor}{lst:old_categorical_generator_example}{java}
 
-	Jako řešení prvního problému byly navrženy samostatné anotace pro každý druh číselného generátoru. Díky tomu byl odstraněn i~druhý problém, protože každá anotace obsahuje jednoznačné parametry pro daný druh generátoru. Aby generátory zůstaly co nejjednodušší a generovaly pouze náhodné číselné hodnoty podle zadaných parametrů, vznikly anotace pro populátory atributů \ref{sec:populators_and_anotations}, které mají za úkol vygenerované hodnoty transformovat do požadovaného formátu.
+	Jako řešení prvního problému byly navrženy samostatné anotace pro každý druh číselného generátoru. Díky tomu byl odstraněn i~druhý problém, protože každá anotace obsahuje jednoznačné parametry pro daný druh generátoru. Aby generátory zůstaly co nejjednodušší a~generovaly pouze náhodné číselné hodnoty podle zadaných parametrů, vznikly anotace pro populátory atributů \ref{sec:populators_and_anotations}, které mají za úkol vygenerované hodnoty transformovat do požadovaného formátu.
 
 	\bigskip
-	\includelstlisting{jop/CategoricalGeneratorExample.java}{Ukázka finálního návrhu anotace pro kategorický generátor a anotace pro populátor číselných hodnot}{lst:categorical_generator_example}{java}
+	\includelstlisting{jop/CategoricalGeneratorExample.java}{Ukázka finálního návrhu anotace pro kategorický generátor a~anotace pro populátor číselných hodnot}{lst:categorical_generator_example}{java}
 
 	\subsection{Textové generátory}
 	\label{sec:text_generators}
@@ -784,7 +784,7 @@
 	\subsubsection{Kategorický generátor}
 	\label{sec:categorical_generator}
 
-	 \textit{Java} umožňuje v~anotacích deklarovat parametry jako pole řetězců či číselných hodnot s~dynamickou velikostí. Díky tomu je možné pro generování náhodných řetězců připravit generátor s~kategorickým rozdělením, který by vracel hodnoty v~závislosti na zadaných pravděpodobností. Anotace pro tento generátor bude mít povinný parametr pro pole řetězců a nepovinný parametr pro pole pravděpodobností výskytu hodnot. Aby bylo zjištěno, že součet pravděpodobností bude vždy roven 1, budou hodnoty pravděpodobností normalizovány generátorem.
+	 \textit{Java} umožňuje v~anotacích deklarovat parametry jako pole řetězců či číselných hodnot s~dynamickou velikostí. Díky tomu je možné pro generování náhodných řetězců připravit generátor s~kategorickým rozdělením, který by vracel hodnoty v~závislosti na zadaných pravděpodobností. Anotace pro tento generátor bude mít povinný parametr pro pole řetězců a~nepovinný parametr pro pole pravděpodobností výskytu hodnot. Aby bylo zjištěno, že součet pravděpodobností bude vždy roven 1, budou hodnoty pravděpodobností normalizovány generátorem.
 
 	\bigskip
 	\includelstlisting{jop/RandomStringExample.java}{Ukázka anotace pro kategorický generátor řetězců}{lst:random_string_example}{java}
@@ -796,20 +796,20 @@
 
 	Anotace v~\textit{Javě} dále podporují atributy pro \texttt{Class}, proto mohou být anotace pro poskytování tříd, které byly popsány v~kapitole \ref{sec:strategy_new_instance}, použity také jako generátory \texttt{Class} hodnot.
 
-	Do této skupiny generátorů by mohl být zařazen generátor výčtových typů, který by využíval kategorické rozdělení \seelstlisting{lst:enumeration_example}, ale bohužel \textit{Java} neumožňuje deklaraci obecného výčtového typu v~parametrech anotací. Kvůli tomu není jednoduché připravit obecnou anotaci pro všechny výčtové typy. Jedinou možností by byla anotace, která by obsahovala parametr pro jména konstant, třídu výčtového typu a pravděpodobnosti jednotlivých konstant. Bohužel tento způsob není moc vhodný, protože v~případě změny názvu některé konstanty se tato změna nepropíše do řetězcových názvů v~anotaci. Z~tohoto důvodu nebyla připravena žádná anotace pro výčtové typy, ale je zde možnost, aby si jí uživatel připravil sám pro daný druh výčtového typu.
+	Do této skupiny generátorů by mohl být zařazen generátor výčtových typů, který by využíval kategorické rozdělení \seelstlisting{lst:enumeration_example}, ale bohužel \textit{Java} neumožňuje deklaraci obecného výčtového typu v~parametrech anotací. Kvůli tomu není jednoduché připravit obecnou anotaci pro všechny výčtové typy. Jedinou možností by byla anotace, která by obsahovala parametr pro jména konstant, třídu výčtového typu a~pravděpodobnosti jednotlivých konstant. Bohužel tento způsob není moc vhodný, protože v~případě změny názvu některé konstanty se tato změna nepropíše do řetězcových názvů v~anotaci. Z~tohoto důvodu nebyla připravena žádná anotace pro výčtové typy, ale je zde možnost, aby si jí uživatel připravil sám pro daný druh výčtového typu.
 
 	\bigskip
 	\includelstlisting{jop/EnumerationExample.java}{Ukázka navrhované anotace pro výčtové typy}{lst:enumeration_example}{java}
 
-	Stejný problém nastává pro anotace pro konstanty objektů, které by pro generování využívaly kategorické rozdělení. Příkladem by mohla být anotace pro generování barev třídy \texttt{java.awt.Color} podle konstant, které tato třída obsahuje \seelstlisting{lst:object_example}. Bohužel i~zde \textit{Java} neumožňuje v~parametrech anotací používat objekty, a proto by tyto konstanty musely být referovány pouze podle jejich jména. To přináší stejné problémy jako u~návrhu anotace pro výčtové typy.
+	Stejný problém nastává pro anotace pro konstanty objektů, které by pro generování využívaly kategorické rozdělení. Příkladem by mohla být anotace pro generování barev třídy \texttt{java.awt.Color} podle konstant, které tato třída obsahuje \seelstlisting{lst:object_example}. Bohužel i~zde \textit{Java} neumožňuje v~parametrech anotací používat objekty, a~proto by tyto konstanty musely být referovány pouze podle jejich jména. To přináší stejné problémy jako u~návrhu anotace pro výčtové typy.
 
 	\bigskip
 	\includelstlisting{jop/ObjectExample.java}{Ukázka navrhované anotace pro konstanty objektů}{lst:object_example}{java}
 
-	\section{Populátory a jejich anotace}
+	\section{Populátory a~jejich anotace}
 	\label{sec:populators_and_anotations}
 
-	Populátory hodnot atributů vznikly během návrhu anotací pro číselné generátory \seesection{sec:number_generators}, protože bylo zvažováno automatické ořezávání vygenerovaných hodnot na definiční obor datového typu atributu (např. na hodnotu \texttt{byte}). To by ovšem znamenalo, že by generátory musely mít znalost o~deklaraci atributů a musely by řešit jak vygenerovanou hodnotu oříznout na cílový datový typ. Kvůli zachování jednoduchosti generátorů vznikly populátory, které jsou primárně určeny k~formátování a osazování dat do atributů.
+	Populátory hodnot atributů vznikly během návrhu anotací pro číselné generátory \seesection{sec:number_generators}, protože bylo zvažováno automatické ořezávání vygenerovaných hodnot na definiční obor datového typu atributu (např. na hodnotu \texttt{byte}). To by ovšem znamenalo, že by generátory musely mít znalost o~deklaraci atributů a~musely by řešit jak vygenerovanou hodnotu oříznout na cílový datový typ. Kvůli zachování jednoduchosti generátorů vznikly populátory, které jsou primárně určeny k~formátování a~osazování dat do atributů.
 
 	Populátory mají k dispozici všechny informace o anotovaných atributech, proto mohou být využity ke generování komplexnějších hodnot, formátování vygenerovaných hodnot, k~převodu hodnot do jiných datových typů, apod. Zároveň je hlavním úkolem každého populátoru uložit hodnotu do předaného atributu (resp. \textit{vlastnosti}).
 
@@ -831,15 +831,15 @@
 	\bigskip
 	\includelstlisting{jop/StringValueExample.java}{Ukázka použití anotace \texttt{@StringValue} pro generování osobních čísel s délkou 13 znaků}{lst:string_value_example}{java}
 
-	\subsection{Pole a kolekce}
+	\subsection{Pole a~kolekce}
 	\label{sec:arrays_and_collections}
 
-	Kvůli hojnému využití polí a kolekcí byly navrženy anotace pro jejich generování, které musí být použity v~kombinaci s~anotacemi pro generování hodnot atributů. Zároveň mohou být kombinovány s~ostatními anotacemi pro populátory hodnot.
+	Kvůli hojnému využití polí a~kolekcí byly navrženy anotace pro jejich generování, které musí být použity v~kombinaci s~anotacemi pro generování hodnot atributů. Zároveň mohou být kombinovány s~ostatními anotacemi pro populátory hodnot.
 
 	Pro generování polí může být využita anotace \texttt{@ArrayValue}, která obsahuje parametry pro určení minimální, maximální nebo přesné velikosti vygenerovaného pole. Dále umožňuje nastavení cílového datového typu vytvořeného pole. To je velice užitečné v~případě, kdy je pole deklarováno jako pole rozhraní nebo abstraktních tříd (např. \texttt{Number}). Použití anotace pro generování polí je znázorněno ve zdrojovém kódu \ref{lst:array_value_example}.
 
 	\bigskip
-	\includelstlisting{jop/ArrayValueExample.java}{Ukázka použití anotace \texttt{@ArrayValue} pro generování pole čísel s~velikostí v~rozmezí mezi 10 a 100}{lst:array_value_example}{java}
+	\includelstlisting{jop/ArrayValueExample.java}{Ukázka použití anotace \texttt{@ArrayValue} pro generování pole čísel s~velikostí v~rozmezí mezi 10 a~100}{lst:array_value_example}{java}
 	
 	Anotace pro generování kolekcí je velice podobná anotaci pro generování polí. Pro generování kolekcí může být využita anotace \texttt{@CollectionValue}, která má stejné parametry jako anotace pro generování polí. Avšak generování kolekcí přináší problém s~generováním sad, u~kterých minimální či přesná velikost nemusí být shodná s~konečnou velikostí vygenerované sady hodnot, protože sada neumožňuje uchování více shodných hodnot. Je to prevence nekonečné smyčky při generování hodnot, kdy by použitý generátor či osazovač poskytuje pouze omezené množství hodnot. Použití anotace pro generování kolekcí je znázorněno ve zdrojovém kódu \ref{lst:collection_value_example}.
 
@@ -854,7 +854,7 @@
 	Pokud je atribut anotován více anotacemi pro populátory hodnot, může dojít k jejich zřetězení, které musí být podporováno implementace daného populátoru. Pořadí jejich vyvolávání by mělo být určeno jejich pořadím ve zdrojovém kódu třídy. Toto ovšem není možné zajistit na 100 \%, protože existuje několik různých implementací \texttt{JVM}, které toto pořadí můžou ovlivnit. Z toho důvodu byla zavedena pomocná anotace \texttt{@PropertyPopulatorsOrder}, která umožňuje určit seznam populátorů, které budou zřetězeny v zadaném pořadí.
 	
 	\bigskip
-	\includelstlisting{jop/PropertyPopulatorsOrderExample.java}{Ukázka zřetězení anotací populátorů a anotace pro určení jejich pořadí}{lst:populators_order_example}{java}
+	\includelstlisting{jop/PropertyPopulatorsOrderExample.java}{Ukázka zřetězení anotací populátorů a~anotace pro určení jejich pořadí}{lst:populators_order_example}{java}
 
 
 	\chapter{Implementace knihovny}
@@ -871,7 +871,7 @@
 
 	První možností je využití anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot byla připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující generické rozhraní \texttt{ValueGenerator}. Generátory obecně vyžadují pro generování hodnot parametry, které jsou předány generující metodě v~podobě anotace, kterou je anotován atribut. Typ vyžadovaných parametrů je deklarován v generickém parametru rozhraní. Pokud generátor nevyžaduje žádné parametry, je možné použít pomocnou anotaci \texttt{@EmptyParameters}. 
 
-	Pokud generátor vyžaduje parametry, je možné vytvořit uživatelskou anotaci, která bude sloužit jako parametry pro uživatelský generátor, a která musí být anotována anotací \texttt{@CustomParameters}.
+	Pokud generátor vyžaduje parametry, je možné vytvořit uživatelskou anotaci, která bude sloužit jako parametry pro uživatelský generátor, a~která musí být anotována anotací \texttt{@CustomParameters}.
 
 	\chapter{Možnosti rozšíření knihovny}
 	\label{chap:library_extension}
@@ -889,16 +889,16 @@
 		\item[API]			Application Programming Interface -- programové rozhraní aplikace, které si programátor vytvoří sám nebo použije již někým vytvořené.
 		\item[CSV]		Comma-separated values -- jednoduchý souborový formát určený ukládání tabulkových dat.
 		\item[GUI]			Graphical user interface -- umožňuje ovládání programu interaktivními grafickými prvky.
-		\item[HTML]		HyperText Markup Language -- značkovací jazyk používaný pro tvorbu webových stránek, který byl vyvinut a standardizován konsorciem W3C.
+		\item[HTML]		HyperText Markup Language -- značkovací jazyk používaný pro tvorbu webových stránek, který byl vyvinut a~standardizován konsorciem W3C.
 		\item[HTTP]		Hypertext Transfer Protocol --  internetový protokol určený pro výměnu hypertextových dokumentů.
-		\item[JAR]			Java Archive -- kompresní souborový formát, používaný platformou \textit{Java} k~distribuci programů a knihoven.
+		\item[JAR]			Java Archive -- kompresní souborový formát, používaný platformou \textit{Java} k~distribuci programů a~knihoven.
 		\item[JSON]		JavaScript Object Notation -- datový formát nezávislý na počítačové platformě, který je určený pro přenos dat.
 		\item[JVM]			Java Virtual Machine -- virtuální stroj, který slouží ke spuštění počítačových programů vytvořených v~jazyce Java.
 		\item[LDIF]		LDAP Data Interchange Format -- je standardizovaný formát pro textovou reprezentaci záznamů v~adresáři (adresářového serveru).
-		\item[POJO]		Plain old Java object -- obyčejný \textit{Java} objekt, který je tvořen pouze atributy a jejich \textit{gettery} a \textit{settery}.
+		\item[POJO]		Plain old Java object -- obyčejný \textit{Java} objekt, který je tvořen pouze atributy a~jejich \textit{gettery} a~\textit{settery}.
 		\item[REST]		Representational state transfer -- způsob jednoduchého vytvoření, čtení, úpravy nebo smazání informací ze serveru s~použitím HTTP volání.
 		\item[SQL]			Structured Query Language - standardizovaný strukturovaný dotazovací jazyk, který je používán pro práci s~daty v~relačních databázích.
-		\item[XML]		Extensible Markup Language -- obecný značkovací jazyk, který byl vyvinut a standardizován konsorciem W3C.
+		\item[XML]		Extensible Markup Language -- obecný značkovací jazyk, který byl vyvinut a~standardizován konsorciem W3C.
 		\item[YAML]		YAML Ain't Markup Language -- snadno čitelný formát pro serializaci strukturovaných dat.
 	\end{description}
 	%\addcontentsline{toc}{chapter}{Seznam zkratek}
