@@ -256,7 +256,7 @@
 		\let\clearpage\relax
 		\thispagestyle{empty}
 
-		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejíž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou vytvářeny podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. Vytvořeným nástrojem je knihovna, která byla navržena a~implementována tak, aby byla schopna, na základě anotací, generovat náhodná data pro primitivní i komplexní atributy libovolného \textit{Java} objektu a~případně i vytvořit graf objektů, které jsou navzájem propojeny referencemi. Tato~knihovna může nalézt mnohá uplatnění v testování software a~zároveň nabízí prostor pro její budoucí rozšíření.
+		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejíž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou vytvářeny podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. Vytvořeným nástrojem je knihovna, která byla navržena a~implementována tak, aby byla schopna, na základě anotací, generovat náhodná data pro primitivní i~komplexní atributy libovolného \textit{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi. Tato~knihovna může nalézt mnohá uplatnění v~testování software a~zároveň nabízí prostor pro její budoucí rozšíření.
 
 		\chapter*{Abstract}
 		\label{chap:abstract}
@@ -571,9 +571,9 @@
 		\item{\texttt{AccessType.PROPERTY} pro přístup k~atributu s~využitím \textit{getteru} nebo \textit{setteru}, které nemusí mít veřejný přístup. Toto je výchozí druh přístupu k~atributům.}
 	\end{itemize}
 
-	Zároveň budou podporovány třídy s~konstruktory, které nemají veřejný přístup nebo které mají více parametrů. Pokud má třída více konstruktorů, je nutné zabránit jejich nejednoznačnosti využitím anotace \texttt{@Constructor}. Ta slouží k~označení konstruktoru, který bude použit pro vytvoření nové instance třídy. Zároveň může být použita k~označení statické (konstrukční) metody, která bude použita k~získání instance dané třídy (např. metoda \texttt{getInstance}).
+	Zároveň budou podporovány třídy s~konstruktory, které nemají veřejný přístup nebo které mají více parametrů. Pokud má třída více konstruktorů, je nutné zabránit jejich nejednoznačnosti využitím anotace \texttt{@Constructor}. Ta slouží k~označení konstruktoru, který bude použit pro vytvoření nové instance třídy. Zároveň může být použita k~označení statické (tovární) metody, která bude použita k~získání instance dané třídy (např. metoda \texttt{getInstance}).
 
-	Vzhledem k~tomu, že konstruktor nebo konstrukční metoda může mít více parametrů a~zároveň není možné snadno najít vztahy mezi parametry a~atributy třídy, je možné anotovat tyto parametry anotacemi pro generování. Pokud některý z~parametrů nebude anotován žádnou anotací, potom bude za tento parametr dosazena výchozí hodnota jeho deklarovaného typu.
+	Vzhledem k~tomu, že konstruktor nebo tovární metoda může mít více parametrů a~zároveň není možné snadno najít vztahy mezi parametry a~atributy třídy, je možné anotovat tyto parametry anotacemi pro generování. Pokud některý z~parametrů nebude anotován žádnou anotací, potom bude za tento parametr dosazena výchozí hodnota jeho deklarovaného typu.
 
 	Proces využití knihovny je znázorněn na obrázku \ref{fig:library_usage}. Knihovna může pracovat s~libovolnými \textit{Java} objekty, ale pokud jejich atributy nemají žádné anotace, není schopná vygenerovat náhodná data pro ně. Jedinou možností by bylo vygenerovat náhodnou hodnotu z~celého definičního prostoru každého atributu, ale tento přístup prozatím nebudeme zvažovat. Takže první věc, kterou testeři nebo programátoři musí udělat, je přidání vhodné anotace pro každému atributu, který chtějí náhodně generovat. Struktura a~příklady konkrétních anotací bude popsána v~dalších kapitolách návrhu knihovny. Když jsou jednotlivé objekty a~jejich atributy anotovány, je možné začít využívat metody pro vytváření instancí objektů, které mohou být libovolně použity v~rámci testů aplikace.
 
@@ -656,7 +656,7 @@
 		\item{Libovolná uživatelská anotace, která musí být anotována pomocnou anotací \texttt{@ClassProviderAnnotation}, a~která musí sloužit k~určení třídy pro vytvoření nové instance. Pro více informací o~uživatelských anotací viz kapitola \ref{sec:custom_annotations}.}
 	\end{itemize}
 
-	Pro vytvoření nové instance bude použit standardní postup, při kterém dojde k~nalezení konstruktoru nebo konstrukční metody anotované anotací \texttt{@Constructor} \seesection{sec:using_of_the_library}. V~případě, že nebude nalezen žádný takový konstruktor nebo konstrukční metoda, třída musí mít jediný konstruktor, protože jinak bude vyhozena výjimka kvůli nejednoznačnosti konstruktorů. Poté bude vytvořena nová instance s~použitím vybraného konstruktoru či konstrukční metody.
+	Pro vytvoření nové instance bude použit standardní postup, při kterém dojde k~nalezení konstruktoru nebo tovární metody anotované anotací \texttt{@Constructor} \seesection{sec:using_of_the_library}. V~případě, že nebude nalezen žádný takový konstruktor nebo tovární metoda, třída musí mít jediný konstruktor, protože jinak bude vyhozena výjimka kvůli nejednoznačnosti konstruktorů. Poté bude vytvořena nová instance.
 
 	Pokud pro vytvoření nové instance nelze využít výše popsaný standardní postup, je možné určit vlastní způsob konstrukce nové instance využitím anotace \texttt{@CustomConstructionStrategy}. Tato anotace může anotovat atribut, pro který bude vytvořena nová instance, nebo může anotovat třídu, pro kterou bude tento uživatelský způsob konstrukce použit. Příkladem využití může být konstrukce objektů s~využitím továren, atp.
 
@@ -668,7 +668,7 @@
 
 	V~případě, že chceme využít již existující instanci pro atribut obsahující referenci na jiný objekt, je možné využít anotaci \texttt{@SearchInstance}. Její využití může vést ke kruhovým závislostem mezi objekty.
 
-	Během generování objektů budou ukládány vytvořené instance (pro anotaci \texttt{@NewInstance}) do společné kolekce (\textit{session}), takže bude možné některou z~již vytvořených instancí nalézt a~použít. Jelikož generování závislých objektů může vyžadovat více volání populátoru objektů \seesection{sec:library_structure}, budou instance ve společné kolekci dostupné mezi jednotlivými voláními. Splečnou kolekci instancí bude možné kdykoliv vyprázdnit.
+	Během generování objektů budou ukládány vytvořené instance (pro anotaci \texttt{@NewInstance}) do společné kolekce (\textit{session}), takže bude možné některou z~již vytvořených instancí nalézt a~použít. Jelikož generování závislých objektů může vyžadovat více volání populátoru objektů \seesection{sec:library_structure}, budou instance ve společné kolekci dostupné mezi jednotlivými voláními. Společnou kolekci instancí bude možné kdykoliv vyprázdnit.
 
 	S~využitím této anotace budou prozkoumány všechny již vytvořené instance, zda některá z~nich nemůže být dosazena do anotovaného atributu, a~první vyhovující instance bude použita. Pokud tento přístup vyhledávání instancí není vhodný, je možné anotaci \texttt{@SearchInstance} zkombinovat s~anotací pro vyhledávání instancí. Vzhledem k~tomu, že nebylo možné navrhnout univerzální anotaci pro určení podmínek vyhledávání, jsou dostupné pouze uživatelské anotace:
 
@@ -811,9 +811,9 @@
 
 	Populátory hodnot atributů vznikly během návrhu anotací pro číselné generátory \seesection{sec:number_generators}, protože bylo zvažováno automatické ořezávání vygenerovaných hodnot na definiční obor datového typu atributu (např. na hodnotu \texttt{byte}). To by ovšem znamenalo, že by generátory musely mít znalost o~deklaraci atributů a~musely by řešit jak vygenerovanou hodnotu oříznout na cílový datový typ. Kvůli zachování jednoduchosti generátorů vznikly populátory, které jsou primárně určeny k~formátování a~osazování dat do atributů.
 
-	Populátory mají k dispozici všechny informace o anotovaných atributech, proto mohou být využity ke generování komplexnějších hodnot, formátování vygenerovaných hodnot, k~převodu hodnot do jiných datových typů, apod. Zároveň je hlavním úkolem každého populátoru uložit hodnotu do předaného atributu (resp. \textit{vlastnosti}).
+	Populátory mají k~dispozici všechny informace o~anotovaných atributech, proto mohou být využity ke generování komplexnějších hodnot, formátování vygenerovaných hodnot, k~převodu hodnot do jiných datových typů, apod. Zároveň je hlavním úkolem každého populátoru uložit hodnotu do předaného atributu (resp. \textit{vlastnosti}).
 
-	Každý atribut může být anotován libovolným počtem anotací pro populátory. Pokud je anotován větším počtem anotací pro populátory, dojde k jejich zřetězení \seesection{sec:populators_chaining}.
+	Každý atribut může být anotován libovolným počtem anotací pro populátory. Pokud je anotován větším počtem anotací pro populátory, dojde k~jejich zřetězení \seesection{sec:populators_chaining}.
 
 	\subsection{Číselné hodnoty}
 	\label{sec:number_value}
@@ -826,10 +826,10 @@
 	\subsection{Textové hodnoty}
 	\label{sec:string_value}
 
-	Tento populátor slouží k převodu hodnot na řetězce. Libovolnou vygenerovanou hodnotu či hodnotu ze zřetězeného populátoru převede na řetězec, který je oříznut nebo případně rozšířen na zadanou délku. Dále umožňuje převod upraveného řetězce do zadané cílové implementace rozhraní \texttt{CharSequence}.
+	Tento populátor slouží k~převodu hodnot na řetězce. Libovolnou vygenerovanou hodnotu či hodnotu ze zřetězeného populátoru převede na řetězec, který je oříznut nebo případně rozšířen na zadanou délku. Dále umožňuje převod upraveného řetězce do zadané cílové implementace rozhraní \texttt{CharSequence}.
 
 	\bigskip
-	\includelstlisting{jop/StringValueExample.java}{Ukázka použití anotace \texttt{@StringValue} pro generování osobních čísel s délkou 13 znaků}{lst:string_value_example}{java}
+	\includelstlisting{jop/StringValueExample.java}{Ukázka použití anotace \texttt{@StringValue} pro generování osobních čísel s~délkou 13 znaků}{lst:string_value_example}{java}
 
 	\subsection{Pole a~kolekce}
 	\label{sec:arrays_and_collections}
@@ -851,7 +851,7 @@
 	\subsection{Zřetězení populátorů}
 	\label{sec:populators_chaining}
 
-	Pokud je atribut anotován více anotacemi pro populátory hodnot, může dojít k jejich zřetězení, které musí být podporováno implementace daného populátoru. Pořadí jejich vyvolávání by mělo být určeno jejich pořadím ve zdrojovém kódu třídy. Toto ovšem není možné zajistit na 100 \%, protože existuje několik různých implementací \texttt{JVM}, které toto pořadí můžou ovlivnit. Z toho důvodu byla zavedena pomocná anotace \texttt{@PropertyPopulatorsOrder}, která umožňuje určit seznam populátorů, které budou zřetězeny v zadaném pořadí.
+	Pokud je atribut anotován více anotacemi pro populátory hodnot, může dojít k~jejich zřetězení, které musí být podporováno implementace daného populátoru. Pořadí jejich vyvolávání by mělo být určeno jejich pořadím ve zdrojovém kódu třídy. Toto ovšem není možné zajistit na 100 \%, protože existuje několik různých implementací \texttt{JVM}, které toto pořadí můžou ovlivnit. Z~toho důvodu byla zavedena pomocná anotace \texttt{@PropertyPopulatorsOrder}, která umožňuje určit seznam populátorů, které budou zřetězeny v~zadaném pořadí.
 	
 	\bigskip
 	\includelstlisting{jop/PropertyPopulatorsOrderExample.java}{Ukázka zřetězení anotací populátorů a~anotace pro určení jejich pořadí}{lst:populators_order_example}{java}
@@ -860,18 +860,120 @@
 	\chapter{Implementace knihovny}
 	\label{chap:library_implementation}
 
-	\section{Uživatelské anotace}
-	\label{sec:custom_annotations}
+	\section{Vkládání závislostí}
+	\label{sec:dependency_injection}
+
+	\section{Obecný popis tříd a~jejich atributů}
+	\label{sec:beans_and_properties}
+
+	Při návrhu knihovny bylo rozhodnuto, že bude možné určit způsob přístupu k~jednotlivým atributům, tzn. že bude možné určit, zda pro jejich čtení a~zápis budou využity \textit{gettery} a~\textit{settery} nebo přímý přístup k~atributu \seesection{sec:using_of_the_library}. 
+
+	Proto bylo připraveno generické rozhraní \texttt{Property}, které slouží jako obecný popis atributů (vlastností) objektu. Generický parametr slouží k~určení deklarovaného typu atributu. Rozhraní pro vlastnosti deklaruje metody pro získání anotací, jména a~deklarovaného typu atributu. Dále deklaruje velice důležité metody pro získání \textit{getteru} a~\textit{setteru}, které můžou být čtení a~zápis hodnot. Pro atributy s~přímým přístupem je určena implementace \texttt{DirectAccessProperty} a~pro atributy s~klasickým přístupem je určena implemetnace \texttt{BasicProperty}.
+
+	Pro \textit{gettery} je připraveno generické rozhraní \texttt{Getter}, jehož generický parametr slouží k~určení deklarovaného typu vlastnosti. Analogicky je pro \textit{settery} připraveno generické rozhraní \texttt{Setter}. Tyto rozhraní obsahují užitečné pomocné metody, ale nejdůležitějšími jsou \texttt{get} pro získání a~\texttt{set} pro nastavení hodnoty atributu, které přijímají jako parametr instanci vlastníka atributu (pro statické atributy může být \texttt{null}). Pro vlastnosti s~přímým i~nepřímým přístupem je v~těchto metodách reflexe~\cite{forman:reflection} pro čtení a~zápis hodnot.
+
+	Hlavní inspirací pro návrh a implementaci výše popsaných rozhraní byla práce s vlastnostmi z~knihovny \textit{Hibernate ORM}\footnote{\url{http://hibernate.org}}.	
+
+	Během návrhu výše popsaných vlastností bylo zároveň navrženo rozhraní \texttt{Bean}, které slouží jako obecný popis tříd.
 
 \todo{FINISH ME!}
 
-	Během návrhu knihovny byla navržena pouze základní množina anotací, které mohou být užitečné v~mnoha aplikacích. Bohužel tato množina je velice omezená, proto se může stát, že programátor nebo tester bude vyžadovat specifickou anotaci, která není součástí knihovny. Proto byla navržena možnost použití uživatelských anotací, které mohou být použity pro generátory hodnot, populátory hodnot, poskytovatele tříd, atd. Jedinou výjimkou jsou anotace pro strategie generování závislostí, které tuto možnost nenabízí.
+	\section{Továrny}
+	\label{sec:factories}
 
-	Existují dva způsoby přípravy uživatelských anotací. Následující odstavce budou pro jednoduchost věnovány přípravě uživatelských anotací pro generátory hodnot, ale mohou být analogicky připraveny i~pro ostatní podporované anotace.
+	Jelikož jsou jednotlivé části knihovny definovány rozhraními a~zároveň je využíváno vkládání závislostí \seesection{sec:dependency_injection}, byly navrženy a~implementovány továrny, které umožňují snadné vytvoření nové instance vyžadované třídy a~zároveň zajišťuje vložení všech závislostí, které třída má. 
 
-	První možností je využití anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot byla připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující generické rozhraní \texttt{ValueGenerator}. Generátory obecně vyžadují pro generování hodnot parametry, které jsou předány generující metodě v~podobě anotace, kterou je anotován atribut. Typ vyžadovaných parametrů je deklarován v generickém parametru rozhraní. Pokud generátor nevyžaduje žádné parametry, je možné použít pomocnou anotaci \texttt{@EmptyParameters}. 
+	V~knihovně jsou připraveny dva typy továren. Prvním typem je jednoduchá továrna, která pouze umožňuje vytváření instancí. Druhý typ továrny je rozšířením jednoduché továrny o~možnosti svázání anotací s~třídami implementací (např. anotaci generátoru hodnot s~třídou implementující tento generátor), a proto je pak možné získat instanci svázané třídy pro zadanou anotaci.
 
-	Pokud generátor vyžaduje parametry, je možné vytvořit uživatelskou anotaci, která bude sloužit jako parametry pro uživatelský generátor, a~která musí být anotována anotací \texttt{@CustomParameters}.
+	\subsection{Jednoduché továrny}
+	\label{sec:simple_factories}
+
+	Pro jednoduché továrny je připraveno rozhraní \texttt{Factory}, které má generický parametr pro určení typu tříd, jejíž instance bude továrna vytvářet. Za tento parametr by mělo být zvoleno rozhraní (např. pro generátory hodnot). Rozhraní továrny je velice jednoduché a nabízí jedinou metodu \texttt{createInstance}, která vytvoří instanci zadané třídy, která musí dědit či implementovat třídu zvolenou jako parametr továrny. Pokud během vytváření nové instance nastane chyba, měla by být vyhozena výjimka \texttt{FactoryException}.
+
+	Továrna by zároveň měla zajistit, že pokud je třída anotována anotací \texttt{@Singleton} označující objekt jako jedináčka, potom bude pro každé volání metody \texttt{createInstance} vrácena stejná instance této třídy. Proto byla implementována abstraktní továrna \texttt{AbstractFactory}, která pro vytváření instancí využívá \texttt{Injector} \seesection{sec:dependency_injection}, který by měl zajistit vytvoření nové instance a vložení všech závislostí. Zároveň by měl zajistit, že v~případě jedináčků bude vrácena vždy stejná instance.
+
+	\subsection{Továrny založené na vazbách}
+	\label{sec:binding_factories}
+
+	Pro tento druh továren je připraveno rozhraní \texttt{BindingFactory}, které rozšiřuje generické rozhraní \texttt{Factory} o možnost svázání o možnost svázání anotací s~třídami. Rozhraní má generický parametr pro určení typu tříd, jejíž instance bude továrna vytvářet. 
+
+\todo{FINISH ME!}
+
+	\section{Generátory hodnot}
+	\label{sec:value_generators}
+
+	Generátory obecně slouží ke generování (náhodných) hodnot v závislosti na parametrech, které jsou jim předávány v podobě anotací. Jsou nezávislé na deklaracích atributů, a proto mohou být použity i pro jiné účely, než pro generování hodnot pro atributy.
+
+	Pro generátory hodnot je připraveno rozhraní \texttt{ValueGenerator}, které má dva generické parametry. První parametr slouží pro určení typu generovaných dat a druhý parametr slouží k určení typu parametrů (anotace), na základě kterých budou data generována. Rozhraní je velice jednoduché a deklaruje pouze dvě metody. Metoda \texttt{getValueType} vrací třídu pro typ generovaných dat. Druhá metoda, \texttt{getValue}, přijímá parametry a slouží k~samotnému generování hodnot. Pokud se během generování vyskytne chyba, je možné vyhodit výjimku \texttt{ValueGeneratorException}.
+
+	Pro vytváření instancí generátorů je možné využít připravenou továrnu (rozhraní \texttt{ValueGeneratorFactory}), která umožňuje vytváření instancí zadaných tříd implementujících rozhraní generátorů. Zároveň umožňuje vytvoření instance pro implementaci generátoru, která je svázána se zadanou anotací generátoru \seesection{sec:binding_factories}.
+
+ 	Jelikož výběr a vyvolání správného generátoru hodnot se správnými parametry je náročný proces, především kvůli možnosti využití uživatelských anotací \seesection{sec:custom_annotations}, bylo nutné připravit \textqu{mezivrstvu}, která tento proces bude vykonávat. Proto bylo připraveno rozhraní \texttt{ValueGeneratorInvoker}, které deklaruje přetíženou metodu \texttt{getValue} umožňující jedno či více vyvolání generátoru hodnot v~závislosti na použitých anotacích u atributu, pro který je tato metoda vyvolána. Metoda vrací vygenerovanou hodnotu (popř. pole hodnot) vybraným generátorem. V~případě, že dojde k chybě během výběru, přípravě či vyvolání generátoru, je možné vyhodit výjimku \texttt{ValueGeneratorException}.
+
+	Pokud generátory hodnot využívají knihovní náhodný generátor, potom je vhodné, aby využívaly připravenou \textit{session} pro náhodné generátory \seesection{sec:random_generator_session}.
+
+	\section{Poskytovatelé tříd}
+	\label{sec:class_providers}
+
+	Hlavním úkolem poskytovatelů tříd je výběr a případné nahrání tříd, které budou využity ve strategii vytváření instancí \seesection{sec:new_instance_strategy} a jejich principy jsou velice podobné generátorům hodnot \seesection{sec:value_generators}.
+
+	Pro poskytovatele tříd je připraveno rozhraní \texttt{ClassProvider}, které má jediný generický parametr pro určení typu parametrů (anotace), na základě kterých budou poskytovány třídy. Definice rozhraní obsahuje jedinou metodu \texttt{get}, která slouží k poskytnutí třídy na základě zadaných parametrů, a která v případě chyby může vyhodit výjimku \texttt{ClassProviderException}.
+
+	Pro vytváření instancí poskytovatelů tříd je možné využít připravenou továrnu (rozhraní \texttt{ClassProviderFactory}), která umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{ClassProvider}. Zároveň umožňuje vytvoření instance pro implementaci poskytovatele tříd, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
+
+ 	Stejně jako u generátorů hodnot byla připravena \textqu{mezivrstva}, která zajišťuje výběr a vyvolání správného poskytovatele tříd se správnými parametry.  \texttt{ClassProviderInvoker}, které deklaruje přetíženou metodu \texttt{get} umožňující jedno či více vyvolání poskytovatele tříd v~závislosti na použitých anotacích u atributu, pro který je tato metoda vyvolána. Metoda vrací třídu (popř. pole tříd) poskytnutých vybraným poskytovatelem. V~případě, že dojde k chybě během výběru, přípravě či vyvolání poskytovatele, je možné vyhodit výjimku \texttt{ClassProviderException}.
+
+	Během poskytování tříd mohou být dynamicky nahrávány třídy a~k~tomu musí být využit \texttt{ClassLoader} (nahrávač tříd). V~běžných aplikacích není obvykle nutné řešit výběr vhodného nahrávače, ale některé komplexnější aplikace (obvykle \textit{JavaEE}) mohou obsahovat speciální implementace nahrávačů, které musí být použity pro nahrání určitých tříd. Proto byla připravena \textit{session} (rozhraní \texttt{ClassLoaderSesssion}), která umožňuje jejich ukládání a získávání podle unikátního jména. 
+
+	Pokud poskytovatelé tříd využívají knihovní náhodný generátor, potom je vhodné, aby využívaly připravenou \textit{session} pro náhodné generátory \seesection{sec:random_generator_session}.
+
+	\section{\textit{Session} pro náhodné generátory}
+	\label{sec:random_generator_session}
+
+	Některé části knihovny (generátory dat, poskytovatelé tříd, atd.) mohou využívat knihovní náhodný generátor \texttt{Random}. Tento generátor by neměl být vytvářen pro každé generování náhodných dat, protože jsou generována podle \textit{seedu}, který je součástí generátoru. Pokud by byla pokaždé vytvářena nová instance tohoto generátoru, mohlo by docházet k~narušení rovnoměrnosti generovaných dat. Zároveň by neměl být využívaný sdílený náhodný generátor mezi více třídami. Z toho důvodu by musela každá třída, která náhodný generátor využívá, obsahovat atribut nebo konstantu právě pro náhodný generátor.
+
+	Proto bylo připravena \texttt{session}, která uchovává náhodné generátory, a~pro kterou bylo připraveno rozhraní \texttt{RandomGeneratorSession}. Toto~rozhraní obsahuje metody umožňující uložení (\texttt{setRandomGenerator}) nebo získání (\texttt{getRandomGenerator}) náhodných generátorů pro zadané anotace. Pokud pro danou anotaci nebyl uložen žádný generátor, potom by metoda pro jeho získání měla zajistit jeho vytvoření, tzn. že není povoleno vrácení \texttt{null}. Rozhraní také obsahuje metodu pro vyčištění \textit{session}.
+
+	Výhodou využití \textit{session} je to, že je definována rozhraním, a proto mohou jeho implementace nabízet různé způsoby uchování a získávání náhodných generátorů. Výchozí implementace uchovává náhodné generátory podle typu anotací, ale součástí knihovny je implementace, která uchovává náhodné generátory podle typu anotace a zároveň podle jejích parametrů. Další výhodou použití je možnost nastavení vlastních generátorů popř. vlastních \textit{seedů} pro jednotlivé anotace.
+
+	\section{Uživatelské anotace}
+	\label{sec:custom_annotations}
+
+	Během návrhu knihovny byla navržena pouze základní množina anotací, které mohou být užitečné v~mnoha aplikacích. Bohužel tato množina je velice omezená, proto se může stát, že programátor nebo tester bude vyžadovat specifickou anotaci, která není součástí knihovny. Proto byla navržena možnost použití uživatelských anotací, které mohou být použity pro generátory hodnot, populátory hodnot, poskytovatele tříd, atd. Jedinou výjimkou jsou anotace pro strategie generování závislostí, které možnost využití uživatelských anotací nenabízí.
+
+	Existují dva způsoby přípravy uživatelských anotací. Následující odstavce budou pro jednoduchost věnovány přípravě uživatelských anotací pro generátory hodnot \seesection{sec:value_generators}, ale mohou být analogicky připraveny i~pro ostatní podporované anotace.
+
+	První možností je využití anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot byla připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující generické rozhraní \texttt{ValueGenerator}. Generátory obecně vyžadují pro generování hodnot parametry, které jsou předány generující metodě v~podobě anotace, kterou je anotován atribut. Typ vyžadovaných parametrů je deklarován v generickém parametru rozhraní. Pokud generátor nevyžaduje žádné parametry, je možné v~generickém parametru použít pomocnou anotaci \texttt{@EmptyParameters} \seelstlisting{lst:gender_value_generator_example1}.
+
+	\bigskip
+	\includelstlisting{jop/GenderValueGeneratorExample1.java}{{Ukázka využití uživatelského generátoru hodnot výčtového typu pohlaví, který nevyžaduje parametry}}{lst:gender_value_generator_example1}{java}
+
+	Pokud implementace generátoru vyžaduje parametry, je možné vytvořit anotaci, která musí být anotována anotací \texttt{@CustomParameters} \seelstlisting{lst:gender_value_generator_example2}, a kterou musí být anotován atribut, pro který je generována hodnota. Implementace rozhraní \texttt{ValueGeneratorInvoker} zajistí, že tato anotace bude nalezena a předána generátoru hodnot.
+
+	\bigskip
+	\includelstlisting{jop/GenderValueGeneratorExample2.java}{{Ukázka využití uživatelského generátoru hodnot výčtového typu pohlaví, který využívá parametry}}{lst:gender_value_generator_example2}{java}
+
+	Druhou možností je vytvoření zcela nové anotace, která bude svázána s implementací generátoru. Tento proces je složitější a je vhodný pro větší množství uživatelských anotací. V~následujících odstavcích bude popsán postup vytvoření uživatelské anotace pro generátor náhodného prvočísla.
+
+	Nejprve je nutné navrhnout a vytvořit anotaci pro generátor hodnot, kterou je nutné anotovat anotací \texttt{@ValueGeneratorAnnotation}. Pro generátor bude vhodné zvolit jako parametry minimální a maximální hodnotu prvočísla. Ve zdrojovém kódu \ref{lst:prime_number} je uvedena výsledná podoba uživatelské anotace.
+
+	\bigskip
+	\includelstlisting{jop/PrimeNumber.java}{Uživatelská anotace pro generátor náhodných prvočísel}{lst:prime_number}{java}
+
+	Nyní je možné vytvořit samotný generátor náhodných prvočísel, který musí implementovat rozhraní \texttt{ValueGenerator}. Za generické parametry budou zvoleny \texttt{Integer} a \texttt{PrimeNumber}, protože budou generována celá čísla podle parametrů v navržené anotaci.
+
+	\bigskip
+	\includelstlisting{jop/PrimeNumberGenerator.java}{Implementace generátoru náhodných prvočísel}{lst:prime_number_generator}{java}
+
+	Mezi vytvořenou anotací a implementací generátoru náhodných prvočísel musí být vytvořena vazba. K~tomu je nutné rozšířit implementaci rozhraní \texttt{ValueGeneratorFactory}, ve které bude nová vazba vytvořena.
+
+	\bigskip
+	\includelstlisting{jop/CustomValueGeneratorFactory.java}{{Rozšíření továrny pro generátory hodnot, ve kterém je vytvořena nová vazba mezi uživatelskou anotací a generátorem}}{lst:custom_value_generator_factory}{java}
+
+	Posledním krokem je nastavení vytvořené třídy ve zdrojovém kódu~\ref{lst:custom_value_generator_factory} jako implementaci rozhraní \texttt{ValueGeneratorFactory}. Pro tento účel je nutné vytvořit konfigurační soubor \texttt{ioc.properties} ve zdrojové složce projektu, který musí obsahovat hodnoty uvedené ve zdrojovém kódu~\ref{lst:ioc_properties}.
+
+	\bigskip
+	\includelstlisting{jop/ioc.properties}{Nastavení třídy \texttt{CustomFactory} jako implementace rozhraní \texttt{ValueGeneratorFactory}}{lst:ioc_properties}{other}
 
 	\chapter{Možnosti rozšíření knihovny}
 	\label{chap:library_extension}
