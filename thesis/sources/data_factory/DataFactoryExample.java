@@ -1,5 +1,4 @@
 DataFactory df = new DataFactory();
-
 Person person = new Person();
 person.setFirstName(df.getFirstName());
 person.setLastName(df.getLastName());
