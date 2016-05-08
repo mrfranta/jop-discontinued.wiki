@@ -1,15 +1,35 @@
-\begin{thebibliography}{7}
+\begin{thebibliography}{12}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
+\bibitem{jeneratedata:wiki}
+BARTO, A.
+\newblock jeneratedata -- Quick Start Guide.
+\newblock [online], 2013 [cit. 26.~dubna 2016].
+\newblock Dostupn{\'{e}} z:
+  \url{https://code.google.com/archive/p/jeneratedata/wikis/QuickStartGuide.wiki}.
+
 \bibitem{feed4junit:guide}
 BERGMANN, V.
 \newblock Feed4JUnit.
-\newblock [online], 2014 [cit. 27. dubna 2016].
+\newblock [online], 2014 [cit. 27.~dubna 2016].
 \newblock Dostupn{\'{e}} z: \url{http://databene.org/feed4junit.html}.
+
+\bibitem{random-data-generator:doc}
+BUCKLAND, R.
+\newblock random-data-generator.
+\newblock [online], 2011 [cit. 25. dubna 2016].
+\newblock Dostupn{\'{e}} z:
+  \url{https://code.google.com/archive/p/random-data-generator}.
+
+\bibitem{java_faker:doc}
+DIUS.
+\newblock Java-faker: Brings the popular ruby faker gem to Java.
+\newblock [online], 2016 [cit. 25.~dubna 2016].
+\newblock Dostupn{\'{e}} z: \url{http://dius.github.io/java-faker}.
 
 \bibitem{forman:reflection}
 FORMAN, I.~R. -- FORMAN, N.
@@ -21,34 +41,47 @@ FORMAN, I.~R. -- FORMAN, N.
 \bibitem{random-beans:wiki}
 HASSINE, M.~B.
 \newblock Random Beans Wiki.
-\newblock [online], 2016 [cit. 27. dubna 2016].
+\newblock [online], 2016 [cit. 27.~dubna 2016].
 \newblock Dostupn{\'{e}} z: \url{https://github.com/benas/random-beans/wiki}.
+
+\bibitem{generatedata:doc}
+KEEN, B.
+\newblock Data Generator.
+\newblock [online], 2016 [cit. 26.~dubna 2016].
+\newblock Dostupn{\'{e}} z: \url{http://benkeen.github.io/generatedata}.
 
 \bibitem{java:annotations}
 ORACLE.
 \newblock The Java\texttrademark Tutorials -- Lesson: Annotations.
-\newblock [online], 2015 [cit. 4. května 2016].
+\newblock [online], 2015 [cit. 4.~května 2016].
 \newblock Dostupn{\'{e}} z:
   \url{https://docs.oracle.com/javase/tutorial/java/annotations}.
 
 \bibitem{java:generics}
 ORACLE.
 \newblock The Java\texttrademark Tutorials -- Lesson: Generics (Updated).
-\newblock [online], 2015 [cit. 8. května 2016].
+\newblock [online], 2015 [cit. 8.~května 2016].
 \newblock Dostupn{\'{e}} z:
   \url{https://docs.oracle.com/javase/tutorial/java/generics}.
 
 \bibitem{java:reflection}
 ORACLE.
 \newblock The Java\texttrademark Tutorials -- Trail: The Reflection API.
-\newblock [online], 2015 [cit. 3. května 2016].
+\newblock [online], 2015 [cit. 3.~května 2016].
 \newblock Dostupn{\'{e}} z:
   \url{https://docs.oracle.com/javase/tutorial/reflect}.
+
+\bibitem{plumbr:java-versions}
+SALNIKOV-TARNOVSKI, N.
+\newblock Java version statistics: 2015 edition.
+\newblock [online], 2015 [cit. 9.~května 2016].
+\newblock Dostupn{\'{e}} z:
+  \url{https://plumbr.eu/blog/java/java-version-statistics-2015-edition}.
 
 \bibitem{podam:doc}
 TEDONE, M.
 \newblock podam.
-\newblock [online], 2015 [cit. 27. dubna 2016].
+\newblock [online], 2015 [cit. 28.~dubna 2016].
 \newblock Dostupn{\'{e}} z: \url{http://mtedone.github.io/podam/}.
 
 \end{thebibliography}
