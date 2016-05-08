@@ -262,7 +262,7 @@
 		\label{chap:abstract}
 		\thispagestyle{empty}
 
-		\todo{TRANSLATE ME}
+		\todo{Přeložit...}
 
 	\endgroup
 		
@@ -298,6 +298,8 @@
 
 	\chapter{Generování náhodných dat}
 	\label{chap:random_data}
+
+\todo{Napsat...}
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -355,7 +357,7 @@
 	\bigskip
 	\includelstlisting{java_faker/JavaFakerCS.yml}{Ukázka definice českého slovníku pro knihovnu \textit{Java Faker}}{lst:java_faker_dictionary}{other}	
 
-	\textit{Java Faker} vyžaduje minimálně \textit{Javu} verze 6 a~má dvě závislosti. První z~nich je knihovna \texttt{snakeyaml} umožňující práci se soubory \texttt{YAML}, ve kterých jsou uloženy slovníky. Druhou závislostí je knihovna \texttt{commons-lang} poskytující užitečné nástroje pro práci s~řetězci, reflexí \cite{forman:reflection}, náhodnými generátory,\ldots
+	\textit{Java Faker} vyžaduje minimálně \textit{Javu} verze 6 a~má dvě závislosti. První z~nich je knihovna \texttt{snakeyaml} umožňující práci se soubory \texttt{YAML}, ve kterých jsou uloženy slovníky. Druhou závislostí je knihovna \texttt{commons-lang} poskytující užitečné nástroje pro práci s~řetězci, reflexí \cite{forman:reflection, java:reflection}, náhodnými generátory,\ldots
 
 	Vícejazyčnost a~možnost úpravy slovníků pro generování textových hodnot patří mezi hlavní výhody \textit{Java Fakeru}. Mezi výhody patří chybějící možnost generování objektů a~jejich atributů a~to, že neumožňuje generování jiných hodnot než těch slovníkových. Přesto může být knihovna \textit{Java Faker} užitečná v~mnoha aplikacích, kde jsou výše uvedené způsoby generování dat dostačující. Příkladem může být knihovna \textit{Random Beans} \seesection{sec:random_beans}, která obsahuje rozšíření využívající právě možnosti \textit{Java Fakeru}.
 
@@ -436,7 +438,7 @@
 	\bigskip
 	\includelstlisting{random_beans/RandomBeansMaven.xml}{\textit{Maven} závislost pro knihovnu \textit{Random Beans}}{lst:random_beans_maven}{xml}
 
-	\textit{Random Beans} umožňuje generování objektů a~jejich atributů na základě anotací, kterými jsou atributy anotovány. V~případě, že atribut není anotován, je použit výchozí generátor pro daný typ (pokud je podporován). Pro vyřazení atributu z~generování slouží anotace \texttt{@Exclude}. Pro určení vlastního generátoru anotovaného atributu slouží anotace \texttt{@Randomizer}, která má jediný parametr pro určení implementace generátoru hodnot, který musí implementovat generické rozhraní \texttt{Randomizer}.
+	Podle \cite{random-beans:wiki} \textit{Random Beans} umožňuje generování objektů a~jejich atributů na základě anotací, kterými jsou atributy anotovány. V~případě, že atribut není anotován, je použit výchozí generátor pro daný typ (pokud je podporován). Pro vyřazení atributu z~generování slouží anotace \texttt{@Exclude}. Pro určení vlastního generátoru anotovaného atributu slouží anotace \texttt{@Randomizer}, která má jediný parametr pro určení implementace generátoru hodnot, který musí implementovat generické rozhraní \texttt{Randomizer}.
 
 	\bigskip
 	\includelstlisting{random_beans/RandomBeansAnnotationsExample.java}{Ukázka generování objektu osoby s~využitím anotací knihovny \textit{RandomBeans}}{lst:random_beans_annotations_example}{java}
@@ -549,7 +551,7 @@
 
 	Nové anotace budou zároveň sloužit jako detailní popis datového typu každého generovaného atributu. Například místo práce s~informací, že atribut je decimální číslo, je možné anotací specifikovat, že hodnota má normální rozdělení se zadanou střední hodnotou a~směrodatnou odchylkou. Případně je možné určit minimální a~maximální hodnotu (např. výška, váha nebo věk člověka). Dále je možné učit, že hodnota atributu je závislá na ostatních atributech (např. výška člověka je závislá na jeho věku). Stejného přístupu je možné využít nejenom pro čísla, ale také například pro řetězce, u~kterých je možné anotacemi určit jejich požadovanou délku, strukturu, apod. Příkladem mohou být řetězce pro IP adresy, čísla SPZ, aj. V~případě, že atribut obsahuje odkaz na jiný objekt, je možné určit třídu, která bude pro atribut vygenerována.
 
-	Je třeba poznamenat, že i~přes skutečnost, že tato myšlenka spojení datových objektů s~popisem vlastností a~struktury dat může být použita v~libovolném programovacím jazyce, implementace bude odlišná pro každý jazyk. Obzvlášť proto, že cílem je vytvoření co nejobecnějšího generování dat, a~tak je vhodné využití mechanismů, které umožňují analyzovat strukturu generovaných tříd za běhu, namísto analýzy jejich zdrojových kódů. Programovací jazyk \textit{Java} toto snadno umožňuje využitím reflexe \cite{forman:reflection}, ale v~jiných jazycích by bylo nutné najít ekvivalentní mechanismus k~implementaci tohoto přístupu.
+	Je třeba poznamenat, že i~přes skutečnost, že tato myšlenka spojení datových objektů s~popisem vlastností a~struktury dat může být použita v~libovolném programovacím jazyce, implementace bude odlišná pro každý jazyk. Obzvlášť proto, že cílem je vytvoření co nejobecnějšího generování dat, a~tak je vhodné využití mechanismů, které umožňují analyzovat strukturu generovaných tříd za běhu, namísto analýzy jejich zdrojových kódů. Programovací jazyk \textit{Java} toto snadno umožňuje využitím reflexe \cite{forman:reflection, java:reflection}, ale v~jiných jazycích by bylo nutné najít ekvivalentní mechanismus k~implementaci tohoto přístupu.
 
 	Dále je nutné poznamenat, že tato kapitola se zabývá pouze teoretickým návrhem celé knihovny a~neřeší všechny technické aspekty samotné implementace. Z~toho důvodu je možné, že se bude implementace lišit od tohoto návrhu.
 
@@ -558,7 +560,7 @@
 
 	Knihovnu můžeme rozdělit do dvou hlavních částí: analyzátor tříd a~populátor objektů, který využívá náhodné generátory, které by mohly být považovány za třetí část knihovny.
 
-	Analyzátor tříd je spíše logickou částí, která je rozdělena do menších částí napříč celou knihovnou. Jeho hlavním úkolem je načtení a~zpracování tříd pro generování a~vytvoření jejich obecného popisu, který je tvořen anotacemi třídy a~všemi jejími vlastnostmi (\textit{properties}). Vlastností rozumíme atribut s~metodami pro jeho přístup \seesection{sec:using_of_the_library} a~všemi jeho anotacemi. Analyzátor dále pracuje se závislostmi mezi jednotlivými třídami, aby bylo možné generovat reference mezi nimi. Vzhledem k~tomu, že všechny informace o~atributech a~jejich anotacích jsou součástí \textit{bytecode} tříd, je možné jejich zpracováním prostřednictvím reflexe \cite{forman:reflection}, a~proto není nutná přímá analýza zdrojových kódů.
+	Analyzátor tříd je spíše logickou částí, která je rozdělena do menších částí napříč celou knihovnou. Jeho hlavním úkolem je načtení a~zpracování tříd pro generování a~vytvoření jejich obecného popisu, který je tvořen anotacemi třídy a~všemi jejími vlastnostmi (\textit{properties}). Vlastností rozumíme atribut s~metodami pro jeho přístup \seesection{sec:using_of_the_library} a~všemi jeho anotacemi. Analyzátor dále pracuje se závislostmi mezi jednotlivými třídami, aby bylo možné generovat reference mezi nimi. Vzhledem k~tomu, že všechny informace o~atributech a~jejich anotacích jsou součástí \textit{bytecode} tříd, je možné jejich zpracováním prostřednictvím reflexe \cite{forman:reflection, java:reflection}, a~proto není nutná přímá analýza zdrojových kódů.
 
 	Populátor objektů slouží jako \texttt{API}, které umožňuje jednoduché vytváření kolekcí náhodných objektů v~závislosti na použitých anotacích, které určují způsob generování jednotlivých atributů. Poskytuje metody \texttt{populate} a~\texttt{populateSingle} umožňující vygenerování kolekcí objektů s~náhodnými daty. Tyto metody mají parametr pro určení třídy, pro kterou bude vygenerován zadaný počet instancí (druhý parametr). V~\texttt{API} existují také jejich přetížené verze, které umožňují vygenerování pouze jediné instance zadané třídy. Metoda \texttt{populateSingle} poskytne pouze instance dané třídy, které budou mít nastaveny reference na ostatní objekty na \texttt{null}. Oproti tomu metoda \texttt{populate} umožňuje vygenerování instancí zadané třídy včetně všech referencí, které vytvoří libovolnou grafovou strukturu objektů.
 	
@@ -776,17 +778,18 @@
 	\subsection{Textové generátory}
 	\label{sec:text_generators}
 
-	\todo{FINISH ME!}
-	\comment{
+\todo{Dokončit podle kapitoly generování náhodných dat...}
+
+\comment{
 	\subsubsection{Jazykově založené generátory}
 	\label{sec:planguage_based_text_generators}
 
-	\todo{FINISH ME!}
+	\todo{Dokončit...}
 
 	\subsubsection{Generátory založené na vzorech}
 	\label{sec:pattern_based_text_generators}
 
-	\todo{FINISH ME!}
+	\todo{Dokončit...}
 
 	\subsubsection{Kategorický generátor}
 	\label{sec:categorical_generator}
@@ -800,7 +803,7 @@
 	\subsection{Ostatní generátory}
 	\label{sec:other_generators}
 
-	Kvůli omezení atributů \textit{Java} anotací můžeme mezi ostatní generátory zařadit pouze generátor náhodných logických hodnot, který podle zadané pravděpodobnosti vrátí \texttt{true} nebo \texttt{false}. Dalším generátorem může být generátor náhodných znaků v~určeném rozmezí.
+	Kvůli omezení atributů \textit{Java} anotací \cite{java:annotations} můžeme mezi ostatní generátory zařadit pouze generátor náhodných logických hodnot, který podle zadané pravděpodobnosti vrátí \texttt{true} nebo \texttt{false}. Dalším generátorem může být generátor náhodných znaků v~určeném rozmezí.
 
 	Anotace v~\textit{Javě} dále podporují atributy pro \texttt{Class}, proto mohou být anotace pro poskytování tříd, které byly popsány v~kapitole \ref{sec:strategy_new_instance}, použity také jako generátory \texttt{Class} hodnot.
 
@@ -871,14 +874,14 @@
 
 	Vývoj knihovny byl rozdělen do dvou fází. Během první fáze byla navržena její struktura, která byla rozdělena do několika částí (vrstev), pro které byla připravena jednotlivá rozhraní a~jejich výjimky. Zároveň došlo k~návrhu a~přípravě všech anotací. V~druhé fázi byly tyto části implementovány, tzn. že byly vytvořeny implementace připravených rozhraní, které zajistily propojení či využití jednotlivých částí (vrstev) knihovny.
 
-	Knihovna byla pojmenována \textit{Java Objects Populator} (\texttt{JOP}) a~byla realizována jako \textit{Maven multi-module project}, který je tvořen čtyřmi moduly, dvěma hlavními a~dvěma pomocnými. Prvním hlavním modulem je \texttt{jop-api}, který byl připraven v~první fázi vývoje. Součástí tohoto modulu jsou všechny anotace, rozhraní, výjimky, abstraktní implementace a~nástrojové třídy. Druhý hlavní modul \texttt{jop-impl} obsahuje samotnou implementaci knihovny. První pomocný modul \texttt{jop-tests} obsahuje jednotkové testy pro třídy z~hlavních modulů. Druhý pomocný modul \texttt{jop-examples} obsahuje moduly s~ukázkami využití knihovny. 
+	Knihovna byla pojmenována \textit{Java Objects Populator} (\texttt{JOP}) a~byla realizována jako \textit{Maven multi-module project}, který je tvořen čtyřmi moduly, dvěma hlavními a~dvěma pomocnými. Prvním hlavním modulem je \texttt{jop-api}, který byl připraven v~první fázi vývoje. Součástí tohoto modulu jsou všechny anotace, rozhraní, výjimky, abstraktní implementace a~nástrojové třídy. Druhý hlavní modul je \texttt{jop-impl} a obsahuje samotnou implementaci knihovny. První pomocný modul \texttt{jop-tests} obsahuje jednotkové testy pro třídy z~hlavních modulů. Druhý pomocný modul \texttt{jop-examples} obsahuje moduly s~ukázkami využití knihovny. 
 
 	Knihovna je dostupná pod licencí \textit{Apache License 2.0} a~je závislá pouze na malém množství knihoven, jejichž licence jsou kompatibilní se zvolenou licencí. Zároveň je dostupná pro \textit{Javu} verze 5 a~vyšší.
 
 	\section{Struktura knihovny}
 	\label{sec:library_structure_impl}
 
-	Jak již bylo uvedeno, knihovna je rozdělena do několika částí (vrstev), a~tato kapitola věnována jejich obecnému popisu, který bude obsahovat účel, principy a~popis rozhraní dané části (vrstvy). Pro popis struktury knihovny byl také vytvořen \texttt{UML} diagram tříd, který je dostupný v~příloze~\ref{chap:class_diagram}.
+	Jak již bylo uvedeno, knihovna je rozdělena do několika částí (vrstev), a~tato kapitola věnována jejich obecnému popisu, který bude obsahovat účel, principy a~popis rozhraní dané části (vrstvy). Pro popis struktury knihovny byl také vytvořen \texttt{UML} diagram tříd, který je dostupný v~příloze~\ref{chap:uml_diagram}.
 
 	\subsection{Obecný popis tříd a~jejich atributů}
 	\label{sec:beans_and_properties}
@@ -887,7 +890,7 @@
 
 	Proto bylo připraveno generické rozhraní \texttt{Property}, které slouží jako obecný popis atributů (vlastností) objektu. Generický parametr slouží k~určení deklarovaného typu atributu. Rozhraní pro vlastnosti deklaruje metody pro získání anotací, jména a~deklarovaného typu atributu. Dále deklaruje velice důležité metody pro získání \textit{getteru} a~\textit{setteru}, které můžou být čtení a~zápis hodnot. Pro atributy s~přímým přístupem je určena implementace \texttt{DirectAccessProperty} a~pro atributy s~klasickým přístupem je určena implemetnace \texttt{BasicProperty}.
 
-	Pro \textit{gettery} je připraveno generické rozhraní \texttt{Getter}, jehož generický parametr slouží k~určení deklarovaného typu vlastnosti. Analogicky je pro \textit{settery} připraveno generické rozhraní \texttt{Setter}. Tyto rozhraní obsahují užitečné pomocné metody, ale nejdůležitějšími jsou \texttt{get} pro získání a~\texttt{set} pro nastavení hodnoty atributu, které přijímají jako parametr instanci vlastníka atributu (pro statické atributy může být \texttt{null}). Pro vlastnosti s~přímým i~nepřímým přístupem je v~těchto metodách reflexe~\cite{forman:reflection} pro čtení a~zápis hodnot.
+	Pro \textit{gettery} je připraveno generické rozhraní \texttt{Getter}, jehož generický parametr slouží k~určení deklarovaného typu vlastnosti. Analogicky je pro \textit{settery} připraveno generické rozhraní \texttt{Setter}. Tyto rozhraní obsahují užitečné pomocné metody, ale nejdůležitějšími jsou \texttt{get} pro získání a~\texttt{set} pro nastavení hodnoty atributu, které přijímají jako parametr instanci vlastníka atributu (pro statické atributy může být \texttt{null}). Pro vlastnosti s~přímým i~nepřímým přístupem je v~těchto metodách reflexe~\cite{forman:reflection,java:reflection} pro čtení a~zápis hodnot.
 
 	Hlavní inspirací pro návrh a~implementaci výše popsaných rozhraní byla práce s~vlastnostmi z~knihovny \textit{Hibernate ORM}\footnote{\url{http://hibernate.org}}.	
 
@@ -901,6 +904,8 @@
 	Jelikož jsou jednotlivé části knihovny definovány rozhraními a~zároveň je využíváno vkládání závislostí \seesection{sec:dependency_injection}, byly navrženy a~implementovány továrny, které umožňují snadné vytvoření nové instance vyžadované třídy a~zároveň zajišťuje vložení všech závislostí, které třída má. 
 
 	V~knihovně jsou připraveny dva typy továren. Prvním typem je obecná továrna, která pouze umožňuje vytváření instancí. Druhý typ továrny je rozšířením obecné továrny o~možnosti svázání anotací s~třídami implementací (např. anotaci generátoru hodnot s~třídou implementující tento generátor), a~proto je pak možné získat instanci svázané třídy pro zadanou anotaci.
+
+	Pro popis struktury továren byl vytvořen \texttt{UML} diagram tříd, který je dostupný v~příloze~\ref{chap:uml_factories}.
 
 	\subsubsection{Obecné továrny}
 	\label{sec:general_factories}
@@ -924,30 +929,36 @@
 	\includelstlisting{jop/BindingFactoryConfigureExample.java}{Ukázka vytvoření vazeb v~metodě \texttt{configure}}{lst:binding_factory_configure_example}{java}
 
 	\subsection{Populátor objektů}
-	\label{sec:object_populator}
+	\label{sec:objects_populator}
 
-\todo{FINISH ME!}
+	Populátor objektů je hlavní \texttt{API} celé knihovny jehož metody byly popsány v kapitole \ref{sec:library_structure}. Pro získání instance (implementace) populátoru je nutné využít statickou třídu \texttt{ObjectPopulatorProvider}, která má jedinou metodu \texttt{getObjectPopulator}. Důvodem použití této třídy je nutnost přípravy všech částí (vrstev) knihovny s využitím vkládání závislostí \seesection{sec:dependency_injection}.
+
+\todo{Dokončit...}
 
 	\subsection{Strategie pro osazení atributů}
 	\label{sec:populating_strategies}
 
 	Strategie pro osazování atributů vznikly pro generování závislostí \seesection{sec:generating_of_dependent_classes}, avšak byly rozšířeny o výchozí strategii, která je použita pro atributy anotované anotacemi pro populátory a generátory hodnot.
 
-	Pro tyto strategie bylo připraveno rozhraní \texttt{PopulatingStrategy}, které má tři metody. První metodou je \texttt{isLazyStrategy}, která rozhoduje o tom, zda bude strategie uplatněna až po vygenerování celého stromu objektů. Tato metoda má význam především pro strategii hledání instancí. Další metodou je \texttt{supports}, která rozhoduje o tom, zda může být strategie uplatněna pro deklarovaný typ atributu. Pro uplatnění strategie pro zadaný atribut slouží metoda \texttt{applyStrategy}, které musí být předán mimo atribut také kontext populátoru \seesection{sec:object_populator}.
+	Pro tyto strategie bylo připraveno rozhraní \texttt{PopulatingStrategy}, které má tři metody. První metodou je \texttt{isLazyStrategy}, která rozhoduje o tom, zda bude strategie uplatněna až po vygenerování celého stromu objektů. Tato metoda má význam především pro strategii hledání instancí. Další metodou je \texttt{supports}, která rozhoduje o tom, zda může být strategie uplatněna pro deklarovaný typ atributu. Pro uplatnění strategie pro zadaný atribut slouží metoda \texttt{applyStrategy}, které musí být předán mimo atribut také kontext populátoru \seesection{sec:objects_populator}.
 
-	K~vytváření instancí strategií je možné využít připravenou továrnu (rozhraní \texttt{PopulatingStrategyFactory}), která umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{PopulatingStrategy}. Zároveň umožňuje vytvoření instance pro implementaci strategie, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
+	K~vytváření instancí strategií je možné využít připravenou továrnu (rozhraní \texttt{PopulatingStrategyFactory}), jejíž implementace umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{PopulatingStrategy}. Zároveň umožňuje vytvoření instance pro implementaci strategie, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
 
-	Pro výběr a uplatnění správné strategie pro každý atribut byla připravena \textqu{mezivrstva} (rozhraní \texttt{PopulatingStrategyInvoker}), která má tento úkol na starosti. Deklaruje metodu \texttt{applyStrategy}, která vybere a uplatní správnou strategii na základě anotací daného atributu. V~případě, že dojde během výběru či uplatnění strategie k~nějaké chybě, je vyhozena výjimka \texttt{PopulatingStrategyException}.
+	Pro výběr a uplatnění správné strategie pro každý atribut byla připravena \textqu{mezivrstva} (rozhraní \texttt{PopulatingStrategyInvoker}), jejíž implementace má tento úkol na starosti. Deklaruje metodu \texttt{applyStrategy}, která slouží k výběru a uplatnění správné strategie na základě anotací daného atributu. V~případě, že dojde během výběru či uplatnění strategie k~nějaké chybě, je vyhozena výjimka \texttt{PopulatingStrategyException}. Rozhraní také deklaruje metodu \texttt{isAnnotationPresent} vracející informaci, zda je zadaný atribut anotován anotací pro strategii osazení atributů.
 
 	\subsubsection{Strategie vytváření instancí}
 	\label{sec:new_instance_strategy}
 
 	Strategie vytváření instancí je nejsložitější strategie. Je uplatňována pro všechny atributy, které jsou anotované anotací \texttt{@NewInstance}, a~které nejsou deklarovány jako anotace, pole, výčtový nebo primitivní typ. Při jejím uplatnění je nejprve zjištěno, zda je atribut anotován anotací pro poskytovatele tříd \seesection{sec:class_providers}. Pokud ano, je využita \textqu{mezivrstva} pro výběr a~použití vhodného poskytovatele (rozhraní \texttt{ClassProviderInvoker}) k~získání třídy, jejíž instance bude vytvořena. Pokud ne, je použit deklarovaný typ atributu. Poté je zjištěno, zda vytvořením instance nevznikne kruhová závislost mezi třídami. Pokud ano, je hodnota atributu nastavena na \texttt{null}. Pokud ne, je získána anotace \texttt{@CustomConstructionStrategy}, podle které se rozhodne jaká strategie (zda výchozí či uživatelská) bude použita pro vytvoření nové instance, které zajišťuje rozhraní \texttt{ConstructionStrategyInvoker}. Nově vytvořená instance je vložena do fronty objektů, které čekají na naplnění, a~je nastavena atributu.
 
+	Pro popis struktury strategie vytváření instancí byl vytvořen \texttt{UML} diagram tříd, který je dostupný v~příloze~\ref{chap:uml_new_instance_strategy}.
+
 	\subsubsection{Strategie hledání instancí}
 	\label{sec:search_instance_strategy}
 
 	Strategie hledání instancí je uplatňována pro všechny atributy, které jsou anotovány anotací \texttt{@SearchInstance}, a~které nejsou deklarovány jako anotace, pole, výčtový nebo primitivní typ. Strategie hledání instancí je \textit{lazy}, tzn. že je uplatněna až po dokončení generování stromu objektů, a~při jejím uplatnění je nejprve zjištěno, zda je atribut anotován anotací pro vyhledávání instancí \seesection{sec:instance_matchers}. Pokud ano, je využita \textqu{mezivrstva} pro vyhledání vhodné instance (rozhraní \texttt{InstanceMatcherInvoker}), která bude nastavena atributu. Pokud ne, je v~seznamu již vytvořených instancí nalezena první instance, která může být nastavena. Pokud ani jedna z~variant hledání nenajde žádnou vhodnou instanci, je hodnota atributu nastavena na \texttt{null}. 
+
+	Pro popis struktury strategie hledání instancí byl vytvořen \texttt{UML} diagram tříd, který je dostupný v~příloze~\ref{chap:uml_search_instance_strategy}.
 
 	\subsubsection{Strategie ignorování}
 	\label{sec:ignore_strategy}
@@ -962,16 +973,24 @@
 	\subsubsection{Výchozí strategie}
 	\label{sec:default_strategy}
 
-	Výchozí strategie je uplatňována pro všechny atributy, které nemají žádnou anotaci pro generování závislostí. Tato strategie využívá \textqu{mezivrstvu} (rozhraní \texttt{PropertyPopulatorInvoker}) pro výběr a~vyvolání populátorů hodnot \seesection{sec:property_populators} pro daný atribut. Pokud atribut není anotován anotací pro populátor hodnot, je využit výchozí populátor. Ten v~případě, že je atribut anotován anotací pro generátor hodnot \seesection{sec:value_generators} využije \textit{mezivrstvu} pro výběr a vyvolání generátorů a vygenerovanou hodnotu nastaví atributu. V opačném případě je hodnota atributu nezměněna, což je shodný přístup jako při použití strategie ignorování. Důvodem její existence je sjednocený přístup k~uplatňování jednotlivých strategií, který by musel obsahovat vyvolávání populátorů hodnot.
+	Výchozí strategie je uplatňována pro všechny atributy, které nemají žádnou anotaci pro generování závislostí. Tato strategie využívá \textqu{mezivrstvu} (rozhraní \texttt{PropertyPopulatorInvoker}) pro výběr a~vyvolání populátorů hodnot \seesection{sec:property_populators} pro daný atribut. Pokud atribut není anotován anotací pro populátor hodnot, je využit výchozí populátor. Ten v~případě, že je atribut anotován anotací pro generátor hodnot \seesection{sec:value_generators} využije \textit{mezivrstvu} pro výběr a vyvolání generátorů a vygenerovanou hodnotu nastaví atributu. V opačném případě zůstane hodnota atributu nezměněna, což je shodný přístup jako při použití strategie ignorování. Důvodem její existence je sjednocený přístup k~uplatňování jednotlivých strategií, který by musel obsahovat vyvolávání populátorů hodnot.
+
+	Pro popis struktury výchozí strategie byl vytvořen \texttt{UML} diagram tříd, který je dostupný v~příloze~\ref{chap:uml_default_strategy}.
 
 	\subsection{Populátory hodnot}
 	\label{sec:property_populators}
 
 	Hlavním úkolem populátorů je nastavování hodnot atributům. Populátory je možné zřetězit a mohou být využity pro generování komplexnějších hodnot, formátování vygenerovaných hodnot, k~převodu hodnot do jiných datových typů, apod.
 
-	Pro populátory hodnot je připraveno rozhraní \texttt{PropertyPopulator}, které má generický parametr pro určení typu parametrů (anotace), na základě kterých budou data upravena a nastavena atributu.
+	Pro populátory hodnot je připraveno rozhraní \texttt{PropertyPopulator}, které má generický parametr pro určení typu parametrů (anotace), na základě kterých budou data upravena a nastavena atributu. První deklarovanou metodou rozhraní je \texttt{supports}, která rozhoduje o tom, zda může být populátor použit pro deklarovaný typ atributu. Druhou deklarovanou metodou je \texttt{populate}, která slouží k naplnění daného atributu podle daných parametrů. Mimo parametry a atribut přijímá vlastníka atributu, který může být využit pro získávání či nastavování hodnot atributu. Metoda \texttt{populate} má přístup k~obecnému popisu atributu \seesection{sec:beans_and_properties}, ze kterého je možné získat dodatečné informace pro úpravu či nastavení jeho hodnoty.
 
-\todo{FINISH ME!}
+	K~vytváření instancí strategií je možné využít připravenou továrnu (rozhraní \texttt{PropertyPopulatorFactory}), jejíž implementace umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{PropertyPopulator}. Zároveň umožňuje vytvoření instance populátoru hodnot, který je svázán se zadanou anotací \seesection{sec:binding_factories}.
+
+ 	Jelikož výběr a~vyvolání správného populátoru hodnot se správnými parametry je náročný proces, především kvůli možnosti využití uživatelských anotací \seesection{sec:custom_annotations} a zřetězení populátorů, bylo nutné připravit \textqu{mezivrstvu} (rozhraní \texttt{PropertyPopulatorInvoker}), která tento proces bude vykonávat. Rozhraní deklaruje metodu \texttt{isAnnotationPresent} vracející informaci, zda je zadaný atribut anotován anotací pro strategii osazení atributů.
+
+	Další deklarovanou metodou \textqu{mezivrstvy} je \texttt{populate}, která by měla vybrat podle anotací daného atributu první populátor pro vyvolání. Pokud atribut není anotován anotací pro populátor hodnot, je využit výchozí populátor. Ten v~případě, že je atribut anotován anotací pro generátor hodnot \seesection{sec:value_generators} využije \textit{mezivrstvu} pro výběr a vyvolání generátorů a vygenerovanou hodnotu nastaví atributu. V opačném případě zůstane hodnota atributu nezměněna, což je shodný přístup jako při použití strategie ignorování \seesection{sec:ignore_strategy}. 
+
+	Poslední deklarovanou metodou \textqu{mezivrstvy} je \texttt{invokeNextPopulator}, která by měla být využívána pro vyvolání zřetězených populátorů. Metodě musí být zadán atribut a cílový datový typ, který může být zřetězeným populátorem nastaven. Implementace této metody vytvoří virtuální atribut, což je speciální implementace rozhraní \texttt{Property} \seesection{sec:beans_and_properties}, pro zadaný cílový typ. Virtuálnímu atributu jsou předány všechny anotace zadaného atributu: seřazené anotace pro populátory kromě anotace pro první populátor a všechny ostatní anotace mimo anotace pro pořadí populátorů. Poté je vyvolána metoda \texttt{populate} pro vytvořený virtuální atribut a osazená hodnota je vrácena. Metoda \texttt{invokeNextPopulator} musí být volána jednotlivými populátory v jejich implementaci metody \texttt{populate}.
 
 	\subsection{Generátory hodnot}
 	\label{sec:value_generators}
@@ -980,9 +999,9 @@
 
 	Pro generátory hodnot je připraveno rozhraní \texttt{ValueGenerator}, které má dva generické parametry. První parametr slouží pro určení typu generovaných dat a~druhý parametr slouží k~určení typu parametrů (anotace), na základě kterých budou data generována. Rozhraní deklaruje pouze dvě metody. Metoda \texttt{getValueType} vrací třídu pro typ generovaných dat. Druhá metoda, \texttt{getValue}, přijímá parametry a~slouží k~samotnému generování hodnot. Pokud se během generování vyskytne chyba, je možné vyhodit výjimku \texttt{ValueGeneratorException}.
 
-	Pro vytváření instancí generátorů je možné využít připravenou továrnu (rozhraní \texttt{ValueGeneratorFactory}), která umožňuje vytváření instancí zadaných tříd implementujících rozhraní generátorů. Zároveň umožňuje vytvoření instance pro implementaci generátoru, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
+	Pro vytváření instancí generátorů je možné využít připravenou továrnu (rozhraní \texttt{ValueGeneratorFactory}), jejíž implementace která umožňuje vytváření instancí zadaných tříd implementujících rozhraní generátorů. Zároveň umožňuje vytvoření instance pro implementaci generátoru, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
 
- 	Jelikož výběr a~vyvolání správného generátoru hodnot se správnými parametry je náročný proces, především kvůli možnosti využití uživatelských anotací \seesection{sec:custom_annotations}, bylo nutné připravit \textqu{mezivrstvu}, která tento proces bude vykonávat. Proto bylo připraveno rozhraní \texttt{ValueGeneratorInvoker}, které deklaruje přetíženou metodu \texttt{getValue} umožňující jedno či více vyvolání generátoru hodnot v~závislosti na použitých anotacích u~atributu, pro který je tato metoda vyvolána. Metoda vrací vygenerovanou hodnotu (popř. pole hodnot) vybraným generátorem. V~případě, že dojde k~chybě během výběru, přípravě či vyvolání generátoru, je možné vyhodit výjimku \texttt{ValueGeneratorException}.
+ 	Jelikož výběr a~vyvolání správného generátoru hodnot se správnými parametry je náročný proces, především kvůli možnosti využití uživatelských anotací \seesection{sec:custom_annotations}, bylo nutné připravit \textqu{mezivrstvu}, která tento proces bude vykonávat. Proto bylo připraveno rozhraní \texttt{ValueGeneratorInvoker}, které deklaruje přetíženou metodu \texttt{getValue} umožňující jedno či více vyvolání generátoru hodnot v~závislosti na použitých anotacích u~atributu, pro který je tato metoda vyvolána. Metoda vrací vygenerovanou hodnotu (popř. pole hodnot) vybraným generátorem. V~případě, že dojde k~chybě během výběru, přípravě či vyvolání generátoru, je možné vyhodit výjimku \texttt{ValueGeneratorException}. Rozhraní \textqu{mezivrstvy} také deklaruje metodu \texttt{isAnnotationPresent} vracející informaci, zda je zadaný atribut anotován anotací pro generátor hodnot.
 
 	Pokud generátory hodnot využívají knihovní náhodný generátor, potom je vhodné, aby využívaly připravenou \textit{session} pro náhodné generátory \seesection{sec:random_generator_session}.
 
@@ -993,9 +1012,9 @@
 
 	Pro poskytovatele tříd je připraveno rozhraní \texttt{ClassProvider}, které má jediný generický parametr pro určení typu parametrů (anotace), na základě kterých budou poskytovány třídy. Definice rozhraní obsahuje jedinou metodu \texttt{get}, která slouží k~poskytnutí třídy na základě zadaných parametrů, a~která v~případě chyby může vyhodit výjimku \texttt{ClassProviderException}.
 
-	Pro vytváření instancí poskytovatelů tříd je možné využít připravenou továrnu (rozhraní \texttt{ClassProviderFactory}), která umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{ClassProvider}. Zároveň umožňuje vytvoření instance pro implementaci poskytovatele tříd, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
+	Pro vytváření instancí poskytovatelů tříd je možné využít připravenou továrnu (rozhraní \texttt{ClassProviderFactory}), jejíž implementace umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{ClassProvider}. Zároveň umožňuje vytvoření instance pro implementaci poskytovatele tříd, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
 
- 	Stejně jako u~generátorů hodnot byla připravena \textqu{mezivrstva}, která zajišťuje výběr a~vyvolání správného poskytovatele tříd se správnými parametry.  \texttt{ClassProviderInvoker}, které deklaruje přetíženou metodu \texttt{get} umožňující jedno či více vyvolání poskytovatele tříd v~závislosti na použitých anotacích u~atributu, pro který je tato metoda vyvolána. Metoda vrací třídu (popř. pole tříd) poskytnutých vybraným poskytovatelem. V~případě, že dojde k~chybě během výběru, přípravě či vyvolání poskytovatele, je možné vyhodit výjimku \texttt{ClassProviderException}.
+ 	Stejně jako u~generátorů hodnot byla připravena \textqu{mezivrstva}, která zajišťuje výběr a~vyvolání správného poskytovatele tříd se správnými parametry.  \texttt{ClassProviderInvoker}, které deklaruje přetíženou metodu \texttt{get} umožňující jedno či více vyvolání poskytovatele tříd v~závislosti na použitých anotacích u~atributu, pro který je tato metoda vyvolána. Metoda vrací třídu (popř. pole tříd) poskytnutých vybraným poskytovatelem. V~případě, že dojde k~chybě během výběru, přípravě či vyvolání poskytovatele, je možné vyhodit výjimku \texttt{ClassProviderException}. Rozhraní také deklaruje metodu \texttt{isAnnotationPresent} vracející informaci, zda je zadaný atribut anotován anotací pro poskytovatele tříd.
 
 	Během poskytování tříd mohou být dynamicky nahrávány třídy a~k~tomu musí být využit \texttt{ClassLoader} (nahrávač tříd). V~běžných aplikacích není obvykle nutné řešit výběr vhodného nahrávače, ale některé komplexnější aplikace (obvykle \textit{JavaEE}) mohou obsahovat speciální implementace nahrávačů, které musí být použity pro nahrání určitých tříd. Proto byla připravena \textit{session} (rozhraní \texttt{ClassLoaderSesssion}), která umožňuje jejich ukládání a~získávání podle unikátního jména. 
 
@@ -1006,9 +1025,9 @@
 
 	Jeho hlavním úkolem je výběr vhodné instance objektu, která bude využita ve strategii vyhledávání instancí \seesection{sec:search_instance_strategy}. Základem je rozhraní \texttt{InstanceMatcher}, které slouží k~určení instance třídy, která vyhovuje kritériím a~může být použita. Rozhraní má dvě metody. Metoda \texttt{supports} slouží k~filtraci tříd, jejichž instance mohou být předány metodě \texttt{matches}. Ta by měla rozhodnout, zda předaná instance vyhovuje definovaným podmínkám. Pokud se vyskytne v~metodě \texttt{matches} chyba, je možné vyhodit výjimku \texttt{InstanceMatcherException}.
 
-	Pro vytváření instancí je možné využít připravenou továrnu (rozhraní \texttt{InstanceMatcherFactory}), která umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{InstanceMatcher}. Zároveň umožňuje vytvoření instance pro implementaci, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
+	Pro vytváření instancí je možné využít připravenou továrnu (rozhraní \texttt{InstanceMatcherFactory}), jejíž implementace umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{InstanceMatcher}. Zároveň umožňuje vytvoření instance pro implementaci, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
 
-	Jelikož vyhledání instancí s využitím správně vybrané implementace rozhraní \texttt{InstanceMatcher} a parametrů je náročný proces, především kvůli možnosti využití uživatelských anotací \seesection{sec:custom_annotations}, bylo nutné připravit \textqu{mezivrstvu}, která tento proces bude vykonávat. Proto bylo připraveno rozhraní \texttt{InstanceMatcherInvoker}, které deklaruje metodu \texttt{match}, která slouží k vyhledání vhodné instance pro zadaný atribut, pro který je tato metoda vyvolána. Vyhledávání probíhá v seznamu všech instancí, které jsou uloženy v předaném kontextu populátoru \seesection{sec:object_populator}. V~případě, že dojde během hledání instance k~nějaké chybě, je vyhozena výjimka \texttt{InstanceMatcherException}.
+	Jelikož vyhledání instancí s využitím správně vybrané implementace rozhraní \texttt{InstanceMatcher} a parametrů je náročný proces, především kvůli možnosti využití uživatelských anotací \seesection{sec:custom_annotations}, bylo nutné připravit \textqu{mezivrstvu}, která tento proces bude vykonávat. Proto bylo připraveno rozhraní \texttt{InstanceMatcherInvoker}, které deklaruje metodu \texttt{match}, která slouží k vyhledání vhodné instance pro zadaný atribut, pro který je tato metoda vyvolána. Vyhledávání probíhá v seznamu všech instancí, které jsou uloženy v předaném kontextu populátoru \seesection{sec:objects_populator}. V~případě, že dojde během hledání instance k~nějaké chybě, je vyhozena výjimka \texttt{InstanceMatcherException}. Rozhraní \textqu{mezivrstvy} také deklaruje metodu \texttt{isAnnotationPresent} vracející informaci, zda je zadaný atribut anotován anotací pro vyhledávání instancí.
 	
 	\subsection{\textit{Session} pro náhodné generátory}
 	\label{sec:random_generator_session}
@@ -1022,7 +1041,10 @@
 	\section{Anotace}
 	\label{sec:annotations}
 
-\todo{FINISH ME!}
+	Během přípravy \texttt{API} (modulu \texttt{jop-api}) byly navrženy a připraveny všechny anotace, které je možné používat pro generování hodnot, osazování atributů, vyhledávání instancí, atd. V~rámci této kapitoly budou popsány jednotlivé anotace, jejich principy a parametry. Zároveň bude popsán postup pro vytvoření či využití uživatelských anotací.
+
+
+\todo{Dokončit...}
 
 	\subsection{Uživatelské anotace}
 	\label{sec:custom_annotations}
@@ -1066,12 +1088,10 @@
 	\section{Použité technologie}
 	\label{sec:used_technologies}	
 
-\todo{FINISH ME!}
-
 	\subsection{Vkládání závislostí}
 	\label{sec:dependency_injection}
 
-\todo{FINISH ME!}
+\todo{Dokončit...}
 
 	\subsection{Logování}
 	\label{sec:logging}
@@ -1083,21 +1103,90 @@
 	\subsection{Testy}
 	\label{sec:tests}
 
-	Pro otestování správné funkčnosti implementovaných tříd bylo využito jednotkové testování s~využitím knihovny \textit{jUnit}\footnote{\url{http://junit.org/junit4}} ve verzi 4.12. Ta umožňuje jednoduché testování tříd, které nemají žádné závislosti, ale bohužel většina implementovaných tříd je závislá na ostatních částech knihovny, které jsou do nich \textqu{vstřikovány} \seesection{sec:dependency_injection}. Jelikož tyto závislosti mají podobu rozhraní, bylo možné využít knihovnu, která umožní jejich \textit{mockování}. Proto byla využita knihovna \textit{jMock}\footnote{\url{http://www.jmock.org}}, která umožňuje snadné propojení s~použitou knihovnou \textit{Google guice} pro vkládání závislostí.
+	Pro otestování správné funkčnosti implementovaných tříd bylo využito jednotkové testování s~využitím knihovny \textit{jUnit}\footnote{\url{http://junit.org/junit4}} ve verzi 4.12. Ta umožňuje jednoduché testování tříd, které nemají žádné závislosti, ale bohužel většina implementovaných tříd je závislá na ostatních částech knihovny, které jsou do nich vkládány \seesection{sec:dependency_injection}. Jelikož tyto závislosti mají podobu rozhraní, bylo možné využít knihovnu, která umožní jejich \textit{mockování}. Proto byla využita knihovna \textit{jMock}\footnote{\url{http://www.jmock.org}}, která umožňuje snadné propojení s~použitou knihovnou \textit{Google guice} pro vkládání závislostí. Při vytvoření \textit{mocku} rozhraní či (abstraktní) třídy knihovnou \textit{jMock} je vytvořena jejich instance, kterou je možné nastavit jako jejich \textqu{implementaci} pro vložení.
 
-	Jelikož knihovna \textit{jMock} vyžaduje \textit{Javu} verze 6, bylo nutné všechny testy přesunout do samostatného pomocného modulu \texttt{jop-tests}, který jako jediný vyžaduje tuto verzi \textit{Javy}. Modul pro testy obsahuje speciální zdrojovou složku \texttt{src/test-helpers/java}, ve které je připravena podpora \textit{Mockování} závislostí a~jejich vkládání do testovaných tříd. Nejdůležitější je abstraktní třída \texttt{AbstractContextTest}, která obsahuje integraci \textit{mockování} závislostí a~měla by být rozšířena všemi testy tříd se závislostmi. 
+	Jelikož knihovna \textit{jMock} vyžaduje \textit{Javu} verze 6, bylo nutné všechny testy přesunout do samostatného pomocného modulu \texttt{jop-tests}, který jako jediný vyžaduje tuto verzi \textit{Javy}. Modul pro testy obsahuje speciální zdrojovou složku \texttt{src/test-helpers/java}, ve které je připravena podpora \textit{Mockování} závislostí a~jejich vkládání do testovaných tříd. Nejdůležitější je abstraktní třída \texttt{AbstractContextTest}, která obsahuje integraci \textit{mockování} závislostí a~měla by být rozšířena všemi testy tříd se závislostmi. Další důležitou třídou je \texttt{MockModule}, v rámci které lze vytvořit \textit{mockované} závislosti pro vložení.
+
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 	\chapter{Možnosti rozšíření knihovny}
 	\label{chap:library_extension}
 
-\todo{FINISH ME!}
+	Jelikož je návrh a implementace zcela nové knihovny, technologie či aplikace velice náročný proces, snadno se může stát, že je při jejím návrhu opomenuta nějaká funkcionalita. Chybějící funkcionalitu a ostatní nedostatky často odhalí až uživatelské testy výsledného řešení. Dále se často stává, že je do návrhu zahrnuto příliš mnoho funkcionality, která se poté nestihne implementovat. Také se během samotné implementace může stát, že některá zvolená řešení nejsou příliš vhodná či optimální. 
+
+	Knihovna \texttt{JOP}, která byla navrhnuta a implementována v rámci této práce, není žádnou výjimkou. Proto tato kapitola slouží jako tzv. \textit{TODO} list, tedy seznam funkcionality, která musí být dokončena nebo která může být později změněna či implementována.
+
+	\subsubsection{Dokončení podpory závislých atributů}
+	\label{sec:dependent_attributes_support}
+
+	Podpora závislých atributů byla zahrnuta v samotném návrhu knihovny \seesection{sec:expressions}, avšak nebyla z časových a technologických důvodů implementována, a proto tato funkcionalita není uvedena v kapitole \ref{chap:library_implementation}. Během návrhu \texttt{API} knihovny byly připraveny jednotlivé anotace, rozhraní a výjimky pro jejich podporu. Nyní je nutné pouze nalézt vhodnou knihovnu, která umožňuje řešení matematických či libovolných \textit{Java} výrazů v podobě řetězců. Další možností je vlastní implementace této funkcionality. Poté bude možné implementovat připravené rozhraní a integrovat řešení závislých atributů do procesu generování objektů \seesection{sec:objects_populator} podle algoritmů uvedených v~kapitolách \ref{sec:dependencies_within_one_class} a~\ref{sec:generating_of_dependent_classes}.
+
+	\subsubsection{Přidání podpory závislých generátorů hodnot}
+	\label{sec:dependent_generators_support}
+
+	Během uživatelského testování byl objeven nedostatek návrhu knihovny v~podobě chybějící podpory závislých generátorů hodnot, tj. generátorů, které by generovaly hodnoty v závislosti na hodnotách objektu. Příkladem může být jméno a příjmení v závislosti na pohlaví člověka. Nyní je možné připravit pouze generátor, který vygeneruje náhodná jména, ale pak se může stát, že žena bude mít mužné jméno. 
+
+	Pro generování hodnot závislých na stavu objektu je možné využít populátory hodnot \seesection{sec:property_populators}, ale u nich nebude zajištěno, že během jejich vyvolání bude mít objekt nastaven všechny \textqu{závislé} atributy. Proto by bylo vhodnější návrh a implementace speciálního druhu generátorů, které by byly volány po vygenerování všech atributů objektu (nejlépe po dokončení generování celého grafu objektů). Pro přidání jejich podpory bude nutné navrhnout jejich rozhraní a výjimky, připravit pro ně továrnu a \textqu{mezivrstvu} pro jejich volání. Poté bude nutné jejich volání integrovat do procesu generování objektů \seesection{sec:objects_populator}.
+
+	\subsubsection{Přidání podpory výchozích generátorů}
+	\label{sec:default_generators_support}
+
+	Během návrhu knihovny \seesection{sec:using_of_the_library} bylo rozhodnuto, že pro primitivní atributy, které nemají anotaci pro generátor hodnot, nebude generována žádná hodnota. Avšak konkurenční řešení \textit{RandomBeans} \seesection{sec:random_beans} a~\textit{PoDaM} \seesection{sec:podam} tuto možnost nabízejí. Proto by bylo vhodné zvážit možnosti generování hodnot pro všechny atributy, které nejsou závislostmi, nejsou vyloučeny z osazení a nemají žádnou anotaci pro generátor hodnot. Tuto podporu by bylo nutné dodat do výchozího populátoru hodnot \seesection{sec:property_populators}. Zároveň by bylo vhodné umožnit svázání jednotlivých datových typů s jejich výchozími generátory. Výchozí generátory by mohli generovat hodnoty pro následující datové typy:
+	
+	\begin{itemize}
+		\item{\textbf{Logický typ} -- náhodně zvolená hodnota \texttt{true} nebo \texttt{false}.}
+		\item{\textbf{Číselné typy} -- náhodná hodnota na celém jejich definičním oboru.}
+		\item{\textbf{Výčtové typy} -- náhodně zvolená konstanta.}
+		\item{\textbf{Řetězce} -- náhodně vygenerovaný řetězec z \texttt{ASCII} znaků o pevné či variabilní délce.}
+		\item{\textbf{Typy pro datum a čas} -- náhodný datum a/nebo čas mezi 1.~1.~1970 (počátek \textit{Unixového času}) a současností.}
+		\item{\dots}
+	\end{itemize}
+
+	Atributům, pro jejichž deklarovaný datový typ by nebyl dostupný výchozí generátor, by mohla být nastavena výchozí hodnota daného typu. Další možností by bylo jejich ignorování, tak jako je to prováděno nyní.
+
+	\subsubsection{Přidání podpory závislostí v polích a kolekcích}
+	\label{sec:collection_and_array_dependencies_support}
+
+	Některé objekty mohou mít závislosti uložené v polích či kolekcích a aktuální implementace knihovny tento typ závislostí nepodporuje. Příkladem může být kolekce dětí v třídě rodiče. Proto by bylo vhodné rozšířit strategie osazování atributů \seesection{sec:populating_strategies} o možnost vytváření a hledání instancí pro pole či kolekce závislostí. K tomu bude nejspíš nutné připravit nové anotace a implementace pro strategie. Další možností může být přidání speciálních anotací právě pro určení počtu instancí, typu kolekce apod. Přidání této možnosti by nemělo být příliš složité a mělo by být řešeno na úrovni strategií osazení atributů.
+
+	\subsubsection{Přidání podpory anotací z \textit{API for JavaBean validation}}
+	\label{sec:java_bean_validation_support}
+
+	V dnešní době existuje velké množství aplikací (především webových), které využívají anotace pro validaci hodnot atributů. Kvůli jejich hojnému využití došlo k jejich standardizování v podobě 	\textit{API for JavaBean validation}\footnote{\url{http://beanvalidation.org/1.1/spec}}. Jelikož konkurenční řešení \textit{RandomBeans} \seesection{sec:random_beans} a~\textit{PoDaM} \seesection{sec:podam} již mají podporu těchto anotací, bylo by vhodné ji implementovat také do \texttt{JOP}. Jejich podpora by nejspíš musela být integrována v~podobě populátoru hodnot \seesection{sec:property_populators}.
+
+	\subsubsection{Rozšíření možností vyhledávání instancí}
+	\label{sec:extended_instance_matching_support}
+
+	Během uživatelského testování byl objeven nedostatek v návrhu hledání vytvořených instancí \seesection{sec:instance_matchers}, který neumožňuje hledání v závislosti na hodnotách atributů objektu, pro jehož atributy jsou vyhledávány instance. To může být problém například pro hledání objektů dětí pro objekt rodiče, kde by bylo vhodné použít vyhledání podle shody příjmení. Nyní je možné jen vyhledání první vyhovující instance či vyhledání instance, jejíž atributy splňují určené podmínky. Jelikož je vyhledávání instancí prováděno až po vygenerování celého stromu objektů, tzn. že všechny nezávislé atributy objektů mají vygenerované hodnoty, je tedy možné rozšířit metodu \texttt{matches} z rozhraní \texttt{InstanceMatcher} o parametr pro objekt, pro který je instance vyhledávána. Jedinou nevýhodou tohoto řešení je to, že implementace rozhraní \texttt{InstanceMatcher} budou moct ovlivňovat hodnoty objektu, pro který mají pouze schvalovat instance.
+
+	\subsubsection{Přidání generátorů realistických dat}
+	\label{sec:realistic_data_generators_support}
+
+	
+
+	\subsubsection{Přidání podpory generiky}
+	\label{sec:generics_support}
+
+	Během návrhu a implementace knihovny byly zcela opomenuty generické typy \cite{java:generics}, které se v dnešních aplikacích hojně využívají. To ovšem neznamená, že není možné generování generických typů. Knihovna umožňuje jejich generování, ale pouze v jejich \textqu{syrové} podobě (tzv. \textit{raw type}), tzn. že za všechny generické parametry jsou dosazeny výchozí hodnoty (např. \texttt{Object}). Avšak konkurenční řešení \textit{PoDaM} \seesection{sec:podam} zcela podporuje generování generických typů s možností určení jejich generických parametrů, a proto by bylo vhodné implementovat jejich podporu i do \texttt{JOP}. Jako~inspirace může sloužit zmiňované řešení z \textit{PoDaMu}, ale odhadově bude muset nejspíš dojít k úpravě obecného popisu tříd a jejich atributů \seesection{sec:beans_and_properties}, které bude nutné doplnit o podporu generických typů.
+
+	\subsubsection{Přidání podpora hledání v \texttt{classpath}}
+	\label{sec:classpath_search_support}
+
+	Během implementace byl navržen a implementován princip svazování anotací s třídami (např. anotací a implementací generátorů hodnot) \seesection{sec:binding_factories}. Tyto vazby je však nutné vytvářet ručně a v případě, kdy chce uživatel přidat novou vazbu mezi anotací a třídou (např. pro uživatelskou anotaci), je nutné rozšířit či překrýt implementaci továrny, v rámci které se tyto vazby vytvářejí \seesection{sec:custom_annotations}. Proto by bylo vhodnější využít techniky vyhledávání v~\texttt{classpath}, v rámci které by byly nalezeny a spojeny všechny anotace se správnými třídami. Pro tento účel je možné využít knihovnu \texttt{reflections}\footnote{\url{https://github.com/ronmamo/reflections}}, která nabízí velkou škálu metod pro vyhledávání tříd, implementací rozhraní, anotovaných tříd, atd. Její hlavní nevýhodou je to, že vyžaduje \texttt{Javu} verze 7, což by zbytečně navýšilo požadavky knihovny \texttt{JOP}. Proto by bylo vhodnější nalézt hotové či implementovat vlastní řešení, které by bylo zaměřeno pouze na hledání tříd pro anotace. 
+
+	\subsubsection{Podpora programové konfigurace}
+	\label{sec:programm_configuration_support}
+
+\todo{Dokončit...}
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 	\chapter{Závěr}
 	\label{schap:conclusion}	
+
+\todo{Dokončit...}
+
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1106,6 +1195,7 @@
 	\pagestyle{plain}
 	\begin{description}[leftmargin=2.25cm,style=nextline]
 		\item[API]			Application Programming Interface -- programové rozhraní aplikace, které si programátor vytvoří sám nebo použije již někým vytvořené.
+		\item[ASCII]		American Standard Code for Information Interchange -- znaková sada, která definuje znaky anglické abecedy a jiné znaky používané v~informatice.
 		\item[CSV]		Comma-separated values -- jednoduchý souborový formát určený ukládání tabulkových dat.
 		\item[GUI]			Graphical user interface -- umožňuje ovládání programu interaktivními grafickými prvky.
 		\item[HTML]		HyperText Markup Language -- značkovací jazyk používaný pro tvorbu webových stránek, který byl vyvinut a~standardizován konsorciem W3C.
@@ -1157,9 +1247,58 @@
 		\label{tab:existing_tools}
 	\end{table}
 
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 	\chapter{UML diagram tříd znázorňující strukturu knihovny}
-	\label{chap:class_diagram}
+	\label{chap:uml_diagram}
+
+	\begin{center}
+		\includegraphics[scale=1.0, angle = 90]{uml_diagram}
+		\captionsetup{type=figure}
+		\captionof{figure}{UML diagram tříd znázorňující strukturu knihovny}
+		\label{fig:uml_diagram}
+	\end{center}
+
+	\chapter{UML diagram tříd pro továrny}
+	\label{chap:uml_factories}
+
+	\begin{figure}[!htmb]
+		\begin{center}
+			\includegraphics[scale=1.0]{uml_factories}
+			\caption{UML diagram tříd pro továrny}
+			\label{fig:uml_factories}
+		\end{center}
+	\end{figure}
+
+
+	\chapter{UML diagram tříd pro strategii vytváření instancí}
+	\label{chap:uml_new_instance_strategy}
+
+	\begin{center}
+		\includegraphics[scale=1.0, angle = 90]{uml_new_instance_strategy}
+		\captionsetup{type=figure}
+		\captionof{figure}{UML diagram tříd pro strategii vytváření instancí}
+		\label{fig:uml_new_instance_strategy}
+	\end{center}
+
+	\chapter{UML diagram tříd pro strategii hledání instancí}
+	\label{chap:uml_search_instance_strategy}
+
+	\begin{figure}[!htmb]
+		\begin{center}
+			\includegraphics[scale=1.0]{uml_search_instance_strategy}
+			\caption{UML diagram tříd pro strategii hledání instancí}
+			\label{fig:uml_search_instance_strategy}
+		\end{center}
+	\end{figure}
+
+	\chapter{UML diagram tříd pro výchozí strategii osazení atributů}
+	\label{chap:uml_default_strategy}
+
+	\begin{figure}[!htmb]
+		\begin{center}
+			\includegraphics[scale=1.0]{uml_default_strategy}
+			\caption{UML diagram tříd pro výchozí strategii osazení atributů}
+			\label{fig:uml_default_strategy}
+		\end{center}
+	\end{figure}
 
 \end{document}

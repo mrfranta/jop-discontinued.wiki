@@ -1,4 +1,4 @@
-\begin{thebibliography}{5}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -18,17 +18,30 @@ FORMAN, I.~R. -- FORMAN, N.
 \newblock 300 s.
 \newblock ISBN 978-1932394184.
 
+\bibitem{random-beans:wiki}
+HASSINE, M.~B.
+\newblock Random Beans Wiki.
+\newblock [online], 2016 [cit. 27. dubna 2016].
+\newblock Dostupn{\'{e}} z: \url{https://github.com/benas/random-beans/wiki}.
+
 \bibitem{java:annotations}
 ORACLE.
 \newblock The Java\texttrademark Tutorials -- Lesson: Annotations.
-\newblock [online], 2015 [cit. 3. května 2016]{\natexlab{a}}.
+\newblock [online], 2015 [cit. 4. května 2016].
 \newblock Dostupn{\'{e}} z:
   \url{https://docs.oracle.com/javase/tutorial/java/annotations}.
+
+\bibitem{java:generics}
+ORACLE.
+\newblock The Java\texttrademark Tutorials -- Lesson: Generics (Updated).
+\newblock [online], 2015 [cit. 8. května 2016].
+\newblock Dostupn{\'{e}} z:
+  \url{https://docs.oracle.com/javase/tutorial/java/generics}.
 
 \bibitem{java:reflection}
 ORACLE.
 \newblock The Java\texttrademark Tutorials -- Trail: The Reflection API.
-\newblock [online], 2015 [cit. 3. května 2016]{\natexlab{b}}.
+\newblock [online], 2015 [cit. 3. května 2016].
 \newblock Dostupn{\'{e}} z:
   \url{https://docs.oracle.com/javase/tutorial/reflect}.
 
