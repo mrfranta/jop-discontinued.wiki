@@ -18,15 +18,17 @@
       <data key="d4"/>
       <data key="d6">
         <y:UMLClassNode>
-          <y:Geometry height="90.0" width="310.0" x="505.0" y="30.0"/>
+          <y:Geometry height="95.0" width="310.0" x="505.0" y="25.0"/>
           <y:Fill color="#FFFFFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="21.1513671875" modelName="internal" modelPosition="t" textColor="#000000" visible="true" width="122.302734375" x="93.8486328125" y="3.0">PopulatingStrategy</y:NodeLabel>
           <y:UML clipContent="true" constraint="" omitDetails="false" stereotype="" use3DEffect="false">
             <y:AttributeLabel/>
-            <y:MethodLabel>+ isLazyStrategy() : boolean
-+ supports(Property) : boolean
-+ applyStrategy(Property&lt;?&gt;, PopulatingContext) : void</y:MethodLabel>
+            <y:MethodLabel>&lt;html&gt;
++ &lt;i&gt;isLazyStrategy() : boolean&lt;/i&gt;&lt;br /&gt;
++ &lt;i&gt;supports(Property&amp;lt;?&gt;) : boolean&lt;/i&gt;&lt;br /&gt;
++ &lt;i&gt;applyStrategy(Property&amp;lt;?&gt;, PopulatingContext) : void&lt;/i&gt;
+&lt;/html&gt;</y:MethodLabel>
           </y:UML>
         </y:UMLClassNode>
       </data>
@@ -71,8 +73,12 @@
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="21.1513671875" modelName="internal" modelPosition="t" textColor="#000000" visible="true" width="211.798828125" x="19.1005859375" y="3.0">InstanceMatcher&lt;P : Annotation&gt;</y:NodeLabel>
           <y:UML clipContent="true" constraint="" omitDetails="false" stereotype="" use3DEffect="false">
             <y:AttributeLabel/>
-            <y:MethodLabel>+ supports(Class&lt;?&gt;) : boolean
-+ matches(Object, P) : boolean</y:MethodLabel>
+            <y:MethodLabel>&lt;html&gt;
++ &lt;i&gt;supports(Class&amp;lt;?&gt;) : boolean&lt;/i&gt;&lt;br /&gt;
++ &lt;i&gt;matches(Object, P) : boolean&lt;/i&gt;
+&lt;/html&gt;
+
+</y:MethodLabel>
           </y:UML>
         </y:UMLClassNode>
       </data>
@@ -102,8 +108,10 @@
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="14" fontStyle="italic" hasBackgroundColor="false" hasLineColor="false" height="21.1513671875" modelName="internal" modelPosition="t" textColor="#000000" visible="true" width="153.40625" x="63.296875" y="3.0">InstanceMatcherInvoker</y:NodeLabel>
           <y:UML clipContent="true" constraint="" omitDetails="false" stereotype="" use3DEffect="false">
             <y:AttributeLabel/>
-            <y:MethodLabel>+ isAnnotationPresent(Property&lt;?&gt;) : boolean
-+ match(Property&lt;?&gt;, PopulatingContext) : Object</y:MethodLabel>
+            <y:MethodLabel>&lt;html&gt;
++ &lt;i&gt;isAnnotationPresent(Property&amp;lt;?&gt;) : boolean&lt;/i&gt;&lt;br /&gt;
++ &lt;i&gt;match(Property&amp;lt;?&gt;, PopulatingContext) : Object&lt;/i&gt;
+&lt;/html&gt;</y:MethodLabel>
           </y:UML>
         </y:UMLClassNode>
       </data>

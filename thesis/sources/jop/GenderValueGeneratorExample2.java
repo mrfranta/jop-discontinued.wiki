@@ -11,7 +11,8 @@
   
   @Singleton
   class GenderValueGenerator implements 
-      ValueGenerator<Gender, GenderProbability> {
+            ValueGenerator<Gender, GenderProbability> {
+    
     public Class<Gender> getValueType() { 
       return Gender.class;
     }
@@ -20,6 +21,7 @@
       if (Math.random() < params.value()) {
         return Gender.MALE;
       }
+      
       return Gender.FEMALE;
     }
   }

@@ -390,7 +390,7 @@
 
 	Generování realistických dat nástrojem \textit{generatedata} je dále možné integrovat do \textit{Javy} (nebo jiného programovacího jazyka) využitím připraveného \texttt{REST API}. Tímto způsobem by mohla být některá z~existujících knihoven rozšířena o~funkce generování, které nabízí právě \textit{generatedata}. Další možností je implementace zcela nové knihovny.
 
-	Nástroj \textit{generatedata} má spoustu výhod a~možností využití v~praxi především díky přehlednému \texttt{GUI} a připravenému \texttt{REST API}, ale pro využití v uživatelských aplikacích je nutná jeho instalace a konfigurace na vlastním webovým serveru. Nebo je možné využívat veřejně dostupnou verzi\footnote{\url{http://www.generatedata.com}}, která v základu umožňuje generování pouze 100 záznamů zároveň. Pro možnost generování libovolných počtů je nutné přispět částkou 20 dolarů.
+	Nástroj \textit{generatedata} má spoustu výhod a~možností využití v~praxi především díky přehlednému \texttt{GUI} a~připravenému \texttt{REST API}, ale pro využití v~uživatelských aplikacích je nutná jeho instalace a~konfigurace na vlastním webovým serveru. Nebo je možné využívat veřejně dostupnou verzi\footnote{\url{http://www.generatedata.com}}, která v~základu umožňuje generování pouze 100 záznamů zároveň. Pro možnost generování libovolných počtů je nutné přispět částkou 20 dolarů.
 
 	\section{jeneratedata}
 	\label{sec:jeneratedata}
@@ -450,7 +450,7 @@
 
 	Pro knihovnu \textit{Random Beans} je připraveno několik rozšíření, která rozšiřují možnosti generování dat nebo integrace knihovny. Jedním z~nich je například integrace již zmiňované knihovny \textit{Java Faker} \seesection{sec:java_faker}.
 
-	Jak už bylo v~předchozích odstavcích uvedeno, knihovna \textit{Random Beans} může být velice užitečná, protože nabízí mnoho možností využití. Bohužel má veliké nároky, protože aktuálně vyvíjená verze 3.0.0 vyžaduje minimálně \textit{Javu} verze 8, jejíž využívání je teprve na vzestupu \cite{plumbr:java-versions}. Oproti tomu verze 2.0.0 vyžaduje minimální verzi 7, která už běžně používána je. Předchozí verze (pod názvem \textit{jPopulator}) vyžadovaly pouze minimální verzi 6. Dalším nárokem je to, že mimo požadavky na minimální verzi \textit{Javy} obsahuje také mnoho závislostí na jiné knihovny. Seznam závislostí je například snadno dostupný v informacích o knihovně na centrálním úložišti \textit{Maven} projektů\footnote{\url{http://mvnrepository.com/artifact/io.github.benas/random-beans/2.0.0}}. Pokud ale uvedené nároky nejsou žádnou překážkou, může tato knihovna sloužit jako užitečný nástroj pro vývoj a~testování software.
+	Jak už bylo v~předchozích odstavcích uvedeno, knihovna \textit{Random Beans} může být velice užitečná, protože nabízí mnoho možností využití. Bohužel má veliké nároky, protože aktuálně vyvíjená verze 3.0.0 vyžaduje minimálně \textit{Javu} verze 8, jejíž využívání je teprve na vzestupu \cite{plumbr:java-versions}. Oproti tomu verze 2.0.0 vyžaduje minimální verzi 7, která už běžně používána je. Předchozí verze (pod názvem \textit{jPopulator}) vyžadovaly pouze minimální verzi 6. Dalším nárokem je to, že mimo požadavky na minimální verzi \textit{Javy} obsahuje také mnoho závislostí na jiné knihovny. Seznam závislostí je například snadno dostupný v~informacích o~knihovně na centrálním úložišti \textit{Maven} projektů\footnote{\url{http://mvnrepository.com/artifact/io.github.benas/random-beans/2.0.0}}. Pokud ale uvedené nároky nejsou žádnou překážkou, může tato knihovna sloužit jako užitečný nástroj pro vývoj a~testování software.
 
 	\section{Feed4JUnit}
 	\label{sec:feed4junit}
@@ -702,7 +702,7 @@
 		\item{Vyhledají se všechny atributy pro generování hodnot a~vloží se do množiny $A$.}
 		\item{Vyhledají se všechny atributy s~anotací \texttt{@SearchInstance} a~vloží se do množiny $S$.}
 		\item{Vyhledají se všechny atributy s~anotací \texttt{@NewInstance}, pro které se zkontroluje, zda nevytvoří kruhovou závislost v~grafu $G$. Pokud ano, je jejich hodnota nastavena na \texttt{null}. V~opačném případě je pro ně vytvořena nová instance, která je vložena do fronty $Q$ a~do množiny $I$. Zároveň je třída přidána jako nový uzel do grafu $G$.}
-		\item{Pokud je fronta $Q$ prázdná, je algoritmus ukončen. V opačném případě se pokračuje na krok 4.}
+		\item{Pokud je fronta $Q$ prázdná, je algoritmus ukončen. V~opačném případě se pokračuje na krok 4.}
 	\end{enumerate}
 
 	Vzhledem k~tomu, že hledání instancí může být prováděno na základě zadaných kritérií, je nutné vygenerovat hodnoty pro atributy, které nejsou závislé. Proto musí být vytvořena prázdná množina atributů $N$. Poté jsou postupně procházeny množiny $A_i$ pro všechny vytvořené instance z~$I$, a~pro atributy, které nemají žádné závislosti, jsou vygenerovány hodnoty. Tyto atributy jsou poté přesunuty z~množiny $A_i$ do množiny $N_i$.
@@ -822,7 +822,7 @@
 
 	Populátory hodnot atributů vznikly během návrhu anotací pro číselné generátory \seesection{sec:number_generators}, protože bylo zvažováno automatické ořezávání vygenerovaných hodnot na definiční obor datového typu atributu (např. na hodnotu \texttt{byte}). To by ovšem znamenalo, že by generátory musely mít znalost o~deklaraci atributů a~musely by řešit jak vygenerovanou hodnotu oříznout na cílový datový typ. Kvůli zachování jednoduchosti generátorů vznikly populátory, které jsou primárně určeny k~formátování a~osazování dat do atributů.
 
-	Populátory mají k~dispozici všechny informace o~anotovaných atributech, proto mohou být využity ke generování komplexnějších hodnot, formátování vygenerovaných hodnot, k~převodu hodnot do jiných datových typů, apod. Zároveň je hlavním úkolem každého populátoru uložit hodnotu do předaného atributu (resp. \textit{vlastnosti}).
+	Populátory mají k~dispozici všechny informace o~anotovaných atributech, proto mohou být využity ke generování komplexnějších hodnot, formátování vygenerovaných hodnot, k~převodu hodnot do jiných datových typů, apod. Zároveň je jejich hlavním úkolem uložit hodnotu do atributu.
 
 	Každý atribut může být anotován libovolným počtem anotací pro populátory. Pokud je anotován větším počtem anotací pro populátory, dojde k~jejich zřetězení \seesection{sec:populators_chaining}.
 
@@ -1057,9 +1057,26 @@
 	\section{Anotace}
 	\label{sec:annotations}
 
-	Během přípravy \texttt{API} (modulu \texttt{jop-api}) byly navrženy a~připraveny všechny anotace, které je možné používat pro generování hodnot, osazování atributů, vyhledávání instancí, atd. V~rámci této kapitoly budou popsány jejich základní principy a~postup pro vytvoření či využití uživatelských anotací.
+	Během přípravy \texttt{API} (modulu \texttt{jop-api}) byly navrženy a~připraveny všechny anotace, které je možné používat pro generování hodnot, osazování atributů, vyhledávání instancí, atd. Jelikož byly jednotlivé anotace již popsány v~předchozích kapitolách, především v~kapitole návrhu knihovny \seesection{chap:library_design}, budou v~rámci této kapitoly pouze popsány jejich základní principy a~postup pro vytvoření či využití uživatelských anotací.
 
-\todo{Dokončit popis označování a~hledání anotací...}
+	\subsection{Označení a~rozpoznávání typu anotací}
+	\label{sec:marker_annotations}
+	
+	Jelikož je nutné rozlišovat typy anotací (např. anotace pro generátory hodnot, populátory hodnot, atd.) a~\textit{Java} nepodporuje dědičnost anotací \cite{java:annotations}, bylo nutné navrhnout mechanismus pro rozpoznávání jejich typů. Proto byla použita metoda označování anotací jinými anotacemi. V~podstatě to znamená, že jednotlivé anotace jsou anotovány pomocnými anotacemi, které slouží k~rozpoznání jejich typů. Během implementace byly připraveny v~modulu \texttt{jop-api} tyto pomocné anotace:
+	
+	\begin{itemize}
+		\item{\texttt{@PopulatingStrategyAnnotation} -- slouží k~označení anotací pro strategie osazení atributů \seesection{sec:populating_strategies}.}
+		\item{\texttt{@PropertyPopulatorAnnotation} -- slouží k~označení anotací pro populátory hodnot \seesection{sec:property_populators}.}
+		\item{\texttt{@ValueGeneratorAnnotation} -- slouží k~označení anotací pro generátory hodnot \seesection{sec:value_generators}.}
+		\item{\texttt{@ClassProviderAnnotation} -- slouží k~označení anotací pro poskytovatele tříd \seesection{sec:class_providers}.}
+		\item{\texttt{@InstanceMatcherAnnotation} -- slouží k~označení anotací pro vyhledávání instancí \seesection{sec:instance_matchers}.}
+		\item{\texttt{@CustomParameters} -- slouží k~označení uživatelských parametrů, které mohou být použity společně s~uživatelskou anotací \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena \seesection{sec:custom_annotations}. Tato anotace má nepovinný parametr pro určení uživatelské anotace, pro kterou jsou určeny. Využití tohoto parametru slouží jako ochrana před nejednoznačností, pro kterou anotaci jsou určeny.}
+		\item{\texttt{@CustomAnnotation} -- slouží k~označení uživatelských anotací, které jsou často pojmenovány jako \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena \seesection{sec:custom_annotations}.}
+	\end{itemize}
+
+	Výše uvedené anotace mohou být použity pouze pro označení anotací, tzn. že je nelze použít pro třídy, atributy, apod. Každá anotace může mít jednu a~více anotací pro označení jejího typu. Příkladem jsou anotace pro poskytovatele tříd, které jsou označeny jako anotace pro poskytovatele tříd i~jako anotace pro generátory hodnot.
+
+	Pro usnadnění práce s~označenými anotacemi byla připravena v~rámci modulu \texttt{jop-api} nástrojová třída \texttt{AnnotationUtils}. Metody pro práci s~označenými vycházejí z~knihovního rozhraní \texttt{AnnotatedElement}, které implementují všechny anotovatelné prvky. První deklarovanou metodou této nástrojové třídy je \texttt{isAnnotatedAnnotation}, která vrací \texttt{true} nebo \texttt{false} v~závislosti, zda zadaná anotace (první parametr) je anotována zadanou pomocnou anotací (druhý parametr). Dále deklaruje \texttt{isAnnotatedAnnotationPresent}, která vrací \texttt{true} nebo \texttt{false} v~závislosti, zda je zadaný anotovatelný prvek anotován alespoň jednou anotací, která je označena zadanou pomocnou anotací. Poslední deklarovanou metodou pro práci s~označenými anotacemi je přetížená metoda \texttt{getAnnotatedAnnotations}, která vrací všechny anotace zadaného anotovatelného prvku (první parametr), které jsou označeny zadanou pomocnou anotací (druhý parametr).
 
 	\subsection{Uživatelské anotace}
 	\label{sec:custom_annotations}
@@ -1068,19 +1085,25 @@
 
 	Existují dva způsoby přípravy uživatelských anotací. Následující odstavce budou pro jednoduchost věnovány přípravě uživatelských anotací pro generátory hodnot \seesection{sec:value_generators}, ale mohou být analogicky připraveny i~pro ostatní podporované anotace.
 
-	První možností je využití anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot byla připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující generické rozhraní \texttt{ValueGenerator}. Generátory obecně vyžadují pro generování hodnot parametry, které jsou předány generující metodě v~podobě anotace, kterou je anotován atribut. Typ vyžadovaných parametrů je deklarován v~generickém parametru rozhraní. Pokud generátor nevyžaduje žádné parametry, je možné v~generickém parametru použít pomocnou anotaci \texttt{@EmptyParameters} \seelstlisting{lst:gender_value_generator_example1}.
+	\subsubsection{Použití anotací \texttt{@CustomXXX}}
+	\label{sec:custom_xxx}
+
+	První možností je využití anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot byla připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující generické rozhraní \texttt{ValueGenerator}. Generátory obecně vyžadují pro generování hodnot parametry, které jsou předány generující metodě v~podobě anotace, kterou je anotován atribut. Typ vyžadovaných parametrů je deklarován v~generickém parametru rozhraní. Pokud generátor nevyžaduje žádné parametry, je možné v~generickém parametru použít pomocnou anotaci \texttt{@EmptyParameters} \seelstlisting{lst:gender_value_generator_example1}, která označuje prázdné parametry .
 
 	\bigskip
 	\includelstlisting{jop/GenderValueGeneratorExample1.java}{{Ukázka využití uživatelského generátoru hodnot výčtového typu pohlaví, který nevyžaduje parametry}}{lst:gender_value_generator_example1}{java}
 
-	Pokud implementace generátoru vyžaduje parametry, je možné vytvořit anotaci, která musí být anotována anotací \texttt{@CustomParameters} \seelstlisting{lst:gender_value_generator_example2}, a~kterou musí být anotován atribut, pro který je generována hodnota. Implementace rozhraní \texttt{ValueGeneratorInvoker} zajistí, že tato anotace bude nalezena a~předána generátoru hodnot.
+	Pokud jsou pro generování hodnot vyžadovány parametry, je možné vytvořit novou anotaci, kterou může být anotován atribut, pro který je generována hodnota \seelstlisting{lst:gender_value_generator_example2}. Tato nově vytvořená anotace musí být anotována pomocnou anotací \texttt{@CustomParameters} \seesection{sec:marker_annotations}, a~kterou. Implementace rozhraní \texttt{ValueGeneratorInvoker} by pak měla zajistit, že anotace bude nalezena a~předána generátoru hodnot.
 
 	\bigskip
 	\includelstlisting{jop/GenderValueGeneratorExample2.java}{{Ukázka využití uživatelského generátoru hodnot výčtového typu pohlaví, který využívá parametry}}{lst:gender_value_generator_example2}{java}
 
+	\subsubsection{Vytvoření nové anotace}
+	\label{sec:new_annotation}
+
 	Druhou možností je vytvoření zcela nové anotace, která bude svázána s~implementací generátoru. Tento proces je složitější a~je vhodný pro větší množství uživatelských anotací. V~následujících odstavcích bude popsán postup vytvoření uživatelské anotace pro generátor náhodného prvočísla.
 
-	Nejprve je nutné navrhnout a~vytvořit anotaci pro generátor hodnot, kterou je nutné anotovat anotací \texttt{@ValueGeneratorAnnotation}. Pro generátor bude vhodné zvolit jako parametry minimální a~maximální hodnotu prvočísla. Ve zdrojovém kódu \ref{lst:prime_number} je uvedena výsledná podoba uživatelské anotace.
+	Nejprve je nutné navrhnout a~vytvořit anotaci pro generátor hodnot, kterou je nutné anotovat pomocnou anotací \texttt{@ValueGeneratorAnnotation} \seesection{sec:marker_annotations}. Pro generátor bude vhodné zvolit jako parametry minimální a~maximální hodnotu prvočísla. Ve zdrojovém kódu \ref{lst:prime_number} je uvedena výsledná podoba uživatelské anotace.
 
 	\bigskip
 	\includelstlisting{jop/PrimeNumber.java}{Uživatelská anotace pro generátor náhodných prvočísel}{lst:prime_number}{java}
@@ -1090,7 +1113,7 @@
 	\bigskip
 	\includelstlisting{jop/PrimeNumberGenerator.java}{Implementace generátoru náhodných prvočísel}{lst:prime_number_generator}{java}
 
-	Mezi vytvořenou anotací a~implementací generátoru náhodných prvočísel musí být vytvořena vazba. K~tomu je nutné rozšířit implementaci rozhraní \texttt{ValueGeneratorFactory}, ve které bude nová vazba vytvořena.
+	Mezi vytvořenou anotací a~implementací generátoru náhodných prvočísel musí být vytvořena vazba. K~tomu je nutné rozšířit výchozí implementaci rozhraní \texttt{ValueGeneratorFactory} o~vytvoření této vazby. K~tomu je možné využít připravenou metodu \texttt{customConfigure} \seelstlisting{lst:custom_value_generator_factory}.
 
 	\bigskip
 	\includelstlisting{jop/CustomValueGeneratorFactory.java}{{Rozšíření továrny pro generátory hodnot, ve kterém je vytvořena nová vazba mezi uživatelskou anotací a~generátorem}}{lst:custom_value_generator_factory}{java}
@@ -1105,6 +1128,10 @@
 
 	\subsection{Vkládání závislostí}
 	\label{sec:dependency_injection}
+	
+	Jelikož je knihovna tvořena několika částmi (vrstvami), bylo nutné nalézt způsob, jak tyto vrstvy spojit.
+
+	Aby nebyla knihovna přímo závislá na žádné implementaci vkládání závislostí, bylo připraveno rozhraní \textit{Injector}, které deklaruje přetíženou metodu \texttt{getInstance} pro získání instance nebo pojmenované instance zadané třídy (může být rozhraní). Další deklarovanou metodou je \texttt{injectMembers}, která by měla zajistit vložení závislostí do již vytvořeného instance. V~případě, že se v~rámci těchto metod vyskytne nějaká chyba, může být vyhozena výjimka \texttt{InjectorException}.
 
 \todo{Dokončit...}
 
@@ -1308,12 +1335,11 @@
 	\chapter{UML diagram tříd pro výchozí strategii osazení atributů}
 	\label{chap:uml_default_strategy}
 
-	\begin{figure}[!htmb]
-		\begin{center}
-			\includegraphics[scale=1.0]{uml_default_strategy}
-			\caption{UML diagram tříd pro výchozí strategii osazení atributů}
-			\label{fig:uml_default_strategy}
-		\end{center}
-	\end{figure}
+	\begin{center}
+		\includegraphics[scale=1.0]{uml_default_strategy}
+		\captionsetup{type=figure}
+		\captionof{figure}{UML diagram tříd pro výchozí strategii osazení atributů}
+		\label{fig:uml_default_strategy}
+	\end{center}
 
 \end{document}

@@ -1,6 +1,5 @@
 public class PrimeNumberGenerator implements 
-    ValueGenerator<Integer, PrimeNumber> {
-  
+                 ValueGenerator<Integer, PrimeNumber> {
   public Class<Integer> getValueType() { 
     return Integer.class;
   }
@@ -9,7 +8,6 @@ public class PrimeNumberGenerator implements
     return generatePrime(params.min(), params.max());
   }
 
-  public Integer generatePrime(int min, int max) {
-    // algoritmus pro generování prvočísel
-  }
+  // metoda obsahující algoritmus pro generování prvočísel
+  public Integer generatePrime(int min, int max) { ... }
 }

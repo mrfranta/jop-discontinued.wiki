@@ -3,7 +3,8 @@
   
   @Singleton
   class GenderValueGenerator implements 
-      ValueGenerator<Gender, EmptyParameters> {
+            ValueGenerator<Gender, EmptyParameters> {
+
     public Class<Gender> getValueType() { 
       return Gender.class;
     }
@@ -12,6 +13,7 @@
       if (Math.random() < 0.5) {
         return Gender.MALE;
       }
+      
       return Gender.FEMALE;
     }
   }
