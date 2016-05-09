@@ -5,4 +5,4 @@ person.setFirstName(faker.name().firstName());
 person.setLastName(faker.name().lastName());
 
 Date past = faker.date().past(TimeUnit.DAYS, 365 * 1000);
-person.serBirthDate(faker.date().between(past, new Date()));
+person.setBirthDate(faker.date().between(past, new Date()));
