@@ -929,9 +929,12 @@
 	\includelstlisting{jop/BindingFactoryConfigureExample.java}{Ukázka vytvoření vazeb v~metodě \texttt{configure}}{lst:binding_factory_configure_example}{java}
 
 	\subsection{Populátor objektů}
-	\label{sec:objects_populator}
+	\label{sec:object_populator}
 
 	Populátor objektů je hlavní \texttt{API} celé knihovny jehož metody byly popsány v~kapitole \ref{sec:library_structure}. Pro získání instance (implementace) populátoru je nutné využít statickou třídu \texttt{ObjectPopulatorProvider}, která má jedinou metodu \texttt{getObjectPopulator}. Důvodem použití této třídy je nutnost přípravy všech částí (vrstev) knihovny s~využitím vkládání závislostí \seesection{sec:dependency_injection}.
+
+	\bigskip
+	\includelstlisting{jop/ObjectPopulatorExample.java}{Ukázka získání populátoru objektů a~vygenerování 100 instancí objektu člověka (\texttt{Person})}{lst:object_populator_exmaple}{java}
 
 	Princip populátoru je založený na algoritmu popsaném v~kapitole \ref{sec:generating_of_dependent_classes}, ve kterém je využíván graf závislostí, fronta objektů čekajících na vygenerování hodnot apod. Množina těchto prvků byla nazvána kontextem populátoru (rozhraní \texttt{PopulatingContext}). Pro každé volání metod \texttt{populate} nebo \texttt{populateSingle} by měl být vytvářen zcela nový kontext, který je nezávislý na ostatních kontextech, tzn. že populátor může být používán pro paralelní generování objektů. 
 
@@ -956,7 +959,7 @@
 
 	Strategie pro osazování atributů vznikly pro generování závislostí \seesection{sec:generating_of_dependent_classes}, avšak byly rozšířeny o~výchozí strategii, která je použita pro atributy anotované anotacemi pro populátory a~generátory hodnot.
 
-	Pro tyto strategie bylo připraveno rozhraní \texttt{PopulatingStrategy}, které má tři metody. První metodou je \texttt{isLazyStrategy}, která rozhoduje o~tom, zda bude strategie uplatněna až po vygenerování celého stromu objektů. Tato metoda má význam především pro strategii hledání instancí. Další metodou je \texttt{supports}, která rozhoduje o~tom, zda může být strategie uplatněna pro deklarovaný typ atributu. Pro uplatnění strategie pro zadaný atribut slouží metoda \texttt{applyStrategy}, které musí být předán mimo atribut také kontext populátoru \seesection{sec:objects_populator}.
+	Pro tyto strategie bylo připraveno rozhraní \texttt{PopulatingStrategy}, které má tři metody. První metodou je \texttt{isLazyStrategy}, která rozhoduje o~tom, zda bude strategie uplatněna až po vygenerování celého stromu objektů. Tato metoda má význam především pro strategii hledání instancí. Další metodou je \texttt{supports}, která rozhoduje o~tom, zda může být strategie uplatněna pro deklarovaný typ atributu. Pro uplatnění strategie pro zadaný atribut slouží metoda \texttt{applyStrategy}, které musí být předán mimo atribut také kontext populátoru \seesection{sec:object_populator}.
 
 	K~vytváření instancí strategií je možné využít připravenou továrnu (rozhraní \texttt{PopulatingStrategyFactory}), jejíž implementace umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{PopulatingStrategy}. Zároveň umožňuje vytvoření instance pro implementaci strategie, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
 
@@ -1043,7 +1046,7 @@
 
 	Pro vytváření instancí je možné využít připravenou továrnu (rozhraní \texttt{InstanceMatcherFactory}), jejíž implementace umožňuje vytváření instancí zadaných tříd implementujících rozhraní \texttt{InstanceMatcher}. Zároveň umožňuje vytvoření instance pro implementaci, která je svázána se zadanou anotací \seesection{sec:binding_factories}.
 
-	Jelikož vyhledání instancí s~využitím správně vybrané implementace rozhraní \texttt{InstanceMatcher} a~parametrů je náročný proces, především kvůli možnosti využití uživatelských anotací \seesection{sec:custom_annotations}, bylo nutné připravit \textqu{mezivrstvu}, která tento proces bude vykonávat. Proto bylo připraveno rozhraní \texttt{InstanceMatcherInvoker}, které deklaruje metodu \texttt{match}, která slouží k~vyhledání vhodné instance pro zadaný atribut, pro který je tato metoda vyvolána. Vyhledávání probíhá v~seznamu všech instancí, které jsou uloženy v~předaném kontextu populátoru \seesection{sec:objects_populator}. V~případě, že dojde během hledání instance k~nějaké chybě, je vyhozena výjimka \texttt{InstanceMatcherException}. Rozhraní \textqu{mezivrstvy} také deklaruje metodu \texttt{isAnnotationPresent} vracející informaci, zda je zadaný atribut anotován anotací pro vyhledávání instancí.
+	Jelikož vyhledání instancí s~využitím správně vybrané implementace rozhraní \texttt{InstanceMatcher} a~parametrů je náročný proces, především kvůli možnosti využití uživatelských anotací \seesection{sec:custom_annotations}, bylo nutné připravit \textqu{mezivrstvu}, která tento proces bude vykonávat. Proto bylo připraveno rozhraní \texttt{InstanceMatcherInvoker}, které deklaruje metodu \texttt{match}, která slouží k~vyhledání vhodné instance pro zadaný atribut, pro který je tato metoda vyvolána. Vyhledávání probíhá v~seznamu všech instancí, které jsou uloženy v~předaném kontextu populátoru \seesection{sec:object_populator}. V~případě, že dojde během hledání instance k~nějaké chybě, je vyhozena výjimka \texttt{InstanceMatcherException}. Rozhraní \textqu{mezivrstvy} také deklaruje metodu \texttt{isAnnotationPresent} vracející informaci, zda je zadaný atribut anotován anotací pro vyhledávání instancí.
 	
 	\subsection{\textit{Session} pro náhodné generátory}
 	\label{sec:random_generator_session}
@@ -1162,14 +1165,14 @@
 	\subsubsection{Dokončení podpory závislých atributů}
 	\label{sec:dependent_attributes_support}
 
-	Podpora závislých atributů byla zahrnuta v~samotném návrhu knihovny \seesection{sec:expressions}, avšak nebyla z~časových a~technologických důvodů implementována, a~proto tato funkcionalita není uvedena v~kapitole \ref{chap:library_implementation}. Během návrhu \texttt{API} knihovny byly připraveny jednotlivé anotace, rozhraní a~výjimky pro jejich podporu. Nyní je nutné pouze nalézt vhodnou knihovnu, která umožňuje řešení matematických či libovolných \textit{Java} výrazů v~podobě řetězců. Další možností je vlastní implementace této funkcionality. Poté bude možné implementovat připravené rozhraní a~integrovat řešení závislých atributů do procesu generování objektů \seesection{sec:objects_populator} podle algoritmů uvedených v~kapitolách \ref{sec:dependencies_within_one_class} a~\ref{sec:generating_of_dependent_classes}.
+	Podpora závislých atributů byla zahrnuta v~samotném návrhu knihovny \seesection{sec:expressions}, avšak nebyla z~časových a~technologických důvodů implementována, a~proto tato funkcionalita není uvedena v~kapitole \ref{chap:library_implementation}. Během návrhu \texttt{API} knihovny byly připraveny jednotlivé anotace, rozhraní a~výjimky pro jejich podporu. Nyní je nutné pouze nalézt vhodnou knihovnu, která umožňuje řešení matematických či libovolných \textit{Java} výrazů v~podobě řetězců. Další možností je vlastní implementace této funkcionality. Poté bude možné implementovat připravené rozhraní a~integrovat řešení závislých atributů do procesu generování objektů \seesection{sec:object_populator} podle algoritmů uvedených v~kapitolách \ref{sec:dependencies_within_one_class} a~\ref{sec:generating_of_dependent_classes}.
 
 	\subsubsection{Přidání závislých generátorů hodnot}
 	\label{sec:dependent_generators_support}
 
 	Během uživatelského testování byl objeven nedostatek návrhu knihovny v~podobě chybějící podpory závislých generátorů hodnot, tj. generátorů, které by generovaly hodnoty v~závislosti na hodnotách objektu. Příkladem může být jméno a~příjmení v~závislosti na pohlaví člověka. Nyní je možné připravit pouze generátor, který vygeneruje náhodná jména, ale pak se může stát, že žena bude mít mužné jméno. 
 
-	Pro generování hodnot závislých na stavu objektu je možné využít populátory hodnot \seesection{sec:property_populators}, ale u~nich nebude zajištěno, že během jejich vyvolání bude mít objekt nastaven všechny \textqu{závislé} atributy. Proto by bylo vhodnější návrh a~implementace speciálního druhu generátorů, které by byly volány po vygenerování všech atributů objektu (nejlépe po dokončení generování celého grafu objektů). Pro přidání jejich podpory bude nutné navrhnout jejich rozhraní a~výjimky, připravit pro ně továrnu a~\textqu{mezivrstvu} pro jejich volání. Poté bude nutné jejich volání integrovat do procesu generování objektů \seesection{sec:objects_populator}.
+	Pro generování hodnot závislých na stavu objektu je možné využít populátory hodnot \seesection{sec:property_populators}, ale u~nich nebude zajištěno, že během jejich vyvolání bude mít objekt nastaven všechny \textqu{závislé} atributy. Proto by bylo vhodnější návrh a~implementace speciálního druhu generátorů, které by byly volány po vygenerování všech atributů objektu (nejlépe po dokončení generování celého grafu objektů). Pro přidání jejich podpory bude nutné navrhnout jejich rozhraní a~výjimky, připravit pro ně továrnu a~\textqu{mezivrstvu} pro jejich volání. Poté bude nutné jejich volání integrovat do procesu generování objektů \seesection{sec:object_populator}.
 
 	\subsubsection{Přidání výchozích generátorů}
 	\label{sec:default_generators_support}
@@ -1220,7 +1223,7 @@
 	\subsubsection{Přidání programové konfigurace}
 	\label{sec:programm_configuration_support}
 
-	Pro určení způsobu generování hodnot jednotlivých atributů jsou využity pouze anotace, avšak jejich použití nemusí být vždy žádané či možné. Dále může být potřeba změnit způsob generování některého atributu (např. mimo povolené meze) pouze pro jediný případ, což není možné, protože anotace nelze snadno měnit za běhu aplikace (testů). Další vyžadovanou funkcionalitou by mohla být změna generátorů pouze pro jedno volání populátoru objektů \seesection{sec:objects_populator}, nastavení \textit{seedů} generátorů, atd. Proto by bylo vhodné implementovat podporu programové konfigurace, kterou nabízí konkurenční řešení \textit{Random Beans} \seesection{sec:random_beans}.
+	Pro určení způsobu generování hodnot jednotlivých atributů jsou využity pouze anotace, avšak jejich použití nemusí být vždy žádané či možné. Dále může být potřeba změnit způsob generování některého atributu (např. mimo povolené meze) pouze pro jediný případ, což není možné, protože anotace nelze snadno měnit za běhu aplikace (testů). Další vyžadovanou funkcionalitou by mohla být změna generátorů pouze pro jedno volání populátoru objektů \seesection{sec:object_populator}, nastavení \textit{seedů} generátorů, atd. Proto by bylo vhodné implementovat podporu programové konfigurace, kterou nabízí konkurenční řešení \textit{Random Beans} \seesection{sec:random_beans}.
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
