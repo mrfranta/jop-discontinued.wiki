@@ -876,7 +876,7 @@
 
 	Knihovna byla pojmenována \textit{Java Objects Populator} (\texttt{JOP}) a~byla realizována jako \textit{Maven multi-module project}, který je tvořen čtyřmi moduly, dvěma hlavními a~dvěma pomocnými. Prvním hlavním modulem je \texttt{jop-api}, který byl připraven v~první fázi vývoje. Součástí tohoto modulu jsou všechny anotace, rozhraní, výjimky, abstraktní implementace a~nástrojové třídy. Druhý hlavní modul je \texttt{jop-impl} a~obsahuje samotnou implementaci knihovny. První pomocný modul \texttt{jop-tests} obsahuje jednotkové testy pro třídy z~hlavních modulů. Druhý pomocný modul \texttt{jop-examples} obsahuje moduly s~ukázkami využití knihovny. 
 
-	Knihovna je dostupná pod licencí \textit{Apache License 2.0} a~je závislá pouze na malém množství knihoven \seesection{sec:used_technologies}, jejichž licence jsou kompatibilní se zvolenou licencí. Zároveň je dostupná pro \textit{Javu} verze 5 a~vyšší.
+	Knihovna je volně dostupná na stránkách \textit{GitHubu}\footnote{\url{https://github.com/mrfranta/jop}} pod licencí \textit{Apache License 2.0} a~je závislá pouze na malém množství knihoven \seesection{sec:used_technologies}, jejichž licence jsou kompatibilní se zvolenou licencí. Zároveň je dostupná pro \textit{Javu} verze 5 a~vyšší.
 
 	\section{Struktura knihovny}
 	\label{sec:library_structure_impl}
@@ -892,7 +892,7 @@
 
 	Pro \textit{gettery} je připraveno generické rozhraní \texttt{Getter}, jehož generický parametr slouží k~určení deklarovaného typu vlastnosti. Analogicky je pro \textit{settery} připraveno generické rozhraní \texttt{Setter}. Tyto rozhraní obsahují užitečné pomocné metody, ale nejdůležitějšími jsou \texttt{get} pro získání a~\texttt{set} pro nastavení hodnoty atributu, které přijímají jako parametr instanci vlastníka atributu (pro statické atributy může být \texttt{null}). Pro vlastnosti s~přímým i~nepřímým přístupem je v~těchto metodách reflexe~\cite{forman:reflection,java:reflection} pro čtení a~zápis hodnot.
 
-	Hlavní inspirací pro návrh a~implementaci výše popsaných rozhraní byla práce s~vlastnostmi z~knihovny \textit{Hibernate ORM}\footnote{\url{http://hibernate.org}}.	
+	%Hlavní inspirací pro návrh a~implementaci výše popsaných rozhraní byla práce s~vlastnostmi z~knihovny \textit{Hibernate ORM}\footnote{\url{http://hibernate.org}}.	
 
 	Během návrhu výše popsaných vlastností bylo zároveň navrženo rozhraní \texttt{Bean}, které slouží jako obecný popis tříd. Obecný popis by měl být vytvářen pouze pro jedinou třídu, tzn. že pokud má třída nějakého rodiče, je nutné pro něj vytvořit samostatný popis. Pro získání popisu rodiče je pak možné využít metodu \texttt{getParent}, která může vracet \texttt{null} v~případě, že třída nemá žádného rodiče, nebo pokud je jejím rodičem knihovní \texttt{Object}. Rozhraní \texttt{Bean} deklaruje metody pro získání vlastností (\texttt{Property}) třídy, kterou popisuje, nebo vlastností z~celé hierarchie tříd, tzn. i~z~rodičovských tříd. Implementací rozhraní \texttt{Bean} je třída \texttt{JopBean}, která může být vytvořena pouze pro popis již existujících objektů, a~která při vytváření popisů jejich vlastností respektuje použití anotace \texttt{@Access} \seesection{sec:using_of_the_library}.
 
