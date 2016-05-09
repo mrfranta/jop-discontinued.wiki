@@ -256,7 +256,7 @@
 		\let\clearpage\relax
 		\thispagestyle{empty}
 
-		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejíž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou vytvářeny podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. Vytvořeným nástrojem je knihovna, která byla navržena a~implementována tak, aby byla schopna, na základě anotací, generovat náhodná data pro primitivní i~komplexní atributy libovolného \textit{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi. Tato~knihovna může nalézt mnohá uplatnění v~testování software a~zároveň nabízí prostor pro její budoucí rozšíření.
+		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejíž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou generovány podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. V rámci této práce byly popsány možnosti generování náhodných dat a jejich aplikace v existujících nástrojích pro generování testovacích dat. Poté byla navržena a implementována knihovna tak, aby byla schopna, na základě anotací, generovat náhodná data pro primitivní i~komplexní atributy libovolného \textit{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi. 
 
 		\chapter*{Abstract}
 		\label{chap:abstract}
@@ -931,14 +931,14 @@
 	\subsection{Populátor objektů}
 	\label{sec:object_populator}
 
-	Populátor objektů je hlavní \texttt{API} celé knihovny jehož metody byly popsány v~kapitole \ref{sec:library_structure}. Pro získání instance (implementace) populátoru je nutné využít statickou třídu \texttt{ObjectPopulatorProvider}, která má jedinou metodu \texttt{getObjectPopulator}. Důvodem použití této třídy je nutnost přípravy všech částí (vrstev) knihovny s~využitím vkládání závislostí \seesection{sec:dependency_injection}.
+	Populátor objektů je hlavní \texttt{API} celé knihovny jehož metody byly popsány v~kapitole \ref{sec:library_structure}. Pro získání instance (implementace) populátoru je nutné využít statickou třídu \texttt{ObjectPopulatorProvider}, která má jedinou metodu \texttt{getObjectPopulator}. Důvodem použití této třídy je nutnost zavedení vkládání závislostí \seesection{sec:dependency_injection}, při kterém dojde k přípravě všech částí knihovny a jejich propojení.
 
 	\bigskip
 	\includelstlisting{jop/ObjectPopulatorExample.java}{Ukázka získání populátoru objektů a~vygenerování 100 instancí objektu člověka (\texttt{Person})}{lst:object_populator_exmaple}{java}
 
 	Princip populátoru je založený na algoritmu popsaném v~kapitole \ref{sec:generating_of_dependent_classes}, ve kterém je využíván graf závislostí, fronta objektů čekajících na vygenerování hodnot apod. Množina těchto prvků byla nazvána kontextem populátoru (rozhraní \texttt{PopulatingContext}). Pro každé volání metod \texttt{populate} nebo \texttt{populateSingle} by měl být vytvářen zcela nový kontext, který je nezávislý na ostatních kontextech, tzn. že populátor může být používán pro paralelní generování objektů. 
 
-	Rozhraní kontextu obsahuje metody, které umožňují práci s~jeho prvky, ale neposkytuje metody pro přímé získání těchto prvků aby nebylo možné narušit jejich integritu. Pro jednotlivé prvky kontextu byly připravena rozhraní:
+	Rozhraní kontextu obsahuje metody, které umožňují práci s~jeho prvky, ale neposkytuje metody pro přímé získání těchto prvků aby nebylo možné narušit jejich integritu. Pro prvky kontextu byla připravena rozhraní:
 
 	\begin{itemize}
 		\item{\texttt{PopulatingQueue} -- fronta obsahující objekty čekající na vygenerování jejich nezávislých atributů.}
@@ -1084,14 +1084,14 @@
 	\subsection{Uživatelské anotace}
 	\label{sec:custom_annotations}
 
-	Během návrhu knihovny byla navržena pouze základní množina anotací, které mohou být užitečné v~mnoha aplikacích. Bohužel tato množina je velice omezená, proto se může stát, že programátor nebo tester bude vyžadovat specifickou anotaci, která není součástí knihovny. Proto byla navržena možnost použití uživatelských anotací, které mohou být použity pro generátory hodnot, populátory hodnot, poskytovatele tříd, atd. Jedinou výjimkou jsou anotace pro strategie generování závislostí, které možnost využití uživatelských anotací nenabízí.
+	Během návrhu knihovny byla navržena pouze základní množina anotací, které mohou být užitečné v~mnoha aplikacích. Bohužel tato množina je velice omezená, a proto se může stát, že programátor či tester bude vyžadovat specifickou anotaci, která není součástí knihovny. Proto byla přidána podpora uživatelských anotací, které mohou být použity pro generátory hodnot, populátory hodnot, poskytovatele tříd, atd. Jedinou výjimkou jsou anotace pro strategie osazení atributů \seesection{sec:populating_strategies}, které možnost uživatelských anotací nenabízí.
 
-	Existují dva způsoby přípravy uživatelských anotací. Následující odstavce budou pro jednoduchost věnovány přípravě uživatelských anotací pro generátory hodnot \seesection{sec:value_generators}, ale mohou být analogicky připraveny i~pro ostatní podporované anotace.
+	Momentálně existují dva způsoby přípravy uživatelských anotací. Následující návody budou pro jednoduchost věnovány přípravě uživatelských anotací pro generátory hodnot \seesection{sec:value_generators}, ale mohou být podle nich analogicky připraveny i~ostatní podporované anotace.
 
 	\subsubsection{Použití anotací \texttt{@CustomXXX}}
 	\label{sec:custom_xxx}
 
-	První možností je využití anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot byla připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující generické rozhraní \texttt{ValueGenerator}. Generátory obecně vyžadují pro generování hodnot parametry, které jsou předány generující metodě v~podobě anotace, kterou je anotován atribut. Typ vyžadovaných parametrů je deklarován v~generickém parametru rozhraní. Pokud generátor nevyžaduje žádné parametry, je možné v~generickém parametru použít pomocnou anotaci \texttt{@EmptyParameters} \seelstlisting{lst:gender_value_generator_example1}, která označuje prázdné parametry .
+	První možností je využití anotace \texttt{@CustomXXX}, kde \texttt{XXX} je název rozhraní, pro který je anotace určena. Pro generátory náhodných hodnot byla připravena anotace \texttt{@CustomValueGenerator}, která má jediný parametr pro určení třídy implementující generické rozhraní \texttt{ValueGenerator}. Generátory obecně vyžadují pro generování hodnot parametry, které jsou předány generující metodě v~podobě anotace, kterou je anotován atribut. Typ vyžadovaných parametrů je deklarován v~generickém parametru rozhraní. Pokud generátor nevyžaduje žádné parametry, je možné v~generickém parametru použít pomocnou anotaci \texttt{@EmptyParameters} \seelstlisting{lst:gender_value_generator_example1}, která označuje prázdné parametry.
 
 	\bigskip
 	\includelstlisting{jop/GenderValueGeneratorExample1.java}{{Ukázka využití uživatelského generátoru hodnot výčtového typu pohlaví, který nevyžaduje parametry}}{lst:gender_value_generator_example1}{java}
@@ -1132,23 +1132,43 @@
 	\subsection{Vkládání závislostí}
 	\label{sec:dependency_injection}
 	
-	Jelikož je knihovna tvořena několika částmi (vrstvami), bylo nutné nalézt způsob, jak tyto vrstvy spojit.
+	Jelikož byla knihovna rozdělena do několika částí, bylo nutné nalézt způsob jejich propojení. Nejvhodnějším řešením je využití techniky vkládání závislostí (anglicky \textit{Dependeny Injection}), což je implementace techniky obrácené kontroly (anglicky \textit{Inversion of Control}). Ta je založena na principu přenesení odpovědnosti za nalezení, konfiguraci a spojení komponent (částí, modulů, vrstev) aplikace na někoho třetího \cite{pichlik:di}. V případě použití techniky vkládání závislostí je tím \textqu{třetím} poskytovatel závislostí.
 
-	Aby nebyla knihovna přímo závislá na žádné implementaci vkládání závislostí, bylo připraveno rozhraní \textit{Injector}, které deklaruje přetíženou metodu \texttt{getInstance} pro získání instance nebo pojmenované instance zadané třídy (může být rozhraní). Další deklarovanou metodou je \texttt{injectMembers}, která by měla zajistit vložení závislostí do již vytvořeného instance. V~případě, že se v~rámci těchto metod vyskytne nějaká chyba, může být vyhozena výjimka \texttt{InjectorException}.
+	\cite{pichlik:di, prasanna:di} obsahují popis a porovnání existujících řešení pro vkládání závislostí, kterými jsou například: \textit{PicoContainer}\footnote{\url{http://picocontainer.com}}, \textit{Google Guice}\footnote{\url{https://github.com/google/guice}}, \textit{Spring framework}\footnote{\url{http://springframework.org}}, \textit{Apache OpenEJB}\footnote{\url{http://openejb.apache.org}}. Pro \texttt{JOP} byl zvolena knihovna \textit{Google Guice} ve verzi 3.0, na které je závislý modul \texttt{jop-impl}, především kvůli její dobré znalosti. Dalším důvodem byla její podpora standardu \texttt{JSR-330}\footnote{\url{https://www.jcp.org/en/jsr/detail?id=330}}, v rámci kterého vznikla velice jednoduchá knihovna \textit{javax.inject}. Ta obsahuje všechny anotace a rozhraní, která jsou využívána pro vkládání závislostí. Na této knihovně je závislý modul \texttt{jop-api}.
 
-\todo{Dokončit...}
+	Nejdůležitější anotací z \texttt{JSR-330} je \texttt{@Inject}, kterou může být anotován konstruktor, metoda či atribut. Umístění této anotace pak určuje způsob vložení závislostí. Podle \cite{pichlik:di, prasanna:di} mohou být závislosti vloženy během konstrukce objektu nebo až po jeho konstrukci s využitím \textit{setterů} či přímým vložením do atributů objektu. 
+
+	Další důležitou anotací je \texttt{@Singleton}, která již byla použita v kapitole~\ref{sec:custom_annotations} v ukázkách implementací uživatelských generátorů hodnot. Slouží k označení třídy jako jedináčka, tzn. že by měla být v rámci vkládání závislostí použita pouze jediná instance anotované třídy.
+
+	Aby nebyla knihovna přímo závislá na zvolené implementaci vkládání závislostí, bylo připraveno rozhraní \textit{Injector} (poskytovatel závislostí), které deklaruje přetíženou metodu \texttt{getInstance} pro získání instance nebo pojmenované instance zadané třídy (může být rozhraní). Další deklarovanou metodou je \texttt{injectMembers}, která by měla zajistit vložení závislostí do již vytvořeného instance. V~případě, že se v~rámci těchto metod vyskytne nějaká chyba, může být vyhozena výjimka \texttt{InjectorException}.   
+
+	Podle \cite{prasanna:di} je vkládání závislostí službou, která musí být před jejím použitím nejprve vytvořena a nastavena. Poté je možné její zavedení, při kterém dojde k přípravě všech komponent a k~jejich propojení. Proces zavedení může být proveden v následujících situacích:
+
+	\begin{itemize} 
+		\item{během startu programu;}
+		\item{na požádání (pokaždé, když je to potřebné);}
+		\item{až v momentě první potřeby.}
+	\end{itemize}
+
+	Pro přípravu a získání poskytovatele závislostí bylo připraveno rozhraní \texttt{InjectorProvider}, které pro jeho získání deklaruje metodu \texttt{get}. Jeho implementací je třída \texttt{InjectorManager}, která má za úkol vytvoření instance poskytovatele závislostí v závislosti na dostupné implementaci, a tuto instanci poskytovat metodou \texttt{get}. Instanci třídy \texttt{InjectorManager} lze získat pouze zavoláním metody \texttt{getInstance}, při kterém tedy dojde k zavedení vkládání závislostí. To znamená, že v knihovně \texttt{JOP} je použita třetí varianta zavádění.
+
+	Jak již bylo uvedeno, během zavedení vkládání závislostí dojde k přípravě všech komponent a k~jejich propojení, které by mělo vytvořit stromovou strukturu. Pokud dojde k vytvoření cyklických závislostí, nemusí být implementace vkládání závislostí schopná tuto strukturu vytvořit. Proto se využívá tzv. vkládání závislostí mimo kontext zavedení, tzn. že některé závislosti jsou vloženy manuálně s využitím poskytovatele závislostí. K tomu je v \texttt{JOP} možné opět využít třídu \texttt{InjectorManager}, která umožňuje využití poskytovatele závislostí mimo kontext zavedení.
+
+	Díky využití techniky vkládání závislostí a použití \textit{Google Guice}, který je konfigurován programově, bylo možné přidat podporu uživatelského rozšiřování knihovny, které je založeno na nahrazování implementací jednotlivých rozhraní. Tento princip byl znázorněn v kapitole \ref{sec:new_annotation}, kde byla využitím souboru \texttt{ioc.properties} nahrazena výchozí implementace rozhraní \texttt{ValueGeneratorFactory} za uživatelsky rozšířenou verzi.
 
 	\subsection{Logování}
 	\label{sec:logging}
 	
 	Všechny činnosti knihovny jsou jsou podrobně logovány, což může sloužit k~odhalení případné chyby v~implementaci či využití knihovny. K~logování bylo využito \textit{commons-logging}\footnote{\url{https://commons.apache.org/proper/commons-logging}} (\texttt{JCL}) ve verzi 1.2, což je \texttt{API}, které podporuje značné množství populárních implementací logování. Jednou z~nich je například velice známé \texttt{log4j}\footnote{\url{https://logging.apache.org}}, které může být využito společně s~\texttt{JOP} v~cílové aplikaci. Avšak díky využití logovacího \texttt{API} je možné využít libovolnou podporovanou implementaci logování.
 
-	\texttt{JCL} poskytuje několik úrovní logování: \texttt{TRACE} (trasovací zpráva), \texttt{DEBUG} (ladící zpráva), \texttt{INFO} (informační zpráva), \texttt{WARN} (varování), \texttt{ERROR} (chybová zpráva) nebo \texttt{FATAL} (zpráva pro fatální chybu). Pokud není využita žádná implementace pro \texttt{JCL}, jsou vypisovány pouze varování, chyby a~fatální chyby do chybové konzole aplikace. V~rámci \texttt{JOP} jsou využívány pouze ladící a~informační zprávy, varování a~chybové zprávy.
+	Podle \cite{apache:jcl} \texttt{JCL} poskytuje několik úrovní logování: \texttt{TRACE} (trasovací zpráva), \texttt{DEBUG} (ladící zpráva), \texttt{INFO} (informační zpráva), \texttt{WARN} (varování), \texttt{ERROR} (chybová zpráva) nebo \texttt{FATAL} (zpráva pro fatální chybu). Pokud není využita žádná implementace pro \texttt{JCL}, jsou vypisovány pouze varování, chyby a~fatální chyby do chybové konzole aplikace. V~rámci \texttt{JOP} jsou využívány pouze ladící a~informační zprávy, varování a~chybové zprávy.
 
 	\subsection{Testy}
 	\label{sec:tests}
 
-	Pro otestování správné funkčnosti implementovaných tříd bylo využito jednotkové testování s~využitím knihovny \textit{jUnit}\footnote{\url{http://junit.org/junit4}} ve verzi 4.12. Ta umožňuje jednoduché testování tříd, které nemají žádné závislosti, ale bohužel většina implementovaných tříd je závislá na ostatních částech knihovny, které jsou do nich vkládány \seesection{sec:dependency_injection}. Jelikož tyto závislosti mají podobu rozhraní, bylo možné využít knihovnu, která umožní jejich \textit{mockování}. Proto byla využita knihovna \textit{jMock}\footnote{\url{http://www.jmock.org}}, která umožňuje snadné propojení s~použitou knihovnou \textit{Google guice} pro vkládání závislostí. Při vytvoření \textit{mocku} rozhraní či (abstraktní) třídy knihovnou \textit{jMock} je vytvořena jejich instance, kterou je možné nastavit jako jejich \textqu{implementaci} pro vložení.
+	Pro otestování správné funkčnosti implementovaných tříd bylo využito jednotkové testování s~využitím knihovny \textit{jUnit}\footnote{\url{http://junit.org/junit4}} ve verzi 4.12. Ta umožňuje jednoduché testování tříd, které nemají žádné závislosti, ale bohužel většina implementovaných tříd je závislá na ostatních částech knihovny, které jsou do nich vkládány \seesection{sec:dependency_injection}. Jelikož tyto závislosti mají podobu rozhraní, bylo možné využít knihovnu, která umožní jejich \textit{mockování}. 
+
+	V~\cite{prasanna:di} je uvedena ukázka \textit{mockování} vkládaných závislostí s využitím knihovny \mbox{\textit{EasyMock}\footnote{\url{http://easymock.org/}}}, avšak kvůli její lepší znalosti byla využita knihovna \textit{jMock}\footnote{\url{http://www.jmock.org}}, která také umožňuje snadné propojení s~použitou knihovnou \textit{Google Guice} pro vkládání závislostí. Při vytvoření \textit{mocku} rozhraní či (abstraktní) třídy knihovnou \textit{jMock} je vytvořena jejich instance, kterou je možné nastavit jako jejich \textqu{implementaci} pro vložení.
 
 	Jelikož knihovna \textit{jMock} vyžaduje \textit{Javu} verze 6, bylo nutné všechny testy přesunout do samostatného pomocného modulu \texttt{jop-tests}, který jako jediný vyžaduje tuto verzi \textit{Javy}. Modul pro testy obsahuje speciální zdrojovou složku \texttt{src/test-helpers/java}, ve které je připravena podpora \textit{Mockování} závislostí a~jejich vkládání do testovaných tříd. Nejdůležitější je abstraktní třída \texttt{AbstractContextTest}, která obsahuje integraci \textit{mockování} závislostí a~měla by být rozšířena všemi testy tříd se závislostmi. Další důležitou třídou je \texttt{MockModule}, v~rámci které lze vytvořit \textit{mockované} závislosti pro vložení.
 

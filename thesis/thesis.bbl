@@ -1,9 +1,16 @@
-\begin{thebibliography}{12}
+\begin{thebibliography}{15}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem{apache:jcl}
+APACHE.
+\newblock Apache Commons Logging -- User Guide.
+\newblock [online], 2014 [cit. 5.~května 2016].
+\newblock Dostupn{\'{e}} z:
+  \url{https://commons.apache.org/proper/commons-logging/guide.html}.
 
 \bibitem{jeneratedata:wiki}
 BARTO, A.
@@ -34,7 +41,7 @@ DIUS.
 \bibitem{forman:reflection}
 FORMAN, I.~R. -- FORMAN, N.
 \newblock \emph{Java Reflection in Action}.
-\newblock Portland~: Manning Publications, 2004.
+\newblock Portland~: Manning Publications Co., 2004.
 \newblock 300 s.
 \newblock ISBN 978-1932394184.
 
@@ -70,6 +77,20 @@ ORACLE.
 \newblock [online], 2015 [cit. 3.~května 2016].
 \newblock Dostupn{\'{e}} z:
   \url{https://docs.oracle.com/javase/tutorial/reflect}.
+
+\bibitem{pichlik:di}
+PICHLíK, R.
+\newblock Dependency Injection Frameworky v Javě.
+\newblock [online], 2009 [cit. 9.~května 2016].
+\newblock Dostupn{\'{e}} z:
+  \url{http://www.slideshare.net/pichlik/dependency-injection-frameworky}.
+
+\bibitem{prasanna:di}
+PRASANNA, D.~R.
+\newblock \emph{Dependency Injection}.
+\newblock Greenwich~: Manning Publications Co., 2009.
+\newblock 330 s.
+\newblock ISBN 978-1933988559.
 
 \bibitem{plumbr:java-versions}
 SALNIKOV-TARNOVSKI, N.
