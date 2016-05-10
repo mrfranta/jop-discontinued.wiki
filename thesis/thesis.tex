@@ -256,14 +256,14 @@
 		\let\clearpage\relax
 		\thispagestyle{empty}
 
-		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejíž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou generovány podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. V~rámci této práce byly popsány možnosti generování náhodných dat a~jejich aplikace v~existujících nástrojích pro generování testovacích dat. Poté byla navržena a~implementována knihovna tak, aby byla schopna, na základě anotací, generovat náhodná data pro primitivní i~komplexní atributy libovolného \textit{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi. 
+		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejichž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou generovány podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. V~rámci teoretické části práce byly popsány principy a~možnosti generování náhodných dat a~existující nástroje umožňující generování testovacích dat. Praktická část je věnována popisu návrhu a implementace knihovny \textit{Java Objects Populator}, která je výsledkem této práce. Knihovna je schopna na základě anotací generovat náhodná data pro primitivní i~komplexní atributy libovolného \textit{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi.
 
 		\chapter*{Abstract}
 		\label{chap:abstract}
 		\thispagestyle{empty}
 
-		\todo{Přeložit...}
-
+		The main goal of this thesis is to create the tool in \textit{Java} that uses random generators for simple preparation of realistic test data. Using of this tool should simplify preparation and maintanance of such data because that are usually time consuming tasks. Random values will be created according to the rules that may be added to class definition in form of annotation. In~theoretical part of this thesis were described methods for generating random values and their principles. Also were described existing tools for generating test data. In practical part were described design and implementation of the library
+\textit{Java Objects Populator} which represents the result of this thesis. The library should be able to set simple or complex attributes of any \textit{Java} object with random data and in some cases also to create graph structures of objects which are connected via references.
 	\endgroup
 		
 	\pagestyle{empty}
@@ -299,7 +299,8 @@
 	\chapter{Generování náhodných dat}
 	\label{chap:random_data}
 
-	\
+	\section{Teorie pravděpodobnosti}
+	\label{sec:probability_theory}
 
 \todo{Napsat...}
 
@@ -349,7 +350,7 @@
 
 	Způsob a~možnosti generování dat jsou velice podobné jako u~knihovny \textit{DataFactory} \seesection{sec:datafactory}. Stejně jako \textit{DataFactory} nepodporuje generování \textit{Java} objektů a~jejich atributů, ale podporuje pouze generování náhodných hodnot, které musí být do atributů nastaveny ručně. 
 
-	Podle \cite{java_faker:doc} \textit{Java Faker} umožňuje generování náhodných jmen, adres, \mbox{e-mailů}, telefonních čísel, barev, dat a~časů, aj. Všechny generované hodnoty, kromě dat a~časů, jsou dostupné pouze v~podobě řetězců. 
+	Podle \cite{java_faker:doc} \textit{Java Faker} umožňuje generování náhodných jmen, adres, telefonních čísel, \mbox{e-mailů},  barev, dat a~časů, aj. Všechny generované hodnoty, kromě dat a~časů, jsou dostupné pouze v~podobě řetězců. 
 
 	\bigskip
 	\includelstlisting{java_faker/JavaFakerExample.java}{Ukázka generování objektu osoby s~využitím knihovny \textit{Java Faker}}{lst:java_faker_example}{java}
