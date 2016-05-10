@@ -834,7 +834,7 @@ FUNCTION {booklet}
   format.authors output
   author format.key output
   new.block
-  format.title "title" output.check
+  format.btitle "title" output.check
   howpublished address new.block.checkb
   howpublished output
   address output
@@ -980,9 +980,26 @@ FUNCTION {mastersthesis}
   format.authors "author" output.check
   author format.key output
   new.block
-  format.title "title" output.check
+  format.btitle "title" output.check
   new.block
-  "Master's thesis" format.thesis.type output.nonnull
+  "Diplomová práce" format.thesis.type output.nonnull
+  school "school" output.check
+  address output
+  format.date "year" output.check
+  format.url output
+  new.block
+  note output
+  fin.entry
+}
+
+FUNCTION {bachelorthesis}
+{ output.bibitem
+  format.authors "author" output.check
+  author format.key output
+  new.block
+  format.btitle "title" output.check
+  new.block
+  "Bakalářská práce" format.thesis.type output.nonnull
   school "school" output.check
   address output
   format.date "year" output.check
