@@ -317,7 +317,6 @@
 	Před samotným popisem principů generování náhodných čísel a~dat je nutné definovat základní pojmy, které budou v~následujících kapitolách používány. Některé pojmy budou pocházejí z~teorie pravděpodobnosti a~matematické statistiky, ale v~rámci této kapitoly budou vysvětleny velice stručně. Hlubší výklad těchto pojmů lze nalézt například v~\cite{kobeda:probabilities}.
 
 
-
 	Pokusy o~generování náhodných čísel počítačem se objevily ihned se vznikem prvních číslicových počítačů. Nejprve šlo o~rozsáhlé tabulky (posloupnosti) čísel uložených na vnější paměti.
 
 	\subsection{Pseudonáhodné generátory náhodných čísel}
@@ -337,7 +336,7 @@
 	\subsection{Generátory využívající konečné automaty}
 	\label{sec:fsa_generators}
 
-	Pro možnost generování řetězců můžeme využít \textit{konečných automatů}, které jsou podle \cite{vais:ti} tvořeny konečným počtem \textit{stavů} spojených \textit{přechody}. Automat má jediný \textit{počáteční stav} a~alespoň jeden \textit{koncový stav}, který je někdy označován jako \textit{přijímací stav}. Pro přechody mezi jednotlivými stavy jsou slouží \textit{vstupní symboly}, a~proto musí každý automat obsahovat definici \textit{přechodové funkce (tabulky)}. Automaty přijímají konečnou množinu vstupních symbolů, která se často nazývá \textit{abeceda}. 
+	Pro možnost generování řetězců můžeme využít \textit{konečných automatů}, které jsou podle \cite{vais:ti} tvořeny konečným počtem \textit{stavů} mezi kterými jsou \textit{přechody}. Automat má jediný \textit{počáteční stav} a~alespoň jeden \textit{koncový stav}, který je někdy označován jako \textit{přijímací stav}. Pro přechody mezi jednotlivými stavy slouží \textit{vstupní symboly}, a~proto musí každý automat obsahovat definici \textit{přechodové funkce (tabulky)}. Automaty přijímají konečnou množinu vstupních symbolů, která se často nazývá \textit{abeceda}. 
 
 	Konečné automaty se před začátkem jejich činnosti nacházejí v~definovaném počátečním stavu. Pro jejich činnost je nutné zadat vstup, který je čten (zpracováván) po jednom symbolu. Po každém přečteném symbolu přejde do stavu daného hodnotou, která v~přechodové tabulce odpovídá aktuálnímu stavu a~přečtenému symbolu. Takto pokračuje do té doby, dokud není přečten celý vstup. Poté podle toho, zda skončil v~některém z~koncových stavů, je rozhodnuto, zda byl zadaný vstup přijat či zamítnut. Množina všech řetězců přijímaných automatem tvoří \textit{regulární jazyk}.
 
@@ -356,7 +355,7 @@
 	\subsection{Generátory využívající trie}
 	\label{sec:trie_generators}
 
-	Pode \cite{mautner:pt} je \textit{trie} kompaktní stromová datová struktura, která je vhodná pro uložení množiny řetězců, kterými mohou být například slova v~textu. Jednotlivé uzly trie obsahují části uloženého řetězce, kde kořen je vždy prázdný, protože je asociován s~prázdným řetězcem. Pokud je trie prohledávána, potom můžeme říct, že v~každém uzlu obsahuje všechny podřetězce, kterými může pokračovat řetězec v~dosud prohledané cestě. Všichni následníci uzlu mají společný \textit{prefix}, který je shodný s~řetězcem přiřazeným k~danému uzlu. Struktura trie je znázorněna na obrázku \ref{fig:trie}.
+	Podle \cite{mautner:pt} je \textit{trie} kompaktní stromová datová struktura, která je vhodná pro uložení množiny řetězců, kterými mohou být například slova v~textu. Jednotlivé uzly trie obsahují části uloženého řetězce, kde kořen je vždy prázdný, protože je asociován s~prázdným řetězcem. Pokud je trie prohledávána, potom můžeme říct, že v~každém uzlu obsahuje všechny podřetězce, kterými může pokračovat řetězec v~dosud prohledané cestě. Všichni následníci uzlu mají společný \textit{prefix}, který je shodný s~řetězcem přiřazeným k~danému uzlu. Struktura trie je znázorněna na obrázku \ref{fig:trie}.
 
 	\begin{figure}[!htmb]
 		\begin{center}
@@ -377,7 +376,7 @@
 
 	Nejjednodušším příkladem je generování s~hloubkou~1, při kterém je využita tabulka udávající pravděpodobnost pro kombinaci dvou po sobě jdoucích písmen (např. písmeno \textqu{h} následující \textqu{t} s~pravděpodobností 0.0253, \textqu{x} následující \textqu{t} s~pravděpodobností 0.0001, atd.).
 
-	Generátory pracují podobným způsobem jako konečné automaty \seesection{sec:fsa_generators}, kde je každý stav určen posledním písmenem vygenerovaného slova a~pravděpodobnost přechodu do dalšího stavu (resp. pravděpodobnost dalšího vygenerovaného písmene) je určena z~tabulky pravděpodobností pro kombinace písmen \seefigure{fig:markov_chains}. Při použití vyšších hloubek je stav určen posledními dvěma, třemi,\ldots posledními písmeny vygenerovaného slova. To ale velice rychle vede k~větší velikosti pravděpodobnostní tabulky, proto není možné zvyšovat hloubku do nekonečna.
+	Generátory pracují podobným způsobem jako konečné automaty \seesection{sec:fsa_generators}, kde je každý stav určen posledním písmenem vygenerovaného slova a~pravděpodobnost přechodu do dalšího stavu (resp. pravděpodobnost dalšího vygenerovaného písmene) je určena z~tabulky pravděpodobností pro kombinace písmen \seefigure{fig:markov_chains}. Při použití vyšších hloubek je stav určen posledními $n$ písmeny vygenerovaného slova, kde $n$ je hloubka generování. To ale velice rychle vede k~větší velikosti pravděpodobnostní tabulky, proto není možné zvyšovat hloubku do nekonečna.
 
 	\begin{figure}[!htmb]
 		\begin{center}
