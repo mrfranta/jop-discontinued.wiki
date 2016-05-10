@@ -240,7 +240,7 @@
 	\thispagestyle{empty}
 	Prohlašuji, že jsem diplomovou práci vypracoval samostatně a~výhradně s~použitím citovaných pramenů.
 	\vskip 1.5em
-	V Plzni dne \today
+	V~Plzni dne \today
 	\vskip 0.7em
 	\hskip 9cm \DocAuthor
 	
@@ -292,7 +292,7 @@
 
 	Proto vznikla tato práce, jejíž cílem je návrh a~implementace knihovny, která bude schopna vygenerovat (náhodná) data pro atributy libovolného \emph{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi, v~závislosti na pravidlech, která jsou součástí definice tříd v~podobě anotací u~jednotlivých atributů. Tím by mělo dojít k~eliminaci manuálních příprav testovacích dat a~problémů s~tím souvisejících.
 
-	V rámci teoretické části jsou popsány metody generování náhodných čísel a~dat, které bude možné využít během návrhu a~implementace knihovny. Dále jsou popsány existující nástroje a~techniky pro generování náhodných testovacích dat. Praktická část je zaměřena na samotný návrh a~implementaci knihovny pro automatické generování testovacích dat na základě anotací. Závěr praktické části bude věnován možnostem dalšího rozšíření implementované knihovny a~možnostem jejího praktického využití při testování software.
+	V~rámci teoretické části jsou popsány metody generování náhodných čísel a~dat, které bude možné využít během návrhu a~implementace knihovny. Dále jsou popsány existující nástroje a~techniky pro generování náhodných testovacích dat. Praktická část je zaměřena na samotný návrh a~implementaci knihovny pro automatické generování testovacích dat na základě anotací. Závěr praktické části bude věnován možnostem dalšího rozšíření implementované knihovny a~možnostem jejího praktického využití při testování software.
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -311,15 +311,12 @@
 
 	%Pokusy o~generování náhodných čísel počítačem se objevily ihned se vznikem prvních číslicových počítačů. Většina progr
 
-
-
 	\section{Základní pojmy}
 	\label{sec:basic_terms}
 
 	Před samotným popisem principů generování náhodných čísel a~dat je nutné definovat základní pojmy, které budou v~následujících kapitolách používány. Některé pojmy budou pocházejí z~teorie pravděpodobnosti a~matematické statistiky, ale v~rámci této kapitoly budou vysvětleny velice stručně. Hlubší výklad těchto pojmů lze nalézt například v~\cite{kobeda:probabilities}.
 
-	\section{Generátory náhodných čísel}
-	\label{sec:random_numbers_generator}
+
 
 	Pokusy o~generování náhodných čísel počítačem se objevily ihned se vznikem prvních číslicových počítačů. Nejprve šlo o~rozsáhlé tabulky (posloupnosti) čísel uložených na vnější paměti.
 
@@ -327,13 +324,18 @@
 	\label{sec:pseudo_random_generators}
 }
 
+	\section{Generátory náhodných čísel}
+	\label{sec:random_numbers_generator}
+
+\todo{Dokončit... generování z~tabulek, reálné generátory, pseudonáhodné generátory, kongruentní lineární metody}
+
 	\section{Generátory textových dat}
 	\label{sec:text_generators}
 
 	Generování řetězců je běžným problémem, který lze jednoduše vyřešit generováním náhodného řetězce o~zadané či náhodné délce, při kterém bude použito diskrétní rovnoměrné rozložení pravděpodobnosti výskytu každého znaku ze zadané abecedy. Bohužel takto generované řetězce nejsou příliš použitelné, protože nepředstavují žádná slova ani věty z~žádného jazyka (nejsou realistické). Zároveň nemají žádnou strukturu (formát), a~proto je není možné použít například pro barevné kódy, IP~adresy, atd. Proto je vhodnější využití pokročilejších metod pro generování náhodných řetězců, které budou popsány v~následujících kapitolách.
 
-	\subsection{Konečné automaty a~regulární výrazy}
-	\label{sec:fsa_and_regexp}
+	\subsection{Generátory využívající konečné automaty}
+	\label{sec:fsa_generators}
 
 	Pro možnost generování řetězců můžeme využít \textit{konečných automatů}, které jsou podle \cite{vais:ti} tvořeny konečným počtem \textit{stavů} spojených \textit{přechody}. Automat má jediný \textit{počáteční stav} a~alespoň jeden \textit{koncový stav}, který je někdy označován jako \textit{přijímací stav}. Pro přechody mezi jednotlivými stavy jsou slouží \textit{vstupní symboly}, a~proto musí každý automat obsahovat definici \textit{přechodové funkce (tabulky)}. Automaty přijímají konečnou množinu vstupních symbolů, která se často nazývá \textit{abeceda}. 
 
@@ -351,8 +353,8 @@
 
 	První možností využití tohoto způsobu generování je ruční sestavení automatu, jehož přechodová funkce bude použita pro generování náhodných řetězců. Další možností je pak využití tzv. \textit{Regulárních výrazů}, které slouží k~popisu množin řetězců (např. čísla SZP, IP adresy, atd.), tzn. že tvoří regulární jazyk. Tyto výrazy lze pak převést na konečný automat, jehož přechodová tabulka může být použita výše uvedeným algoritmem pro generování náhodných řetězců. Využití regulárních výrazů má výhodu v~tom, že jsou dostupné ve většině programovacích jazyků či textových nástrojů, tzn. že jsou hojně využívány.
 
-	\subsection{Trie}
-	\label{sec:trie}
+	\subsection{Generátory využívající trie}
+	\label{sec:trie_generators}
 
 	Pode \cite{mautner:pt} je \textit{trie} kompaktní stromová datová struktura, která je vhodná pro uložení množiny řetězců, kterými mohou být například slova v~textu. Jednotlivé uzly trie obsahují části uloženého řetězce, kde kořen je vždy prázdný, protože je asociován s~prázdným řetězcem. Pokud je trie prohledávána, potom můžeme říct, že v~každém uzlu obsahuje všechny podřetězce, kterými může pokračovat řetězec v~dosud prohledané cestě. Všichni následníci uzlu mají společný \textit{prefix}, který je shodný s~řetězcem přiřazeným k~danému uzlu. Struktura trie je znázorněna na obrázku \ref{fig:trie}.
 
@@ -364,28 +366,28 @@
 		\end{center}
 	\end{figure}
 
-	Trie svojí strukturou mohou připomínat konečné automaty \seesection{sec:fsa_and_regexp}, ale na rozdíl od automatů neobsahují cykly. Díky tomu bude generování náhodných řetězců z~trie o~mnoho jednodušší. Jedinou úlohou generátoru je náhodné procházení stromu od kořene k~jednotlivým listům, tzn. že v~každém uzlu bude jeho hodnota uložena do generovaného řetězce a~bude vybrán náhodný uzel, do kterého bude generátor pokračovat. Jako zastavovací podmínka může sloužit maximální délka řetězce, maximální zanoření v~trii apod. Algoritmus generování může být ukončen v~libovolném uzlu trie nebo při dosažení listového uzlu. Trie také může obsahovat v~jednotlivých uzlech informaci, zda je v~nich ukončeno uložené slovo. Potom algoritmus generování může být ukončen pouze v~takto označených uzlech. 
+	Trie svojí strukturou mohou připomínat konečné automaty \seesection{sec:fsa_generators}, ale na rozdíl od automatů neobsahují cykly. Díky tomu bude generování náhodných řetězců z~trie o~mnoho jednodušší. Jedinou úlohou generátoru je náhodné procházení stromu od kořene k~jednotlivým listům, tzn. že v~každém uzlu bude jeho hodnota uložena do generovaného řetězce a~bude vybrán náhodný uzel, do kterého bude generátor pokračovat. Jako zastavovací podmínka může sloužit maximální délka řetězce, maximální zanoření v~trii apod. Algoritmus generování může být ukončen v~libovolném uzlu trie nebo při dosažení listového uzlu. Trie také může obsahovat v~jednotlivých uzlech informaci, zda je v~nich ukončeno uložené slovo. Potom algoritmus generování může být ukončen pouze v~takto označených uzlech. 
 
-	\subsection{Markovovy řetězce}
-	\label{sec:markov_chains}
+	\subsection{Generátory využívající Markovovy řetězce}
+	\label{sec:markov_chains_generators}
 
 	V~posledních letech došlo k~velkému rozvoji využití \textit{Markovovo řetězců} pro modelování přirozeného jazyka na úrovni písmen \cite{rosenfeld:lang_modeling} nebo slov \cite{wallach:lang_modeling}. Také mohou být využity pro modelování formálních jazyků \cite{proswell:tml}. I~přesto, že je většina řešení zaměřena především na problém rozpoznávání řeči, mohou být stejné modely použity pro generování náhodných textů či řetězců. Několik příkladů takových generátorů lze snadno najít na internetu\footnote{Například: \url{http://ben.akrin.com/?p=779}}.
 
-	Generátory založené na Markovovo řetězcích obvykle využívají \textit{korpus}, který slouží k určení pravděpodobnosti výskytu písmene následujícího jiné písmeno nebo sekvenci písmen, která jej předchází \cite{bremaud:markov_chains}. Počet písmen, podle kterých je určována pravděpodobnost výskytu dalšího písmene, je označován jako \textit{hloubka} generování. 
+	Generátory založené na Markovovo řetězcích obvykle využívají \textit{korpus}, který slouží k~určení pravděpodobnosti výskytu písmene následujícího jiné písmeno nebo sekvenci písmen, která jej předchází \cite{bremaud:markov_chains}. Počet písmen, podle kterých je určována pravděpodobnost výskytu dalšího písmene, je označován jako \textit{hloubka} generování. 
 
-	Nejjednodušším příkladem je generování s hloubkou~1, při kterém je využita tabulka udávající pravděpodobnost pro kombinaci dvou po sobě jdoucích písmen (např. písmeno \textqu{h} následující \textqu{t} s pravděpodobností 0.0253, \textqu{x} následující \textqu{t} s pravděpodobností 0.0001, atd.).
+	Nejjednodušším příkladem je generování s~hloubkou~1, při kterém je využita tabulka udávající pravděpodobnost pro kombinaci dvou po sobě jdoucích písmen (např. písmeno \textqu{h} následující \textqu{t} s~pravděpodobností 0.0253, \textqu{x} následující \textqu{t} s~pravděpodobností 0.0001, atd.).
 
-	Generátory pracují podobným způsobem jako konečné automaty \seesection{sec:fsa_and_regexp}, kde je každý stav určen posledním písmenem vygenerovaného slova a pravděpodobnost přechodu do dalšího stavu (resp. pravděpodobnost dalšího vygenerovaného písmene) je určena z tabulky pravděpodobností pro kombinace písmen \seefigure{fig:markov_chains}. Při použití vyšších hloubek je stav určen posledními dvěma, třemi,\ldots posledními písmeny vygenerovaného slova. To ale velice rychle vede k větší velikosti pravděpodobnostní tabulky, proto není možné zvyšovat hloubku do nekonečna.
+	Generátory pracují podobným způsobem jako konečné automaty \seesection{sec:fsa_generators}, kde je každý stav určen posledním písmenem vygenerovaného slova a~pravděpodobnost přechodu do dalšího stavu (resp. pravděpodobnost dalšího vygenerovaného písmene) je určena z~tabulky pravděpodobností pro kombinace písmen \seefigure{fig:markov_chains}. Při použití vyšších hloubek je stav určen posledními dvěma, třemi,\ldots posledními písmeny vygenerovaného slova. To ale velice rychle vede k~větší velikosti pravděpodobnostní tabulky, proto není možné zvyšovat hloubku do nekonečna.
 
 	\begin{figure}[!htmb]
 		\begin{center}
 			\includegraphics[scale=1.0]{markov_chains}
-			\caption{Graf pro Markovovo řetězec s pravděpodobnostmi mezi přechody mezi stavy \textit{A}, \textit{B} a \textit{C}}
+			\caption{Graf pro Markovovo řetězec s~pravděpodobnostmi mezi přechody mezi stavy \textit{A}, \textit{B} a~\textit{C}}
 			\label{fig:markov_chains}
 		\end{center}
 	\end{figure}
 
-	Pro ukázku významu hloubky byly připraveny příklady, které obsahují vygenerovaná slova z anglického korpusu s využitím různých hloubek:
+	Pro ukázku významu hloubky byly připraveny příklady, které obsahují vygenerovaná slova z~anglického korpusu s~využitím různých hloubek:
 
 	\begin{description}[leftmargin=2.5cm,style=nextline]
 		\item[Hloubka 1]	\textit{willine w angusat leseakefry rilfrarean cykly icet st ce drns}
@@ -394,12 +396,12 @@
 		\item[Hloubka 4]	\textit{hange push cause healthy sign housers stop hollow little circle}
 	\end{description}
 
-	Z této ukázky je vidět, že s vyšší hloubkou se začínají generovat skutečná anglická slova, protože tabulka pravděpodobností neobsahuje pouze páry písmen, ale obsahuje skutečná slova nebo části slov, které mají délku podle zvolené hloubky.
+	Z~této ukázky je vidět, že s~vyšší hloubkou se začínají generovat skutečná anglická slova, protože tabulka pravděpodobností neobsahuje pouze páry písmen, ale obsahuje skutečná slova nebo části slov, které mají délku podle zvolené hloubky.
 
-	\subsection{Slovníky}
-	\label{sec:dictionaries}
+	\subsection{Generátory využívající slovníky}
+	\label{sec:dictionary_generators}
 
-	Nejvíce používanou metodou pro \textqu{generování} náhodných řetězů je vyžití slovníků, které obvykle mají podobu tabulky. Výběr náhodného řetězce pak může být zcela náhodný nebo podle zadaných pravděpodobností výskytu. Pokud jsou využity pravděpodobnosti výskytu hodnot, potom je princip generování založen na kategorickém rozložení pravděpodobnosti.
+	Nejvíce používanou metodou pro \textqu{generování} náhodných řetězů je využití slovníků, které obvykle mají podobu tabulky. Výběr náhodného řetězce pak může být zcela náhodný nebo podle zadaných pravděpodobností výskytu. Pokud jsou využity pravděpodobnosti výskytu hodnot, potom je princip generování založen na kategorickém rozložení pravděpodobnosti.
 
 	Pro kategorické generování hodnot je nejprve nutné, aby součet pravděpodobností výskytu byl vždy roven 1, a~proto musí být tyto hodnoty normalizovány. Poté mohou být všechny řetězce s~nenulovou pravděpodobností rozloženy na interval $[0, 1]$ \seefigure{fig:dictionary_interval}. Pro výběr náhodného řetězce je pak nutné vygenerování náhodného čísla právě z~intervalu $[0, 1)$, které bude použito pro výběr řetězce, jehož intervalu náleží vygenerované číslo. 
 
@@ -413,7 +415,7 @@
 
 	Na obrázku \ref{fig:dictionary_interval} je znázorněno rozložení tří hodnot, které mají pravděpodobnosti výskytu: \textqu{První} (0.25), \textqu{Druhá} (0.5) a~\textqu{Třetí} (0.25). Hodnoty byly rozloženy na následující intervaly: \textqu{První} $[0, 0.25)$, \textqu{Druhá} $[0.25, 0.75)$ a~\textqu{Třetí} $[0.75, 1.0]$. Pokud generátor náhodných čísel vrátí například hodnotu 0.4, potom bude vybrána hodnota \textqu{Druhá}. 
 
-	Jak je vidět z~výše uvedeného příkladu, je tento princip \textqu{generování} náhodných řetězců velice jednoduchý a~může být použit pro libovolný způsob uložení slovníků, které mohou být uloženy v~\textit{hašovací tabulce} \cite{mautner:pt}, \textit{trii} \seesection{sec:trie} nebo \textit{seznamu} \cite{mautner:pt}.
+	Jak je vidět z~výše uvedeného příkladu, je tento princip \textqu{generování} náhodných řetězců velice jednoduchý a~může být použit pro libovolný způsob uložení slovníků, které mohou být uloženy v~\textit{hašovací tabulce} \cite{mautner:pt}, \textit{trii} \seesection{sec:trie_generators} nebo \textit{seznamu} \cite{mautner:pt}.
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -422,7 +424,7 @@
 
 	Před samotným návrhem a~implementací této práce bylo nejprve nutné najít a~prozkoumat již existující řešení pro generování náhodných testovacích dat, která by mohla být použita jako inspirace během návrhu nebo využita či rozšířena během implementace.
 
-	V současné době existuje mnoho nástrojů umožňujících generování komplexních testovacích dat, ale většinou jsou primárně určeny pro testování webových služeb a~umožňují pouze vytváření datových souborů ve formátech \texttt{JSON}, \texttt{CSV}, \texttt{XML}, aj. Tyto soubory je poté nutné načíst, zpracovat a~výsledná data poté nastavit do atributů \textit{Java} objektů.
+	V~současné době existuje mnoho nástrojů umožňujících generování komplexních testovacích dat, ale většinou jsou primárně určeny pro testování webových služeb a~umožňují pouze vytváření datových souborů ve formátech \texttt{JSON}, \texttt{CSV}, \texttt{XML}, aj. Tyto soubory je poté nutné načíst, zpracovat a~výsledná data poté nastavit do atributů \textit{Java} objektů.
 
 	Tato kapitola bude především zaměřena na řešení, která umožňují automatické nebo alespoň poloautomatické generování náhodných \textit{Java} objektů a~jejich atributů. Pro každé řešení bude uveden obecný popis funkcionality a~možností využití, základní informace o~projektu, jeho klady a~zápory a~případně bude uvedena krátká ukázka. V~příloze \ref{chap:existing_tools} je uvedena souhrnná tabulka s~obecnými informacemi o~jednotlivých řešení.
 
@@ -718,7 +720,7 @@
 
 	Celkem existují dva druhy závislostí, které mohou ovlivnit generování dat. Nejjednodušší z~nich je závislost atributu na jednom nebo více dalších atributech ze stejné třídy. Tato situace může nastat i~v~případě, kdy generování není rekurzivní a~všechny reference na objekty jsou nastaveny na \texttt{null}. Složitější situace nastává pro závislosti atributů na jiných objektech nebo na jejich atributech. Tato situace může nastat pouze v~případě, kdy je generování rekurzivní a~jsou generovány atributy obsahující reference na jiné objekty. Potom je během generování nutné zajistit, aby všechny reference na ostatní objekty byly nastaveny tak, aby mohly být všechny závislé atributy vyřešeny.
 
-	V současném návrhu může být atribut závislý pouze na atributech ze stejné třídy nebo atributech objektů, které jsou přímo referované z~třídy. Atributy nemohou být závislé na volání libovolných metod ze stejné či referované třídy, protože by metody mohly využívat některé atributy, jejichž hodnota ještě nebyla nastavena. O~těchto omezení bylo rozhodnuto především proto, aby bylo možné snadno určit pořadí generování atributů pouze na základě jejich deklarací a~anotací. V~opačném případě by byla nutná analýza zdrojových kódů metod nebo grafu závislostí mezi objekty.
+	V~současném návrhu může být atribut závislý pouze na atributech ze stejné třídy nebo atributech objektů, které jsou přímo referované z~třídy. Atributy nemohou být závislé na volání libovolných metod ze stejné či referované třídy, protože by metody mohly využívat některé atributy, jejichž hodnota ještě nebyla nastavena. O~těchto omezení bylo rozhodnuto především proto, aby bylo možné snadno určit pořadí generování atributů pouze na základě jejich deklarací a~anotací. V~opačném případě by byla nutná analýza zdrojových kódů metod nebo grafu závislostí mezi objekty.
 
 	Na obrázku \ref{fig:dependencies} je uveden příklad závislostí mezi objekty. Atributy třídy \texttt{Class1} mohou být závislé na atributech \texttt{attr1} a~\texttt{attr2} z~třídy \texttt{Class1} a~na atributu \texttt{attr1} z~třídy \texttt{Class2}. Atributy z~tříd \texttt{Class3} a~\texttt{Class4} nejsou dostupné.
 
@@ -733,7 +735,7 @@
 	\subsection{Závislosti v~rámci jedné třídy}
 	\label{sec:dependencies_within_one_class}
 
-	V případě závislostí v~rámci jedné třídy je určení pořadí generovaných atributů velice jednoduché a~bude prováděno následujícím způsobem:
+	V~případě závislostí v~rámci jedné třídy je určení pořadí generovaných atributů velice jednoduché a~bude prováděno následujícím způsobem:
 
 	\begin{enumerate}
 		\item{Vytvoří se množina všech atributů $A$ a~prázdná množina atributů $N$.}
@@ -856,7 +858,7 @@
 	Každý atribut může být anotován maximálně jednou anotací pro generování hodnot. Pokud atribut není anotován žádnou anotací, bude ignorován stejně jako při použití anotace \texttt{@Ignore} \seesection{sec:strategy_ignore}. Anotace generátorů mohou být libovolně kombinovány s~anotacemi populátorů atributů, které budou popsány v~kapitole \ref{sec:populators_and_anotations}.
 
 	\subsection{Číselné generátory}
-	\label{sec:number_generators}
+	\label{sec:number_generators_design}
 	
 	\textit{Java} umožňuje generování náhodných čísel, ale obsahuje pouze omezený počet generátorů s~různými rozděleními pravděpodobnosti. Aktuálně podporuje pouze diskrétní rovnoměrné rozdělení pro kladné celočíselné hodnoty od 0 do jejich maximální hodnoty (např. \texttt{Integer.MAX\_VALUE}). Pro desetinné hodnoty podporuje generování pouze na intervalu $[0, 1)$ se spojitým rovnoměrným či normálním (Gaussovo) rozdělením. 
 
@@ -890,29 +892,33 @@
 	\includelstlisting{jop/CategoricalGeneratorExample.java}{Ukázka finálního návrhu anotace pro kategorický generátor a~anotace pro populátor číselných hodnot}{lst:categorical_generator_example}{java}
 
 	\subsection{Textové generátory}
-	\label{sec:text_generators}
+	\label{sec:text_generators_design}
 
-\todo{Dokončit podle kapitoly generování náhodných dat...}
+	Možnosti generování textových dat (řetězců) byly popsány v~kapitole \ref{sec:text_generators}. V~této kapitole budou popsány podporované generátory a~jejich anotace.
 
-\comment{
-	\subsubsection{Jazykově založené generátory}
-	\label{sec:planguage_based_text_generators}
+	\subsubsection{Generátor využívající Markovovy řetězce}
+	\label{sec:markov_generator}
+	
+	Princip tohoto generátoru byl popsán v~kapitole \ref{sec:markov_chains_generators}. Anotace pro generátor bude mít parametr \texttt{corpus} pro určení cesty k~souboru obsahující korpus generátoru (soubor obsahující pravděpodobnostní tabulky). Cesta bude moct být absolutní či relativní. Pokud cesta bude relativní vůči \texttt{classpath}, bude možné použít prefix \texttt{"classpath:"}. Dalším parametrem bude \texttt{depth}, který bude nepovinný a~bude sloužit k~určení hloubky generování. Kvůli rostoucí složitosti generování bude podporována maximální hloubka 4. Posledním parametrem bude nepovinný \texttt{maxLen}, který bude určovat maximální délku vygenerovaného řetězce. V~pravděpodobnostní tabulce je za konec slova obvykle považován speciální znak, ale protože pravděpodobnost ukončení slova je vždy dána předchozími znaky a~ne délkou generovaného slova, mohou být generována nepřirozeně dlouhá slova. Proto je lepší omezit maximální délku generovaného řetězce.
+	
+	\bigskip
+	\includelstlisting{jop/MarkovChainExample.java}{Ukázka anotace pro generátor řetězců využívající Markovovy řetězce}{lst:markov_chain_example}{java}
+	
+	\subsubsection{Generátor využívající regulární výraz}
+	\label{sec:regexp_generator}
 
-	\todo{Dokončit...}
-
-	\subsubsection{Generátory založené na vzorech}
-	\label{sec:pattern_based_text_generators}
-
-	\todo{Dokončit...}
-
-	\subsubsection{Kategorický generátor}
-	\label{sec:categorical_generator}
-
-	 \textit{Java} umožňuje v~anotacích deklarovat parametry jako pole řetězců či číselných hodnot s~dynamickou velikostí. Díky tomu je možné pro generování náhodných řetězců připravit generátor s~kategorickým rozdělením, který by vracel hodnoty v~závislosti na zadaných pravděpodobností. Anotace pro tento generátor bude mít povinný parametr pro pole řetězců a~nepovinný parametr pro pole pravděpodobností výskytu hodnot. Aby bylo zjištěno, že součet pravděpodobností bude vždy roven 1, budou hodnoty pravděpodobností normalizovány generátorem.
+	Princip tohoto generátoru byl popsán v~kapitole \ref{sec:fsa_generators}. Anotace pro generátor bude mít parametr \texttt{value} pro určení regulárního výrazu a~nepovinný parametr \texttt{maxLen} pro určen maximální délky vygenerovaného řetězce. Určení maximální délky může být důležité v~případě, kdy regulární výraz je schopen generovat pouze delší řetězce než je možné do atributu uložit. Generování je tak vždy ukončeno při dosažení maximální délky řetězce nebo náhodně při dosažení některého s~koncových stavů automatu pro regulární výraz.
 
 	\bigskip
-	\includelstlisting{jop/RandomStringExample.java}{Ukázka anotace pro kategorický generátor řetězců}{lst:random_string_example}{java}
-}
+	\includelstlisting{jop/RegularExpressionExample.java}{Ukázka anotace pro generátor řetězců využívající regulární výraz}{lst:regular_expression_example}{java}
+
+	\subsubsection{Generátor využívající slovník}
+	\label{sec:categorical_generator}
+
+	 \textit{Java} umožňuje v~anotacích deklarovat parametry jako pole řetězců či číselných hodnot s~dynamickou velikostí. Díky tomu je možné pro generování náhodných řetězců připravit generátor založený na slovníku \seesection{sec:dictionary_generators}. Anotace bude mít povinný parametr pro pole řetězců (slovník) a~nepovinný parametr pro pole pravděpodobností výskytu hodnot. Aby bylo zjištěno, že součet pravděpodobností bude vždy roven 1, budou hodnoty pravděpodobností normalizovány generátorem.
+
+	\bigskip
+	\includelstlisting{jop/RandomStringExample.java}{Ukázka anotace pro generátor řetězců využívající slovník}{lst:random_string_example}{java}
 
 	\subsection{Ostatní generátory}
 	\label{sec:other_generators}
@@ -923,7 +929,8 @@
 
 	Do této skupiny generátorů by mohl být zařazen generátor výčtových typů, který by využíval kategorické rozdělení \seelstlisting{lst:enumeration_example}, ale bohužel \textit{Java} neumožňuje deklaraci obecného výčtového typu v~parametrech anotací. Kvůli tomu není jednoduché připravit obecnou anotaci pro všechny výčtové typy. Jedinou možností by byla anotace, která by obsahovala parametr pro jména konstant, třídu výčtového typu a~pravděpodobnosti jednotlivých konstant. Bohužel tento způsob není moc vhodný, protože v~případě změny názvu některé konstanty se tato změna nepropíše do řetězcových názvů v~anotaci. Z~tohoto důvodu nebyla připravena žádná anotace pro výčtové typy, ale je zde možnost, aby si jí uživatel připravil sám pro daný druh výčtového typu.
 
-	\bigskip
+	%\bigskip
+	\newpage % WARN!
 	\includelstlisting{jop/EnumerationExample.java}{Ukázka navrhované anotace pro výčtové typy}{lst:enumeration_example}{java}
 
 	Stejný problém nastává pro anotace pro konstanty objektů, které by pro generování využívaly kategorické rozdělení. Příkladem by mohla být anotace pro generování barev třídy \texttt{java.awt.Color} podle konstant, které tato třída obsahuje \seelstlisting{lst:object_example}. Bohužel i~zde \textit{Java} neumožňuje v~parametrech anotací používat objekty, a~proto by tyto konstanty musely být referovány pouze podle jejich jména. To přináší stejné problémy jako u~návrhu anotace pro výčtové typy.
@@ -934,7 +941,7 @@
 	\section{Populátory a~jejich anotace}
 	\label{sec:populators_and_anotations}
 
-	Populátory hodnot atributů vznikly během návrhu anotací pro číselné generátory \seesection{sec:number_generators}, protože bylo zvažováno automatické ořezávání vygenerovaných hodnot na definiční obor datového typu atributu (např. na hodnotu \texttt{byte}). To by ovšem znamenalo, že by generátory musely mít znalost o~deklaraci atributů a~musely by řešit jak vygenerovanou hodnotu oříznout na cílový datový typ. Kvůli zachování jednoduchosti generátorů vznikly populátory, které jsou primárně určeny k~formátování a~osazování dat do atributů.
+	Populátory hodnot atributů vznikly během návrhu anotací pro číselné generátory \seesection{sec:number_generators_design}, protože bylo zvažováno automatické ořezávání vygenerovaných hodnot na definiční obor datového typu atributu (např. na hodnotu \texttt{byte}). To by ovšem znamenalo, že by generátory musely mít znalost o~deklaraci atributů a~musely by řešit jak vygenerovanou hodnotu oříznout na cílový datový typ. Kvůli zachování jednoduchosti generátorů vznikly populátory, které jsou primárně určeny k~formátování a~osazování dat do atributů.
 
 	Populátory mají k~dispozici všechny informace o~anotovaných atributech, proto mohou být využity ke generování komplexnějších hodnot, formátování vygenerovaných hodnot, k~převodu hodnot do jiných datových typů, apod. Zároveň je jejich hlavním úkolem uložit hodnotu do atributu.
 
@@ -943,7 +950,7 @@
 	\subsection{Číselné hodnoty}
 	\label{sec:number_value}
 
-	Během návrhu číselných generátorů \seesection{sec:number_generators} byl navržen populátor číselných hodnot, který umožňuje omezení číselných hodnot na zadaný interval. Zároveň umožňuje automatickém ořezávání číselných hodnot na definiční obor datového typu atributu popř. datového typu zadaného jako parametr.
+	Během návrhu číselných generátorů \seesection{sec:number_generators_design} byl navržen populátor číselných hodnot, který umožňuje omezení číselných hodnot na zadaný interval. Zároveň umožňuje automatickém ořezávání číselných hodnot na definiční obor datového typu atributu popř. datového typu zadaného jako parametr.
 
 	\bigskip
 	\includelstlisting{jop/NumberValueExample.java}{Ukázka použití anotace \texttt{@NumberValue} pro osazení výšky osoby}{lst:number_value_example}{java}
@@ -1332,7 +1339,7 @@
 	\subsubsection{Přidání podpory anotací z~\textit{API for JavaBean validation}}
 	\label{sec:java_bean_validation_support}
 
-	V dnešní době existuje velké množství aplikací (především webových), které využívají anotace pro validaci hodnot atributů. Kvůli jejich hojnému využití došlo k~jejich standardizování v~podobě \textit{API for JavaBean validation}\footnote{\url{http://beanvalidation.org/1.1/spec}}. Jelikož konkurenční řešení \textit{RandomBeans} \seesection{sec:random_beans} a~\textit{PoDaM} \seesection{sec:podam} již mají podporu těchto anotací, bylo by vhodné ji implementovat také do \texttt{JOP}. Jejich podpora by nejspíš musela být integrována v~podobě populátoru hodnot \seesection{sec:property_populators}.
+	V~dnešní době existuje velké množství aplikací (především webových), které využívají anotace pro validaci hodnot atributů. Kvůli jejich hojnému využití došlo k~jejich standardizování v~podobě \textit{API for JavaBean validation}\footnote{\url{http://beanvalidation.org/1.1/spec}}. Jelikož konkurenční řešení \textit{RandomBeans} \seesection{sec:random_beans} a~\textit{PoDaM} \seesection{sec:podam} již mají podporu těchto anotací, bylo by vhodné ji implementovat také do \texttt{JOP}. Jejich podpora by nejspíš musela být integrována v~podobě populátoru hodnot \seesection{sec:property_populators}.
 
 	\subsubsection{Rozšíření možností vyhledávání instancí}
 	\label{sec:extended_instance_matching_support}
