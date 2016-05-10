@@ -256,7 +256,7 @@
 		\let\clearpage\relax
 		\thispagestyle{empty}
 
-		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejichž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou generovány podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. V~rámci teoretické části práce byly popsány principy a~možnosti generování náhodných dat a~existující nástroje umožňující generování testovacích dat. Praktická část je věnována popisu návrhu a implementace knihovny \textit{Java Objects Populator}, která je výsledkem této práce. Knihovna je schopna na základě anotací generovat náhodná data pro primitivní i~komplexní atributy libovolného \textit{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi.
+		Hlavním cílem této práce je vytvoření nástroje v~\textit{Javě}, který bude využívat náhodné generátory a~umožní snadné generování realistických testovacích dat, jejichž příprava a~údržba je obvykle časově náročná. Náhodné hodnoty budou generovány podle pravidel, které mohou být přidány do definic tříd v~podobě anotací. V~rámci teoretické části práce byly popsány principy a~možnosti generování náhodných dat a~existující nástroje umožňující generování testovacích dat. Praktická část je věnována popisu návrhu a~implementace knihovny \textit{Java Objects Populator}, která je výsledkem této práce. Knihovna je schopna na základě anotací generovat náhodná data pro primitivní i~komplexní atributy libovolného \textit{Java} objektu a~případně i~vytvořit graf objektů, které jsou navzájem propojeny referencemi.
 
 		\chapter*{Abstract}
 		\label{chap:abstract}
@@ -299,10 +299,121 @@
 	\chapter{Generování náhodných dat}
 	\label{chap:random_data}
 
-	\section{Teorie pravděpodobnosti}
-	\label{sec:probability_theory}
+	Podle \cite{racek:probabilities_models} se pokusy o~generování náhodných dat počítačem objevily ihned se vznikem prvních číslicových počítačů. Tehdy se jednalo pouze o~generování náhodných čísel, nicméně všechny metody pro generování náhodných dat jsou dodnes založeny na náhodných číslech. 
 
-\todo{Napsat...}
+	Proto bude tato kapitola především zaměřená na popis metod a~možností generování náhodných čísel. Dále budou popsány metody generování náhodných řetězců, především kvůli požadavkům na jejich strukturu či realističnost. Generování ostatních druhů dat není nutné zdlouhavě popisovat, protože je závislé na jejich struktuře a~bude založeno, jak již bylo uvedeno, na generování náhodných čísel.
+
+	\comment {
+\cite{racek:probabilities_models}
+\cite{trunec:monte_carlo}
+\cite{kobeda:probabilities}
+\cite{mikulka:bp}
+
+	%Pokusy o~generování náhodných čísel počítačem se objevily ihned se vznikem prvních číslicových počítačů. Většina progr
+
+
+
+	\section{Základní pojmy}
+	\label{sec:basic_terms}
+
+	Před samotným popisem principů generování náhodných čísel a~dat je nutné definovat základní pojmy, které budou v~následujících kapitolách používány. Některé pojmy budou pocházejí z~teorie pravděpodobnosti a~matematické statistiky, ale v~rámci této kapitoly budou vysvětleny velice stručně. Hlubší výklad těchto pojmů lze nalézt například v~\cite{kobeda:probabilities}.
+
+	\section{Generátory náhodných čísel}
+	\label{sec:random_numbers_generator}
+
+	Pokusy o~generování náhodných čísel počítačem se objevily ihned se vznikem prvních číslicových počítačů. Nejprve šlo o~rozsáhlé tabulky (posloupnosti) čísel uložených na vnější paměti.
+
+	\subsection{Pseudonáhodné generátory náhodných čísel}
+	\label{sec:pseudo_random_generators}
+}
+
+	\section{Generátory textových dat}
+	\label{sec:text_generators}
+
+	Generování řetězců je běžným problémem, který lze jednoduše vyřešit generováním náhodného řetězce o~zadané či náhodné délce, při kterém bude použito diskrétní rovnoměrné rozložení pravděpodobnosti výskytu každého znaku ze zadané abecedy. Bohužel takto generované řetězce nejsou příliš použitelné, protože nepředstavují žádná slova ani věty z~žádného jazyka (nejsou realistické). Zároveň nemají žádnou strukturu (formát), a~proto je není možné použít například pro barevné kódy, IP~adresy, atd. Proto je vhodnější využití pokročilejších metod pro generování náhodných řetězců, které budou popsány v~následujících kapitolách.
+
+	\subsection{Konečné automaty a~regulární výrazy}
+	\label{sec:fsa_and_regexp}
+
+	Pro možnost generování řetězců můžeme využít \textit{konečných automatů}, které jsou podle \cite{vais:ti} tvořeny konečným počtem \textit{stavů} spojených \textit{přechody}. Automat má jediný \textit{počáteční stav} a~alespoň jeden \textit{koncový stav}, který je někdy označován jako \textit{přijímací stav}. Pro přechody mezi jednotlivými stavy jsou slouží \textit{vstupní symboly}, a~proto musí každý automat obsahovat definici \textit{přechodové funkce (tabulky)}. Automaty přijímají konečnou množinu vstupních symbolů, která se často nazývá \textit{abeceda}. 
+
+	Konečné automaty se před začátkem jejich činnosti nacházejí v~definovaném počátečním stavu. Pro jejich činnost je nutné zadat vstup, který je čten (zpracováván) po jednom symbolu. Po každém přečteném symbolu přejde do stavu daného hodnotou, která v~přechodové tabulce odpovídá aktuálnímu stavu a~přečtenému symbolu. Takto pokračuje do té doby, dokud není přečten celý vstup. Poté podle toho, zda skončil v~některém z~koncových stavů, je rozhodnuto, zda byl zadaný vstup přijat či zamítnut. Množina všech řetězců přijímaných automatem tvoří \textit{regulární jazyk}.
+
+	\begin{figure}[!htmb]
+		\begin{center}
+			\includegraphics[scale=1.0]{fsa}
+			\caption{Ukázka konečného automatu akceptujícího lichý počet \textqu{a} a~sudý počet \textqu{b}}
+			\label{fig:fsa}
+		\end{center}
+	\end{figure}
+
+	Pro samotné generování řetězců je tedy možné využít přechodovou funkci (tabulku) libovolného konečného automatu. Generátor začne v~počátečním stavu automatu a~bude postupně přecházet podle přechodové tabulky do libovolných dosažitelných stavů. Generovaný řetězec je tedy postupně skládán ze symbolů, které by bylo nutné použít k~jednotlivým náhodným přechodům. Generování lze ukončit v~případě, kdy se automat nachází ve svém koncovém stavu. Ale jelikož některé automaty obsahují tzv. \textit{absorpční stavy}, které nelze opustit žádným symbolem, je vhodné zavedení omezující podmínky. Ta může určovat například maximální délku řetězce.
+
+	První možností využití tohoto způsobu generování je ruční sestavení automatu, jehož přechodová funkce bude použita pro generování náhodných řetězců. Další možností je pak využití tzv. \textit{Regulárních výrazů}, které slouží k~popisu množin řetězců (např. čísla SZP, IP adresy, atd.), tzn. že tvoří regulární jazyk. Tyto výrazy lze pak převést na konečný automat, jehož přechodová tabulka může být použita výše uvedeným algoritmem pro generování náhodných řetězců. Využití regulárních výrazů má výhodu v~tom, že jsou dostupné ve většině programovacích jazyků či textových nástrojů, tzn. že jsou hojně využívány.
+
+	\subsection{Trie}
+	\label{sec:trie}
+
+	Pode \cite{mautner:pt} je \textit{trie} kompaktní stromová datová struktura, která je vhodná pro uložení množiny řetězců, kterými mohou být například slova v~textu. Jednotlivé uzly trie obsahují části uloženého řetězce, kde kořen je vždy prázdný, protože je asociován s~prázdným řetězcem. Pokud je trie prohledávána, potom můžeme říct, že v~každém uzlu obsahuje všechny podřetězce, kterými může pokračovat řetězec v~dosud prohledané cestě. Všichni následníci uzlu mají společný \textit{prefix}, který je shodný s~řetězcem přiřazeným k~danému uzlu. Struktura trie je znázorněna na obrázku \ref{fig:trie}.
+
+	\begin{figure}[!htmb]
+		\begin{center}
+			\includegraphics[scale=1.0]{trie}
+			\caption{Ukázka struktury trie pro anglická slova \textit{bear}, \textit{sell}, \textit{stock}, \textit{bull}, \textit{buy}, \textit{bid}, \textit{bell}, \textit{stop}}
+			\label{fig:trie}
+		\end{center}
+	\end{figure}
+
+	Trie svojí strukturou mohou připomínat konečné automaty \seesection{sec:fsa_and_regexp}, ale na rozdíl od automatů neobsahují cykly. Díky tomu bude generování náhodných řetězců z~trie o~mnoho jednodušší. Jedinou úlohou generátoru je náhodné procházení stromu od kořene k~jednotlivým listům, tzn. že v~každém uzlu bude jeho hodnota uložena do generovaného řetězce a~bude vybrán náhodný uzel, do kterého bude generátor pokračovat. Jako zastavovací podmínka může sloužit maximální délka řetězce, maximální zanoření v~trii apod. Algoritmus generování může být ukončen v~libovolném uzlu trie nebo při dosažení listového uzlu. Trie také může obsahovat v~jednotlivých uzlech informaci, zda je v~nich ukončeno uložené slovo. Potom algoritmus generování může být ukončen pouze v~takto označených uzlech. 
+
+	\subsection{Markovovy řetězce}
+	\label{sec:markov_chains}
+
+	V~posledních letech došlo k~velkému rozvoji využití \textit{Markovovo řetězců} pro modelování přirozeného jazyka na úrovni písmen \cite{rosenfeld:lang_modeling} nebo slov \cite{wallach:lang_modeling}. Také mohou být využity pro modelování formálních jazyků \cite{proswell:tml}. I~přesto, že je většina řešení zaměřena především na problém rozpoznávání řeči, mohou být stejné modely použity pro generování náhodných textů či řetězců. Několik příkladů takových generátorů lze snadno najít na internetu\footnote{Například: \url{http://ben.akrin.com/?p=779}}.
+
+	Generátory založené na Markovovo řetězcích obvykle využívají \textit{korpus}, který slouží k určení pravděpodobnosti výskytu písmene následujícího jiné písmeno nebo sekvenci písmen, která jej předchází \cite{bremaud:markov_chains}. Počet písmen, podle kterých je určována pravděpodobnost výskytu dalšího písmene, je označován jako \textit{hloubka} generování. 
+
+	Nejjednodušším příkladem je generování s hloubkou~1, při kterém je využita tabulka udávající pravděpodobnost pro kombinaci dvou po sobě jdoucích písmen (např. písmeno \textqu{h} následující \textqu{t} s pravděpodobností 0.0253, \textqu{x} následující \textqu{t} s pravděpodobností 0.0001, atd.).
+
+	Generátory pracují podobným způsobem jako konečné automaty \seesection{sec:fsa_and_regexp}, kde je každý stav určen posledním písmenem vygenerovaného slova a pravděpodobnost přechodu do dalšího stavu (resp. pravděpodobnost dalšího vygenerovaného písmene) je určena z tabulky pravděpodobností pro kombinace písmen \seefigure{fig:markov_chains}. Při použití vyšších hloubek je stav určen posledními dvěma, třemi,\ldots posledními písmeny vygenerovaného slova. To ale velice rychle vede k větší velikosti pravděpodobnostní tabulky, proto není možné zvyšovat hloubku do nekonečna.
+
+	\begin{figure}[!htmb]
+		\begin{center}
+			\includegraphics[scale=1.0]{markov_chains}
+			\caption{Graf pro Markovovo řetězec s pravděpodobnostmi mezi přechody mezi stavy \textit{A}, \textit{B} a \textit{C}}
+			\label{fig:markov_chains}
+		\end{center}
+	\end{figure}
+
+	Pro ukázku významu hloubky byly připraveny příklady, které obsahují vygenerovaná slova z anglického korpusu s využitím různých hloubek:
+
+	\begin{description}[leftmargin=2.5cm,style=nextline]
+		\item[Hloubka 1]	\textit{willine w angusat leseakefry rilfrarean cykly icet st ce drns}
+		\item[Hloubka 2]	\textit{deas corty compappowl eappanite bent drat thead fly me}
+		\item[Hloubka 3]	\textit{lip broken fearly earinter yest cruel seasure inst collow femal}
+		\item[Hloubka 4]	\textit{hange push cause healthy sign housers stop hollow little circle}
+	\end{description}
+
+	Z této ukázky je vidět, že s vyšší hloubkou se začínají generovat skutečná anglická slova, protože tabulka pravděpodobností neobsahuje pouze páry písmen, ale obsahuje skutečná slova nebo části slov, které mají délku podle zvolené hloubky.
+
+	\subsection{Slovníky}
+	\label{sec:dictionaries}
+
+	Nejvíce používanou metodou pro \textqu{generování} náhodných řetězů je vyžití slovníků, které obvykle mají podobu tabulky. Výběr náhodného řetězce pak může být zcela náhodný nebo podle zadaných pravděpodobností výskytu. Pokud jsou využity pravděpodobnosti výskytu hodnot, potom je princip generování založen na kategorickém rozložení pravděpodobnosti.
+
+	Pro kategorické generování hodnot je nejprve nutné, aby součet pravděpodobností výskytu byl vždy roven 1, a~proto musí být tyto hodnoty normalizovány. Poté mohou být všechny řetězce s~nenulovou pravděpodobností rozloženy na interval $[0, 1]$ \seefigure{fig:dictionary_interval}. Pro výběr náhodného řetězce je pak nutné vygenerování náhodného čísla právě z~intervalu $[0, 1)$, které bude použito pro výběr řetězce, jehož intervalu náleží vygenerované číslo. 
+
+	\begin{figure}[!htmb]
+		\begin{center}
+			\includegraphics[scale=1.0]{dictionary_interval}
+			\caption{Ukázka rozložení hodnot na intervalu $[0,1]$}
+			\label{fig:dictionary_interval}
+		\end{center}
+	\end{figure}
+
+	Na obrázku \ref{fig:dictionary_interval} je znázorněno rozložení tří hodnot, které mají pravděpodobnosti výskytu: \textqu{První} (0.25), \textqu{Druhá} (0.5) a~\textqu{Třetí} (0.25). Hodnoty byly rozloženy na následující intervaly: \textqu{První} $[0, 0.25)$, \textqu{Druhá} $[0.25, 0.75)$ a~\textqu{Třetí} $[0.75, 1.0]$. Pokud generátor náhodných čísel vrátí například hodnotu 0.4, potom bude vybrána hodnota \textqu{Druhá}. 
+
+	Jak je vidět z~výše uvedeného příkladu, je tento princip \textqu{generování} náhodných řetězců velice jednoduchý a~může být použit pro libovolný způsob uložení slovníků, které mohou být uloženy v~\textit{hašovací tabulce} \cite{mautner:pt}, \textit{trii} \seesection{sec:trie} nebo \textit{seznamu} \cite{mautner:pt}.
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -355,7 +466,7 @@
 	\bigskip
 	\includelstlisting{java_faker/JavaFakerExample.java}{Ukázka generování objektu osoby s~využitím knihovny \textit{Java Faker}}{lst:java_faker_example}{java}
 
-	Pro generování náhodných textových hodnot jsou využity slovníky, které podporují vízejazyčnost, kde každý jazyk má svůj vlastní slovník. Na rozdíl od \textit{DataFactory} jsou tyto slovníky uloženy v~\texttt{YAML}\footnote{Snadno čitelný formát pro serializaci strukturovaných dat.} souborech nacházejících se uvnitř \texttt{JAR} souboru knihovny. Aktuálně je podporováno 40 jazyků, ale bohužel český jazyk mezi ně nepatří i přesto, že například slovenský jazyk podporován je. Je zde však možnost vytvoření vlastního slovníku pro podporovaný či nepodporovaný jazyk. Tento slovník (v~\texttt{YAML} souboru) musí být uložen do kořenové složky \texttt{classpath}.
+	Pro generování náhodných textových hodnot jsou využity slovníky, které podporují vízejazyčnost, kde každý jazyk má svůj vlastní slovník. Na rozdíl od \textit{DataFactory} jsou tyto slovníky uloženy v~\texttt{YAML}\footnote{Snadno čitelný formát pro serializaci strukturovaných dat.} souborech nacházejících se uvnitř \texttt{JAR} souboru knihovny. Aktuálně je podporováno 40 jazyků, ale bohužel český jazyk mezi ně nepatří i~přesto, že například slovenský jazyk podporován je. Je zde však možnost vytvoření vlastního slovníku pro podporovaný či nepodporovaný jazyk. Tento slovník (v~\texttt{YAML} souboru) musí být uložen do kořenové složky \texttt{classpath}.
 
 	\bigskip
 	\includelstlisting{java_faker/JavaFakerCS.yml}{Ukázka definice českého slovníku pro knihovnu \textit{Java Faker}}{lst:java_faker_dictionary}{other}	

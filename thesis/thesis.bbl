@@ -1,4 +1,4 @@
-\begin{thebibliography}{19}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -24,6 +24,13 @@ BERGMANN, V.
 \newblock \emph{Feed4JUnit}, 2014 [cit. 27.~dubna 2016].
 \newblock Dostupn{\'{e}} z: \url{http://databene.org/feed4junit.html}.
 
+\bibitem{bremaud:markov_chains}
+BREMAUD, P.
+\newblock \emph{Markov Chains: Gibbs Fields, Monte Carlo Simulation, and
+  Queues}.
+\newblock Springer, 2008.
+\newblock ISBN 978-0387985091.
+
 \bibitem{random-data-generator:doc}
 BUCKLAND, R.
 \newblock random-data-generator.
@@ -36,12 +43,6 @@ DIUS.
 \newblock Java-faker: Brings the popular ruby faker gem to Java.
 \newblock [online], 2016 [cit. 25.~dubna 2016].
 \newblock Dostupn{\'{e}} z: \url{http://dius.github.io/java-faker}.
-
-\bibitem{trunec:monte_carlo}
-DříMAL, J. -- TRUNEC, D. -- BRABLEC, A.
-\newblock \emph{Úvod do metody Monte Carlo}.
-\newblock [online], Brno, 2006 [cit. 10. května 2016].
-\newblock Dostupn{\'{e}} z: \url{http://www.physics.muni.cz/~trunec/mc.pdf}.
 
 \bibitem{forman:reflection}
 FORMAN, I.~R. -- FORMAN, N.
@@ -60,10 +61,11 @@ KEEN, B.
 \newblock \emph{Data Generator}, 2016 [cit. 26.~dubna 2016].
 \newblock Dostupn{\'{e}} z: \url{http://benkeen.github.io/generatedata}.
 
-\bibitem{mikulka:bp}
-MIKULKA, Z.
-\newblock \emph{Generátory náhodných čísel}.
-\newblock Bakalářská práce, Vysoké učení technické v Brně, 2008.
+\bibitem{mautner:pt}
+MAUTNER, P.
+\newblock Programovac{\'{i}} techniky.
+\newblock [online], 2016 [cit. 10.~května 2016].
+\newblock Dostupn{\'{e}} z: \url{http://www.kiv.zcu.cz/~mautner/Pt/}.
 
 \bibitem{java:annotations}
 ORACLE.
@@ -100,6 +102,12 @@ PRASANNA, D.~R.
 \newblock 330 s.
 \newblock ISBN 978-1933988559.
 
+\bibitem{proswell:tml}
+PROWELL, S.~J.
+\newblock TML: A description language for Markov chain usage models.
+\newblock \emph{Information and Software Technology}. 2000, Volume 42, Issue
+  12, s.~835--844.
+
 \bibitem{racek:probabilities_models}
 RACEK, S. -- ROUB\'{i}N, M.
 \newblock \emph{Pravd\v{e}podobnostn\'{i} modely po\v{c}\'{i}ta\v{c}\r{u}}.
@@ -107,12 +115,12 @@ RACEK, S. -- ROUB\'{i}N, M.
 \newblock 154 s.
 \newblock ISBN 80-7082-300-3.
 
-\bibitem{kobeda:probabilities}
-REIF, J. -- KOBEDA, Z.
-\newblock \emph{\'{U}vod do pravd\v{e}podobnosti a spolehlivosti}.
-\newblock Plze\v{n}~: Západo\v{c}eská unirverzita, 2000.
-\newblock 111 s.
-\newblock ISBN 80-7082-702-5.
+\bibitem{rosenfeld:lang_modeling}
+ROSENFELD, R.
+\newblock Two decades of statistical language modeling: where do we go from
+  here?
+\newblock \emph{Proceedings of the IEEE}. 2002, Volume 88, Issue 8,
+  s.~1270--1278.
 
 \bibitem{plumbr:java-versions}
 SALNIKOV-TARNOVSKI, N.
@@ -126,5 +134,17 @@ TEDONE, M.
 \newblock \emph{podam}.
 \newblock Jemos, 2015 [cit. 28.~dubna 2016].
 \newblock Dostupn{\'{e}} z: \url{http://mtedone.github.io/podam/}.
+
+\bibitem{vais:ti}
+VAIS, V.
+\newblock Teoretická informatika.
+\newblock [online], 2016 [cit. 10.~května 2016].
+\newblock Dostupn{\'{e}} z: \url{http://home.zcu.cz/~vais}.
+
+\bibitem{wallach:lang_modeling}
+WALLACH, H.~M.
+\newblock Topic modeling: beyond bag-of-words.
+\newblock \emph{ICML '06 Proceedings of the 23rd international conference on
+  Machine learning}. 2006, s.~ 977--984.
 
 \end{thebibliography}
