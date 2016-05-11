@@ -303,7 +303,7 @@
 
 	Proto bude tato kapitola především zaměřená na popis metod a~možností generování náhodných čísel. Dále budou popsány metody generování náhodných textových dat především kvůli požadavkům na jejich strukturu či realističnost. Generování ostatních druhů dat není nutné zdlouhavě popisovat, protože je závislé na jejich struktuře a~bude převážně založeno, jak již bylo uvedeno, na generátorech náhodných čísel. V~kapitole se mohou objevit pojmy a~věty z~teorie pravděpodobnosti a~matematické statistiky. Jejich popis je možné nalézt v~\cite{kobeda:probabilities}.
 
-	\section{Genrování náhodných čísel}
+	\section{Generování náhodných čísel}
 	\label{sec:random_numbers_generator}
 
 	Generování náhodných čísel je využíváno v~různých aplikacích, kde je kladen důraz na proměnlivost systému. Ať už jde o~šifrování, počítačové simulace nebo hazardní hry, potřebujeme v~aplikacích často používat náhodná čísla nebo alespoň čísla, která se jako náhodná tváří. Tato kapitola tedy bude zaměřena na popis využívaných metod k~jejich generování.
@@ -318,7 +318,7 @@
 	\subsection{Fyzikální metody}
 	\label{sec:real_rng}
 	
-	Podle \cite{trunec:monte_carlo} je nejjednodušším způsobem generování čísel vrhání hracích kostek nebo házejí mincí, avšak tyto metody není možné reálně využít pro generování čísel v~počítačích. Vhodnější metodou je využití tzv. \textit{fyzikálního generátoru}, který může být součástí počítače nebo může být připojený například jako periferie. Ten generuje v~potřebný okamžik náhodné číslo, které je založené na analýze náhodných fyzikálních jevů, jako jsou například radioaktivní rozpad prvků, šum elektronických zařízení atd. I~přesto, že je počítač deterministickým zařízením, probíhá v~něm mnoho \textqu{náhodných} jevů, které jsou ovlivněny aktivitou jeho uživatele. Příkladem může být pohyb kurzoru po obrazovce, prodleva mezi stisky kláves, pohyb hlaviček disku, výše příkonu, teplota procesu apod. Mnoho z~těchto vlastností lze v~moderních počítačích sledovat a~využít pro generování náhodných hodnot.
+	Podle \cite{trunec:monte_carlo} je nejjednodušším způsobem generování čísel vrhání hracích kostek nebo házení mincí, avšak tyto metody není možné reálně využít pro generování čísel v~počítačích. Vhodnější metodou je využití tzv. \textit{fyzikálního generátoru}, který může být součástí počítače nebo může být připojený například jako periferie. Ten generuje v~potřebný okamžik náhodné číslo, které je založené na analýze náhodných fyzikálních jevů, jako jsou například radioaktivní rozpad prvků, šum elektronických zařízení atd. I~přesto, že je počítač deterministickým zařízením, probíhá v~něm mnoho \textqu{náhodných} jevů, které jsou ovlivněny aktivitou jeho uživatele. Příkladem může být pohyb kurzoru po obrazovce, prodleva mezi stisky kláves, pohyb hlaviček disku, výše příkonu, teplota procesu apod. Mnoho z~těchto vlastností lze v~moderních počítačích sledovat a~využít pro generování náhodných hodnot.
 
 	Generátory náhodných čísel založené na těchto fyzikálních metodách se často nazývají \textit{Pravé generátory náhodných čísel} (zkratka \texttt{TRNG}). Tato metoda je primárně využívána v~zařízeních, kde je kladen důraz na skutečnou náhodu (např. herní automaty). Kromě výhody v~podobě zcela náhodných čísel přináší tato metoda podle \cite{trunec:monte_carlo} řadu nevýhod. Nejzávažnější je to, že není možné opakovaně získat stejnou posloupnost náhodných čísel. Další nevýhodou je to, že okamžiky, při kterých v~zařízení vznikají náhodné hodnoty, se obvykle liší od okamžiků, kdy je skutečně potřebujeme. Proto se může snadno stát, že budeme čekat na vygenerování nového náhodného čísla.
 
@@ -351,7 +351,7 @@
 
 	\begin{itemize}
 		\item{\textbf{Metoda inverzní transformace} -- umožňuje \textit{transformaci} náhodných čísel $Y$ s~normalizovaným rovnoměrným rozdělením na čísla $X$ zadaná distribuční funkcí $F(x)$ jejich pravděpodobnostního rozdělení. Tzn. že generátorem normalizovaného rovnoměrného rozdělení vyrobíme konkrétní hodnotu $y$ a~transformujeme ji na odpovídající $x$ podle vzorce $X = F^{-1}(Y)$ \cite{racek:probabilities_models}.}
-		\item{\textbf{Vylučovací metoda} -- experimentální metoda při které je vyžadována znalost funkce hustoty pravděpodobnosti $f(x)$. Během hledání náhodné hodnoty jsou generovány náhodné body v~dvourozměrném prostoru (souřadnici $x$ z~definičního oboru a~$y$ z~oboru hodnot funkce), které se testují, zda leží pod křivkou funkce $f(x)$. Pokud ano, je vrácena vrácena náhodná hodnota $x$.}
+		\item{\textbf{Vylučovací metoda} -- experimentální metoda, při které je vyžadována znalost funkce hustoty pravděpodobnosti $f(x)$. Během hledání náhodné hodnoty jsou generovány náhodné body v~dvourozměrném prostoru (souřadnici $x$ z~definičního oboru a~$y$ z~oboru hodnot funkce), které se testují, zda leží pod křivkou funkce $f(x)$. Pokud ano, je vrácena náhodná hodnota $x$.}
 		\item{\textbf{Centrální limitní věta pro normální rozdělení} -- \cite{racek:probabilities_models} tvrdí, že součet náhodných čísel s~libovolným rozdělením má asymptoticky normální rozdělení se střední hodnotou a~rozptylem danými součtem stejných hodnot a~rozptylů pravděpodobnostních rozdělení prvků součtu. S~využitím této věty lze odvodit například vzorec pro generátor náhodných čísel s~normálním (Gaussovým) rozdělení.}
 	\end{itemize}
 
@@ -364,9 +364,9 @@
 	\subsection{Generátory využívající konečné automaty}
 	\label{sec:fsa_generators}
 
-	Pro možnost generování řetězců můžeme využít \textit{konečných automatů}, které jsou podle \cite{vais:ti} tvořeny konečným počtem \textit{stavů} mezi kterými jsou \textit{přechody}. Automat má jediný \textit{počáteční stav} a~alespoň jeden \textit{koncový stav}, který je někdy označován jako \textit{přijímací stav}. Pro přechody mezi jednotlivými stavy slouží \textit{vstupní symboly}, a~proto musí každý automat obsahovat definici \textit{přechodové funkce (tabulky)}. Automaty přijímají konečnou množinu vstupních symbolů, která se často nazývá \textit{abeceda}. Na obrázku \ref{fig:fsa} je ukázka znázornění konečného automatu.
+	Pro možnost generování řetězců můžeme využít \textit{konečných automatů}, které jsou podle \cite{vais:ti} tvořeny konečným počtem \textit{stavů}, mezi kterými jsou \textit{přechody}. Automat má jediný \textit{počáteční stav} a~alespoň jeden \textit{koncový stav}, který je někdy označován jako \textit{přijímací stav}. Pro přechody mezi jednotlivými stavy slouží \textit{vstupní symboly}, a~proto musí každý automat obsahovat definici \textit{přechodové funkce (tabulky)}. Automaty přijímají konečnou množinu vstupních symbolů, která se často nazývá \textit{abeceda}. Na obrázku \ref{fig:fsa} je ukázka znázornění konečného automatu.
 
-	Konečné automaty se před začátkem jejich činnosti nacházejí v~definovaném počátečním stavu. Pro jejich činnost je nutné zadat vstup, který je čten (zpracováván) po jednom symbolu. Po každém přečteném symbolu přejde do stavu daného hodnotou, která v~přechodové tabulce odpovídá aktuálnímu stavu a~přečtenému symbolu. Takto pokračuje do té doby, dokud není přečten celý vstup. Poté podle toho, zda skončil v~některém z~koncových stavů, je rozhodnuto, zda byl zadaný vstup přijat či zamítnut. Množina všech řetězců přijímaných automatem tvoří \textit{regulární jazyk}.
+	Konečné automaty se před začátkem jejich činnosti nacházejí v~definovaném počátečním stavu. Pro jejich činnost je nutno zadat vstup, který je čten (zpracováván) po jednom symbolu. Po každém přečteném symbolu přejde do stavu daného hodnotou, která v~přechodové tabulce odpovídá aktuálnímu stavu a~přečtenému symbolu. Takto pokračuje do té doby, dokud není přečten celý vstup. Poté podle toho, zda skončil v~některém z~koncových stavů, je rozhodnuto, zda byl zadaný vstup přijat či zamítnut. Množina všech řetězců přijímaných automatem tvoří \textit{regulární jazyk}.
 
 	Pro samotné generování řetězců je tedy možné využít přechodovou funkci (tabulku) libovolného konečného automatu. Generátor začne v~počátečním stavu automatu a~bude náhodně přecházet podle přechodové tabulky do libovolných dosažitelných stavů. Generovaný řetězec je tedy postupně skládán ze symbolů, které by bylo nutné použít k~jednotlivým náhodným přechodům. Generování lze náhodně ukončit v~případě, kdy se automat nachází ve svém koncovém stavu. Další možností ukončení generování je zavedením omezující podmínky (např. pro maximální délku generovaného řetězce). 
 
@@ -409,7 +409,7 @@
 	\begin{figure}[!htmb]
 		\begin{center}
 			\includegraphics[scale=1.0]{markov_chains}
-			\caption{Graf pro Markovovo řetězec s~pravděpodobnostmi mezi přechody mezi stavy \textit{A}, \textit{B} a~\textit{C}}
+			\caption{Graf pro Markovův řetězec s~pravděpodobnostmi mezi přechody mezi stavy \textit{A}, \textit{B} a~\textit{C}}
 			\label{fig:markov_chains}
 		\end{center}
 	\end{figure}
