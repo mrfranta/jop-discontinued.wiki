@@ -313,6 +313,8 @@
 
 	Podle \cite{racek:probabilities_models} byla jedna z~prvních metod používaných pro generování náhodných čísel založena na využití rozsáhlých tabulek (posloupností) čísel. \cite{trunec:monte_carlo} uvádí, že v~historii byla publikována celá řada takovýchto tabulek, kde některé z~nich byly vytvořeny s~využitím čísel ze sčítání lidu, z~telefonních seznamů apod. Nejrozsáhlejší tabulky (milión dekadických náhodných číslic), které byly pořízeny s~využitím tzv \textit{elektronické rulety}, byly publikovány společností \textit{RAND} (přibližně v~roce 1955).
 
+	\newpage % WARN
+
 	V mnohých aplikacích je běžně vyžadováno velké množství náhodných čísel, někdy i~v~řádech desítek až stovek tisíc. Pro uchování takového množství náhodných čísel spolu s~programem a~dalšími daty často nestačila operační paměť i~velkých počítačů. Proto byly tabulky uloženy na vnějších pamětí (diskety, disky atd.). To však vede k~nutnosti komunikace mezi vnitřní a~vnější pamětí počítače, která značně zpomaluje generování čísel. Už jenom zavedení těchto tabulek do paměti počítače je zdlouhavá záležitost. Navíc se může stát, že program bude vyžadovat víc náhodných čísel než obsahují tabulky. Proto není využívání náhodných tabulek příliš vhodnou metodou pro generování náhodných čísel.
 
 	\subsection{Fyzikální metody}
@@ -320,13 +322,16 @@
 	
 	Podle \cite{trunec:monte_carlo} je nejjednodušším způsobem generování čísel vrhání hracích kostek nebo házení mincí, avšak tyto metody není možné reálně využít pro generování čísel v~počítačích. Vhodnější metodou je využití tzv. \textit{fyzikálního generátoru}, který může být součástí počítače nebo může být připojený například jako periferie. Ten generuje v~potřebný okamžik náhodné číslo, které je založené na analýze náhodných fyzikálních jevů, jako jsou například radioaktivní rozpad prvků, šum elektronických zařízení atd. I~přesto, že je počítač deterministickým zařízením, probíhá v~něm mnoho \textqu{náhodných} jevů, které jsou ovlivněny aktivitou jeho uživatele. Příkladem může být pohyb kurzoru po obrazovce, prodleva mezi stisky kláves, pohyb hlaviček disku, výše příkonu, teplota procesu apod. Mnoho z~těchto vlastností lze v~moderních počítačích sledovat a~využít pro generování náhodných hodnot.
 
-	Generátory náhodných čísel založené na těchto fyzikálních metodách se často nazývají \textit{Pravé generátory náhodných čísel} (zkratka \texttt{TRNG}). Tato metoda je primárně využívána v~zařízeních, kde je kladen důraz na skutečnou náhodu (např. herní automaty). Kromě výhody v~podobě zcela náhodných čísel přináší tato metoda podle \cite{trunec:monte_carlo} řadu nevýhod. Nejzávažnější je to, že není možné opakovaně získat stejnou posloupnost náhodných čísel. Další nevýhodou je to, že okamžiky, při kterých v~zařízení vznikají náhodné hodnoty, se obvykle liší od okamžiků, kdy je skutečně potřebujeme. Proto se může snadno stát, že budeme čekat na vygenerování nového náhodného čísla.
+	Generátory náhodných čísel založené na těchto fyzikálních metodách se často nazývají \textit{Pravé generátory náhodných čísel} (zkratka \texttt{TRNG}). Tato metoda je primárně využívána v~zařízeních, kde je kladen důraz na skutečnou náhodu (např. herní automaty). Kromě výhody v~podobě zcela náhodných čísel přináší tato metoda podle \cite{trunec:monte_carlo} řadu nevýhod. Pro některé aplikace může být za nevýhodu považována nemožnost opakovaného získání stejné posloupnosti náhodných čísel. Avšak závažnější nevýhodou je to, že okamžiky, při kterých v~zařízení vznikají náhodné hodnoty, se obvykle liší od okamžiků, kdy je skutečně potřebujeme. Proto se může snadno stát, že budeme čekat na vygenerování nového náhodného čísla.
 
-	\newpage % WARN
 	\subsection{Výpočetní metody}
 	\label{sec:pseudo_rng}
 
-	Kvůli nedostatkům ostatních metod generování náhodných čísel začaly být podle \cite{racek:probabilities_models} postupně využívány programově realizované generátory, které z~posledního (nebo několika posledních) prvků posloupnosti náhodných čísel počítají podle vhodně zkonstruovaného vzorce další prvek, tzn. že je využíváno speciálních rekurentních vzorců \cite{trunec:monte_carlo}. Už na první pohled je vidět, že se nejedná o~žádnou náhodu, a~proto se generátory náhodných čísel založené na této metodě často nazývají \textit{Generátory pseudonáhodných čísel} (zkratka \texttt{PRNG}). Nicméně pokud má generovaná posloupnost \textit{pseudonáhodných} čísel patřičné statistické vlastnosti -- zejména splňuje požadované pravděpodobnostní rozdělení a~sousední prvky posloupnosti (dvojice, trojice, ap.) jsou statisticky nezávislé, lze ji použít stejně dobře jako posloupnost skutečně náhodných čísel získávanou například z~fyzikálního generátoru \seesection{sec:real_rng}. Hlavní výhodou této metody je její cenná vlastnost v~\textit{reprodukovatelnosti pseudonáhodné posloupnosti}, tzn. že ji lze zcela přesně kdykoliv zopakovat (např. při dalším běhu programu) \cite{racek:probabilities_models}. Podle \cite{trunec:monte_carlo} je navíc jejich výhodou to, že je lze získat přímo počítačem a~to rychle a~v~dostatečném počtu. 
+	Kvůli nedostatkům ostatních metod generování náhodných čísel začaly být podle \cite{racek:probabilities_models} postupně využívány programově realizované generátory, které z~posledního (nebo několika posledních) prvků posloupnosti náhodných čísel počítají podle vhodně zkonstruovaného vzorce další prvek, tzn. že je využíváno speciálních rekurentních vzorců \cite{trunec:monte_carlo}. 
+
+	Už na první pohled je vidět, že se nejedná o~žádnou náhodu, a~proto se generátory náhodných čísel založené na této metodě často nazývají \textit{Generátory pseudonáhodných čísel} (zkratka \texttt{PRNG}). Nicméně pokud má generovaná posloupnost \textit{pseudonáhodných} čísel patřičné statistické vlastnosti -- zejména splňuje požadované pravděpodobnostní rozdělení a~sousední prvky posloupnosti (dvojice, trojice, ap.) jsou statisticky nezávislé, lze ji použít stejně dobře jako posloupnost skutečně náhodných čísel získávanou například z~fyzikálního generátoru \seesection{sec:real_rng}. 
+
+	Hlavní výhodou této metody je její cenná vlastnost v~\textit{reprodukovatelnosti pseudonáhodné posloupnosti}, tzn. že ji lze zcela přesně kdykoliv zopakovat (např. při dalším běhu programu) \cite{racek:probabilities_models}. Podle \cite{trunec:monte_carlo} je navíc jejich výhodou to, že je lze získat přímo počítačem a~to rychle a~v~dostatečném počtu.
 
 	\subsubsection{Generování čísel s~rovnoměrným rozdělením}
 	\label{sec:uniform_rng}
@@ -1399,8 +1404,15 @@
 	\chapter{Závěr}
 	\label{schap:conclusion}	
 
-\todo{Dokončit...}
+	V rámci této práce byla navržena a úspěšně implementována knihovna, která je schopna na základě anotací generovat náhodná data pro primitivní i komplexní atributy libovolného \textit{Java} objektu a případně i vytvořit graf objektů, které jsou navzájem propojeny referencemi. Zároveň poskytuje připravené anotace, které lze využít, jak k popisu generovaných hodnot, tak k určení způsobu jejich nastavení atributům. Dále je lze využít k určení struktury a obsahu výsledného grafu objektů.
 
+	Bohužel z časových důvodů nebyly implementovány všechny navrhované generátory textových dat, avšak jejich implementace je závislá pouze na výběru a integraci vhodné knihovny. Dále nebyla dokončena podpora závislých atributů, přesto její absence nijak neomezuje generování dat.
+
+	Aktuální podoba knihovny může tedy působit dojmem, že nenabízí příliš mnoho možností generování dat, je ale nutné zdůraznit, že hlavním cílem této práce bylo navržení a realizace nástroje, který generování umožňuje. Další generátory a jiná funkcionalita mohou být dodány díky podpoře snadné rozšiřitelnosti knihovny a díky podpoře uživatelských anotací. Zároveň je nutné zdůraznit, že již nyní je knihovna schopna konkurovat existujícím řešením, která jsou vyvíjena delší dobu a na jejich vývoji se podílí více vývojářů.
+
+	Pro ověření funkčnosti a užitečnosti knihovny byl připraven jednoduchý příklad, jenž byl zaměřen především na demonstraci možností generování dat, které knihovna nabízí. Příklad obsahuje doménový model složený z tříd pro osobu, rodiče a dítě a výčtového typu pro pohlaví. Úkolem bylo vygenerování základní množiny objektů tak, aby mohly být použity pro testování tříd, které pracují právě s objekty osob. Řešení této úlohy slouží jako uživatelský test a zároveň prokazuje funkčnost knihovny. Také je možné si na tomto příkladu vyzkoušet odolnost generování proti případným změnám struktury dat. 
+
+	Všechny body zadání byly splněny a výsledná knihovna může být použita pro generování náhodných dat za účelem testování softwaru nebo naplnění databází. Další možností jejího využití může být generování ukázkových dat pro vyvíjené aplikace. Zároveň otevírá prostor pro její případná rozšíření, která byla podrobně popsána v předchozí kapitole. Aktuální podobu knihovny tedy nepovažuji za výslednou a věřím, že dojde k jejímu dalšímu vývoji.
 
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
