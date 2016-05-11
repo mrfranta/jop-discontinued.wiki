@@ -262,7 +262,7 @@
 		\label{chap:abstract}
 		\thispagestyle{empty}
 
-		The main goal of this thesis is to create a tool in \textit{Java} that uses random generators to prepare simple realistic test data. Such a tool would simplify the preparation and maintanance of testing data which is usually a time-consuming activity. Random values will be created according to rules defined as annotations in Java class definition. The theoretical part of this thesis describes ways and principles how to generate random values and existing tools for generating test data. The practical part covers the design and implementation of the created library
+		The main goal of this thesis is to create a~tool in \textit{Java} that uses random generators to prepare simple realistic test data. Such a~tool would simplify the preparation and maintanance of testing data which is usually a~time-consuming activity. Random values will be created according to rules defined as annotations in Java class definition. The theoretical part of this thesis describes ways and principles how to generate random values and existing tools for generating test data. The practical part covers the design and implementation of the created library
 \textit{Java Objects Populator} which represents the result of this thesis. The library is able to generate random data for both simple and complex attributes of any \textit{Java} and in some cases also to create graph structures of objects which are connected via references.
 	\endgroup
 		
@@ -299,36 +299,64 @@
 	\chapter{Generování náhodných dat}
 	\label{chap:random_data}
 
-	Podle \cite{racek:probabilities_models} se pokusy o~generování náhodných dat počítačem objevily ihned se vznikem prvních číslicových počítačů. Tehdy se jednalo pouze o~generování pseudonáhodných čísel, nicméně všechny metody pro generování náhodných dat jsou dodnes založeny na náhodných číslech. 
+	Podle \cite{racek:probabilities_models} se pokusy o~generování náhodných dat počítačem objevily ihned se vznikem prvních číslicových počítačů. Tehdy se jednalo pouze o~generování náhodných čísel, nicméně všechny metody pro generování náhodných dat jsou dodnes založeny na náhodných číslech.
 
-	Proto bude tato kapitola především zaměřená na popis metod a~možností generování náhodných čísel. Dále budou popsány metody generování náhodných textových dat především kvůli požadavkům na jejich strukturu či realističnost. Generování ostatních druhů dat není nutné zdlouhavě popisovat, protože je závislé na jejich struktuře a~bude převážně založeno, jak již bylo uvedeno, na generování náhodných čísel.
+	Proto bude tato kapitola především zaměřená na popis metod a~možností generování náhodných čísel. Dále budou popsány metody generování náhodných textových dat především kvůli požadavkům na jejich strukturu či realističnost. Generování ostatních druhů dat není nutné zdlouhavě popisovat, protože je závislé na jejich struktuře a~bude převážně založeno, jak již bylo uvedeno, na generátorech náhodných čísel. V~kapitole se mohou objevit pojmy a~věty z~teorie pravděpodobnosti a~matematické statistiky. Jejich popis je možné nalézt v~\cite{kobeda:probabilities}.
 
-	\comment {
-\cite{racek:probabilities_models}
-\cite{trunec:monte_carlo}
-\cite{kobeda:probabilities}
-\cite{mikulka:bp}
-
-	%Pokusy o~generování náhodných čísel počítačem se objevily ihned se vznikem prvních číslicových počítačů. Většina progr
-
-	\section{Základní pojmy}
-	\label{sec:basic_terms}
-
-	Před samotným popisem principů generování náhodných čísel a~dat je nutné definovat základní pojmy, které budou v~následujících kapitolách používány. Některé pojmy budou pocházejí z~teorie pravděpodobnosti a~matematické statistiky, ale v~rámci této kapitoly budou vysvětleny velice stručně. Hlubší výklad těchto pojmů lze nalézt například v~\cite{kobeda:probabilities}.
-
-
-	Pokusy o~generování náhodných čísel počítačem se objevily ihned se vznikem prvních číslicových počítačů. Nejprve šlo o~rozsáhlé tabulky (posloupnosti) čísel uložených na vnější paměti.
-
-	\subsection{Pseudonáhodné generátory náhodných čísel}
-	\label{sec:pseudo_random_generators}
-}
-
-	\section{Generátory náhodných čísel}
+	\section{Genrování náhodných čísel}
 	\label{sec:random_numbers_generator}
 
-\todo{Dokončit... generování z~tabulek, reálné generátory, pseudonáhodné generátory, kongruentní lineární metody}
+	Generování náhodných čísel je využíváno v~různých aplikacích, kde je kladen důraz na proměnlivost systému. Ať už jde o~šifrování, počítačové simulace nebo hazardní hry, potřebujeme v~aplikacích často používat náhodná čísla nebo alespoň čísla, která se jako náhodná tváří. Tato kapitola tedy bude zaměřena na popis využívaných metod k~jejich generování.
 
-	\section{Generátory textových dat}
+	\subsection{Tabulkové metody}
+	\label{sec:rng_tables}
+
+	Podle \cite{racek:probabilities_models} byla jedna z~prvních metod používaných pro generování náhodných čísel založena na využití rozsáhlých tabulek (posloupností) čísel. \cite{trunec:monte_carlo} uvádí, že v~historii byla publikována celá řada takovýchto tabulek, kde některé z~nich byly vytvořeny s~využitím čísel ze sčítání lidu, z~telefonních seznamů apod. Nejrozsáhlejší tabulky (milión dekadických náhodných číslic), které byly pořízeny s~využitím tzv \textit{elektronické rulety}, byly publikovány společností \textit{RAND} (přibližně v~roce 1955).
+
+	V mnohých aplikacích je běžně vyžadováno velké množství náhodných čísel, někdy i~v~řádech desítek až stovek tisíc. Pro uchování takového množství náhodných čísel spolu s~programem a~dalšími daty často nestačila operační paměť i~velkých počítačů. Proto byly tabulky uloženy na vnějších pamětí (diskety, disky atd.). To však vede k~nutnosti komunikace mezi vnitřní a~vnější pamětí počítače, která značně zpomaluje generování čísel. Už jenom zavedení těchto tabulek do paměti počítače je zdlouhavá záležitost. Navíc se může stát, že program bude vyžadovat víc náhodných čísel než obsahují tabulky. Proto není využívání náhodných tabulek příliš vhodnou metodou pro generování náhodných čísel.
+
+	\subsection{Fyzikální metody}
+	\label{sec:real_rng}
+	
+	Podle \cite{trunec:monte_carlo} je nejjednodušším způsobem generování čísel vrhání hracích kostek nebo házejí mincí, avšak tyto metody není možné reálně využít pro generování čísel v~počítačích. Vhodnější metodou je využití tzv. \textit{fyzikálního generátoru}, který může být součástí počítače nebo může být připojený například jako periferie. Ten generuje v~potřebný okamžik náhodné číslo, které je založené na analýze náhodných fyzikálních jevů, jako jsou například radioaktivní rozpad prvků, šum elektronických zařízení atd. I~přesto, že je počítač deterministickým zařízením, probíhá v~něm mnoho \textqu{náhodných} jevů, které jsou ovlivněny aktivitou jeho uživatele. Příkladem může být pohyb kurzoru po obrazovce, prodleva mezi stisky kláves, pohyb hlaviček disku, výše příkonu, teplota procesu apod. Mnoho z~těchto vlastností lze v~moderních počítačích sledovat a~využít pro generování náhodných hodnot.
+
+	Generátory náhodných čísel založené na těchto fyzikálních metodách se často nazývají \textit{Pravé generátory náhodných čísel} (zkratka \texttt{TRNG}). Tato metoda je primárně využívána v~zařízeních, kde je kladen důraz na skutečnou náhodu (např. herní automaty). Kromě výhody v~podobě zcela náhodných čísel přináší tato metoda podle \cite{trunec:monte_carlo} řadu nevýhod. Nejzávažnější je to, že není možné opakovaně získat stejnou posloupnost náhodných čísel. Další nevýhodou je to, že okamžiky, při kterých v~zařízení vznikají náhodné hodnoty, se obvykle liší od okamžiků, kdy je skutečně potřebujeme. Proto se může snadno stát, že budeme čekat na vygenerování nového náhodného čísla.
+
+	\newpage % WARN
+	\subsection{Výpočetní metody}
+	\label{sec:pseudo_rng}
+
+	Kvůli nedostatkům ostatních metod generování náhodných čísel začaly být podle \cite{racek:probabilities_models} postupně využívány programově realizované generátory, které z~posledního (nebo několika posledních) prvků posloupnosti náhodných čísel počítají podle vhodně zkonstruovaného vzorce další prvek, tzn. že je využíváno speciálních rekurentních vzorců \cite{trunec:monte_carlo}. Už na první pohled je vidět, že se nejedná o~žádnou náhodu, a~proto se generátory náhodných čísel založené na této metodě často nazývají \textit{Generátory pseudonáhodných čísel} (zkratka \texttt{PRNG}). Nicméně pokud má generovaná posloupnost \textit{pseudonáhodných} čísel patřičné statistické vlastnosti -- zejména splňuje požadované pravděpodobnostní rozdělení a~sousední prvky posloupnosti (dvojice, trojice, ap.) jsou statisticky nezávislé, lze ji použít stejně dobře jako posloupnost skutečně náhodných čísel získávanou například z~fyzikálního generátoru \seesection{sec:real_rng}. Hlavní výhodou této metody je její cenná vlastnost v~\textit{reprodukovatelnosti pseudonáhodné posloupnosti}, tzn. že ji lze zcela přesně kdykoliv zopakovat (např. při dalším běhu programu) \cite{racek:probabilities_models}. Podle \cite{trunec:monte_carlo} je navíc jejich výhodou to, že je lze získat přímo počítačem a~to rychle a~v~dostatečném počtu. 
+
+	\subsubsection{Generování čísel s~rovnoměrným rozdělením}
+	\label{sec:uniform_rng}
+
+	 Pode \cite{racek:probabilities_models} jsou nejčastěji používanými metodami pro generování rovnoměrně rozdělených nezáporných celých čísel tzv. \textit{kongruentní metody}, které jsou založeny na využití vzorců typu:
+
+	\begin{displaymath}
+		y_{j+1} = (C_1 + C_2y_j) \bmod M,
+	\end{displaymath}
+
+	\noindent
+	kde $y_{j+1}$ je generovaný prvek náhodné posloupnosti, $y_j$ je předchozí prvek posloupnosti a~$C_1$, $C_2$, $M$ jsou číselné parametry generátoru. Vhodnou volbou hodnot $C_1$, $C_2$, $M$ a~také výchozí hodnoty $y0$ (\textit{seed}) lze ovlivnit kvalitu (zejména rovnoměrnost) generované posloupnosti. Největší možné číslo na výstupu generátoru může být $M - 1$. Obvykle se volí $M = 2^n$, kde $n$ je počet bitů, na kterých se v~příslušném počítači zobrazuje kladné číslo (bez znaménka).  
+
+	Z uvedeného vztahu dále vyplývá, že generovaná posloupnost náhodných čísel je \textit{periodická}, tzn. že se generované hodnoty pravidelně opakují. Kvalitní generátor by měl mít co nejdelší \textit{periodu} opakování, která je menší než $M$
+
+	Vygenerované hodnoty mohou být transformovány na \textit{normalizované rovnoměrné pravděpodobnostní rozdělení}, tedy na reálná čísla z~intervalu $\langle0, 1)$.
+
+	\subsubsection{Generování čísel různých pravděpodobnostních rozdělení}
+	\label{sec:other_rngs}
+
+	Výše popsaný generátor produkuje pouze čísla v~rovnoměrném rozložení, tzn. že každé číslo z~intervalu má stejnou pravděpodobnost výskytu. V~některých aplikacích, např. v~simulacích systémů hromadné obsluhy \cite{racek:probabilities_models}, potřebujeme generovat náhodné hodnoty s~normálním (Gaussovým) rozdělením, exponenciálním či vlastním. Pro přípravu takového generátoru můžeme využít některou z~následujících (základních) metod: 
+
+	\begin{itemize}
+		\item{\textbf{Metoda inverzní transformace} -- umožňuje \textit{transformaci} náhodných čísel $Y$ s~normalizovaným rovnoměrným rozdělením na čísla $X$ zadaná distribuční funkcí $F(x)$ jejich pravděpodobnostního rozdělení. Tzn. že generátorem normalizovaného rovnoměrného rozdělení vyrobíme konkrétní hodnotu $y$ a~transformujeme ji na odpovídající $x$ podle vzorce $X = F^{-1}(Y)$ \cite{racek:probabilities_models}.}
+		\item{\textbf{Vylučovací metoda} -- experimentální metoda při které je vyžadována znalost funkce hustoty pravděpodobnosti $f(x)$. Během hledání náhodné hodnoty jsou generovány náhodné body v~dvourozměrném prostoru (souřadnici $x$ z~definičního oboru a~$y$ z~oboru hodnot funkce), které se testují, zda leží pod křivkou funkce $f(x)$. Pokud ano, je vrácena vrácena náhodná hodnota $x$.}
+		\item{\textbf{Centrální limitní věta pro normální rozdělení} -- \cite{racek:probabilities_models} tvrdí, že součet náhodných čísel s~libovolným rozdělením má asymptoticky normální rozdělení se střední hodnotou a~rozptylem danými součtem stejných hodnot a~rozptylů pravděpodobnostních rozdělení prvků součtu. S~využitím této věty lze odvodit například vzorec pro generátor náhodných čísel s~normálním (Gaussovým) rozdělení.}
+	\end{itemize}
+
+	\newpage % WARN
+	\section{Generování textových dat}
 	\label{sec:text_generators}
 
 	Generování řetězců je běžným problémem, který lze jednoduše vyřešit generováním náhodného řetězce o~zadané či náhodné délce, při kterém bude použito diskrétní rovnoměrné rozložení pravděpodobnosti výskytu každého znaku ze zadané abecedy. Bohužel takto generované řetězce nejsou příliš použitelné, protože nepředstavují žádná slova ani věty z~žádného jazyka (nejsou realistické). Zároveň nemají žádnou strukturu (formát), a~proto je není možné použít například pro barevné kódy, IP~adresy atd. Proto je vhodnější využití pokročilejších metod pro generování náhodných řetězců, které budou popsány v~následujících kapitolách.
@@ -340,6 +368,8 @@
 
 	Konečné automaty se před začátkem jejich činnosti nacházejí v~definovaném počátečním stavu. Pro jejich činnost je nutné zadat vstup, který je čten (zpracováván) po jednom symbolu. Po každém přečteném symbolu přejde do stavu daného hodnotou, která v~přechodové tabulce odpovídá aktuálnímu stavu a~přečtenému symbolu. Takto pokračuje do té doby, dokud není přečten celý vstup. Poté podle toho, zda skončil v~některém z~koncových stavů, je rozhodnuto, zda byl zadaný vstup přijat či zamítnut. Množina všech řetězců přijímaných automatem tvoří \textit{regulární jazyk}.
 
+	Pro samotné generování řetězců je tedy možné využít přechodovou funkci (tabulku) libovolného konečného automatu. Generátor začne v~počátečním stavu automatu a~bude náhodně přecházet podle přechodové tabulky do libovolných dosažitelných stavů. Generovaný řetězec je tedy postupně skládán ze symbolů, které by bylo nutné použít k~jednotlivým náhodným přechodům. Generování lze náhodně ukončit v~případě, kdy se automat nachází ve svém koncovém stavu. Další možností ukončení generování je zavedením omezující podmínky (např. pro maximální délku generovaného řetězce). 
+
 	\begin{figure}[!htmb]
 		\begin{center}
 			\includegraphics[scale=1.0]{fsa}
@@ -347,8 +377,6 @@
 			\label{fig:fsa}
 		\end{center}
 	\end{figure}
-
-	Pro samotné generování řetězců je tedy možné využít přechodovou funkci (tabulku) libovolného konečného automatu. Generátor začne v~počátečním stavu automatu a~bude náhodně přecházet podle přechodové tabulky do libovolných dosažitelných stavů. Generovaný řetězec je tedy postupně skládán ze symbolů, které by bylo nutné použít k~jednotlivým náhodným přechodům. Generování lze náhodně ukončit v~případě, kdy se automat nachází ve svém koncovém stavu. Další možností ukončení generování je zavedením omezující podmínky (např. pro maximální délku generovaného řetězce). 
 
 	První možností využití tohoto způsobu generování je ruční sestavení automatu, jehož přechodová funkce bude použita pro generování náhodných řetězců. Další možností je pak využití tzv. \textit{Regulárních výrazů}, které slouží k~popisu množin řetězců (např. čísla SPZ, IP adresy atd.), tzn. že tvoří regulární jazyk. Tyto výrazy lze pak převést na konečný automat, jehož přechodová tabulka může být použita výše uvedeným algoritmem pro generování náhodných řetězců. Využití regulárních výrazů má výhodu v~tom, že jsou dostupné ve většině programovacích jazyků či textových nástrojů, tzn. že jsou hojně využívány.
 
@@ -402,17 +430,17 @@
 
 	Nejvíce používanou metodou pro \textqu{generování} náhodných řetězů je využití slovníků, které obvykle mají podobu tabulky. Výběr náhodného řetězce pak může být zcela náhodný nebo podle zadaných pravděpodobností výskytu. Pokud jsou využity pravděpodobnosti výskytu hodnot, potom je princip generování založen na kategorickém rozložení pravděpodobnosti.
 
-	Pro kategorické generování hodnot je nejprve nutné, aby součet pravděpodobností výskytu byl vždy roven 1, a~proto musí být tyto hodnoty normalizovány. Poté mohou být všechny řetězce s~nenulovou pravděpodobností rozloženy na interval $[0, 1]$ \seefigure{fig:dictionary_interval}. Pro výběr náhodného řetězce je pak nutné vygenerování náhodného čísla právě z~intervalu $[0, 1)$, které bude použito pro výběr řetězce, jehož intervalu náleží vygenerované číslo. 
+	Pro kategorické generování hodnot je nejprve nutné, aby součet pravděpodobností výskytu byl vždy roven 1, a~proto musí být tyto hodnoty normalizovány. Poté mohou být všechny řetězce s~nenulovou pravděpodobností rozloženy na interval $\langle0, 1)$, jak je vidět z~obrázku \ref{fig:dictionary_interval}. Pro výběr náhodného řetězce je pak nutné vygenerování náhodného čísla právě z~intervalu $\langle0, 1)$, které bude použito pro výběr řetězce, jehož intervalu náleží vygenerované číslo. 
 
 	\begin{figure}[!htmb]
 		\begin{center}
 			\includegraphics[scale=1.0]{dictionary_interval}
-			\caption{Ukázka rozložení hodnot na intervalu $[0,1]$}
+			\caption{Ukázka rozložení hodnot na intervalu $\langle0, 1\rangle$}
 			\label{fig:dictionary_interval}
 		\end{center}
 	\end{figure}
 
-	Na obrázku \ref{fig:dictionary_interval} je znázorněno rozložení tří hodnot, které mají pravděpodobnosti výskytu: \textqu{První} (0.25), \textqu{Druhá} (0.5) a~\textqu{Třetí} (0.25). Hodnoty byly rozloženy na následující intervaly: \textqu{První} $[0, 0.25)$, \textqu{Druhá} $[0.25, 0.75)$ a~\textqu{Třetí} $[0.75, 1.0]$. Pokud generátor náhodných čísel vrátí například hodnotu 0.4, potom bude vybrána hodnota \textqu{Druhá}. 
+	Na obrázku \ref{fig:dictionary_interval} je znázorněno rozložení tří hodnot, které mají pravděpodobnosti výskytu: \textqu{První} (0.25), \textqu{Druhá} (0.5) a~\textqu{Třetí} (0.25). Hodnoty byly rozloženy na následující intervaly: \textqu{První} $\langle0, 0.25)$, \textqu{Druhá} $\langle0.25, 0.75)$ a~\textqu{Třetí} $\langle0.75, 1.0)$. Pokud generátor náhodných čísel vrátí například hodnotu 0.4, potom bude vybrána hodnota \textqu{Druhá}. 
 
 	Jak je vidět z~výše uvedeného příkladu, je tento princip \textqu{generování} náhodných řetězců velice jednoduchý a~může být použit pro libovolný způsob uložení slovníků, které mohou být uloženy v~\textit{hašovací tabulce} \cite{mautner:pt}, \textit{trii} \seesection{sec:trie_generators} nebo \textit{seznamu} \cite{mautner:pt}.
 
@@ -472,7 +500,7 @@
 	\bigskip
 	\includelstlisting{java_faker/JavaFakerCS.yml}{Ukázka definice českého slovníku pro knihovnu \textit{Java Faker}}{lst:java_faker_dictionary}{other}	
 
-	\textit{Java Faker} vyžaduje minimálně \textit{Javu} verze 6 a~má dvě závislosti. První z~nich je knihovna \texttt{snakeyaml} umožňující práci se soubory \texttt{YAML}, ve kterých jsou uloženy slovníky. Druhou závislostí je knihovna \texttt{commons-lang} poskytující užitečné nástroje pro práci s~řetězci, reflexí \cite{forman:reflection, java:reflection}, náhodnými generátory atd.
+	\textit{Java Faker} vyžaduje minimálně \textit{Javu} verze 6 a~má dvě závislosti. První z~nich je knihovna \texttt{snakeyaml} umožňující práci se soubory \texttt{YAML}, ve kterých jsou uloženy slovníky. Druhou závislostí je knihovna \texttt{commons-lang} poskytující užitečné nástroje pro práci s~řetězci, reflexí \cite{forman:reflection}, náhodnými generátory atd.
 
 	Vícejazyčnost a~možnost úpravy slovníků pro generování textových hodnot patří mezi hlavní výhody \textit{Java Fakeru}. Mezi nevýhody patří chybějící možnost generování objektů a~jejich atributů a~to, že neumožňuje generování jiných hodnot než těch slovníkových. Přesto může být knihovna \textit{Java Faker} užitečná v~mnoha aplikacích, kde jsou výše uvedené způsoby generování dat dostačující. Příkladem může být knihovna \textit{Random Beans} \seesection{sec:random_beans}, která obsahuje rozšíření využívající právě možnosti \textit{Java Fakeru}.
 
@@ -666,7 +694,7 @@
 
 	Nové anotace budou sloužit jako upřesňující popis datového typu každého generovaného atributu. Například místo práce s~informací, že atribut je decimální číslo, je možné anotací specifikovat, že hodnota má normální rozdělení se zadanou střední hodnotou a~směrodatnou odchylkou. Případně je možné určit minimální a~maximální hodnotu (např. výška, váha nebo věk člověka). Dále je možné učit, že hodnota atributu je závislá na ostatních atributech (např. výška člověka je závislá na jeho věku). Stejného přístupu je možné využít nejenom pro čísla, ale také například pro řetězce, u~kterých je možné anotacemi určit jejich požadovanou délku, strukturu apod. Příkladem mohou být řetězce pro IP adresy, čísla SPZ, aj. V~případě, že atribut obsahuje odkaz na jiný objekt, je možné určit třídu, která bude pro atribut vygenerována.
 
-	Je třeba poznamenat, že i~přes skutečnost, že tato myšlenka spojení datových objektů s~popisem vlastností a~struktury dat může být použita v~libovolném programovacím jazyce, implementace bude odlišná pro každý jazyk. Obzvlášť proto, že cílem je vytvoření co nejobecnějšího generování dat, a~tak je vhodné využití mechanismů, které umožňují analyzovat strukturu generovaných tříd za běhu, namísto analýzy jejich zdrojových kódů. Programovací jazyk \textit{Java} toto snadno umožňuje využitím reflexe \cite{forman:reflection, java:reflection}, ale v~jiných jazycích by bylo nutné najít ekvivalentní mechanismus k~implementaci tohoto přístupu.
+	Je třeba poznamenat, že i~přes skutečnost, že tato myšlenka spojení datových objektů s~popisem vlastností a~struktury dat může být použita v~libovolném programovacím jazyce, implementace bude odlišná pro každý jazyk. Obzvlášť proto, že cílem je vytvoření co nejobecnějšího generování dat, a~tak je vhodné využití mechanismů, které umožňují analyzovat strukturu generovaných tříd za běhu, namísto analýzy jejich zdrojových kódů. Programovací jazyk \textit{Java} toto snadno umožňuje využitím reflexe \cite{forman:reflection}, ale v~jiných jazycích by bylo nutné najít ekvivalentní mechanismus k~implementaci tohoto přístupu.
 
 	Dále je nutné poznamenat, že tato kapitola se zabývá pouze teoretickým návrhem celé knihovny a~neřeší všechny technické aspekty samotné implementace. Z~toho důvodu je možné, že se bude implementace lišit od tohoto návrhu.
 
@@ -675,7 +703,7 @@
 
 	Knihovnu můžeme rozdělit do dvou hlavních částí: analyzátor tříd a~populátor objektů, který využívá náhodné generátory. Ty by mohly být považovány za třetí část knihovny.
 
-	Analyzátor tříd je spíše logickou částí, která je rozdělena do menších částí napříč celou knihovnou. Jeho hlavním úkolem je načtení a~zpracování tříd pro generování a~vytvoření jejich obecného popisu, který je tvořen anotacemi třídy a~všemi jejími vlastnostmi (\textit{properties}). Vlastností rozumíme atribut s~metodami pro jeho přístup \seesection{sec:using_of_the_library} a~všemi jeho anotacemi. Analyzátor dále pracuje se závislostmi mezi jednotlivými třídami, aby bylo možné generovat reference mezi nimi. Vzhledem k~tomu, že všechny informace o~atributech a~jejich anotacích jsou součástí \textit{bytecode} tříd, je možné jejich zpracování prostřednictvím reflexe \cite{forman:reflection, java:reflection}, a~proto není nutná přímá analýza zdrojových kódů.
+	Analyzátor tříd je spíše logickou částí, která je rozdělena do menších částí napříč celou knihovnou. Jeho hlavním úkolem je načtení a~zpracování tříd pro generování a~vytvoření jejich obecného popisu, který je tvořen anotacemi třídy a~všemi jejími vlastnostmi (\textit{properties}). Vlastností rozumíme atribut s~metodami pro jeho přístup \seesection{sec:using_of_the_library} a~všemi jeho anotacemi. Analyzátor dále pracuje se závislostmi mezi jednotlivými třídami, aby bylo možné generovat reference mezi nimi. Vzhledem k~tomu, že všechny informace o~atributech a~jejich anotacích jsou součástí \textit{bytecode} tříd, je možné jejich zpracování prostřednictvím reflexe \cite{forman:reflection}, a~proto není nutná přímá analýza zdrojových kódů.
 
 	Populátor objektů slouží jako \texttt{API}, které umožňuje jednoduché vytváření kolekcí náhodných objektů v~závislosti na použitých anotacích, které určují způsob generování jednotlivých atributů. Poskytuje metody \texttt{populate} a~\texttt{populateSingle}, které umožňují vygenerování kolekcí objektů s~náhodnými daty. Tyto metody mají parametr pro určení třídy (první parametr), pro kterou bude vygenerován zadaný počet instancí (druhý parametr). V~\texttt{API} dále existují pro obě metody jejich přetížené verze, které umožňují vygenerování pouze jediné instance zadané třídy. Metoda \texttt{populateSingle} poskytne pouze instance dané třídy, které budou mít nastaveny reference na ostatní objekty na \texttt{null}. Oproti tomu metoda \texttt{populate} umožňuje vygenerování instancí zadané třídy včetně všech referencí, které vytvoří libovolnou grafovou strukturu objektů.
 	
@@ -859,7 +887,7 @@
 	\subsection{Číselné generátory}
 	\label{sec:number_generators_design}
 	
-	\textit{Java} umožňuje generování náhodných čísel, ale obsahuje pouze omezený počet generátorů s~různými rozděleními pravděpodobnosti. Aktuálně podporuje pouze diskrétní rovnoměrné rozdělení pro kladné celočíselné hodnoty od 0 do jejich maximální hodnoty (např. \texttt{Integer.MAX\_VALUE}). Pro desetinné hodnoty podporuje generování pouze na intervalu $[0, 1)$ se spojitým rovnoměrným či normálním (Gaussovým) rozdělením. 
+	\textit{Java} umožňuje generování náhodných čísel, ale obsahuje pouze omezený počet generátorů s~různými rozděleními pravděpodobnosti. Aktuálně podporuje pouze diskrétní rovnoměrné rozdělení pro kladné celočíselné hodnoty od 0 do jejich maximální hodnoty (např. \texttt{Integer.MAX\_VALUE}). Pro desetinné hodnoty podporuje generování pouze na intervalu $\langle0, 1)$ se spojitým rovnoměrným či normálním (Gaussovým) rozdělením. 
 
 	Kvůli omezeným možnostem \textit{Javy} bude nutná implementace vlastních generátorů pro další druhy pravděpodobnostních rozdělení, nebo bude nutné využít knihovny, která tyto generátory má již připravené. Jednou z~nich je například knihovna \textit{Uncommons Maths}\footnote{\url{http://maths.uncommons.org}}, která je dostupná pod licencí \textit{Apache License 2.0} a~poskytuje mimo jiné sadu různých generátorů náhodných čísel. 
 
@@ -1010,7 +1038,7 @@
 
 	Proto bylo připraveno generické rozhraní \texttt{Property}, které slouží jako obecný popis atributů (vlastností) objektu. Generický parametr slouží k~určení deklarovaného typu atributu. Rozhraní pro vlastnosti deklaruje metody pro získání anotací, jména a~deklarovaného typu atributu. Dále deklaruje velice důležité metody pro získání \textit{getteru} a~\textit{setteru}, které mohou být použity pro čtení a~zápis hodnot. Pro atributy s~přímým přístupem je určena implementace \texttt{DirectAccessProperty} a~pro atributy s~klasickým přístupem je určena implementace \texttt{BasicProperty}.
 
-	Pro \textit{gettery} je připraveno generické rozhraní \texttt{Getter}, jehož generický parametr slouží k~určení deklarovaného typu vlastnosti. Analogicky je pro \textit{settery} připraveno generické rozhraní \texttt{Setter}. Tato rozhraní obsahují užitečné pomocné metody, ale nejdůležitějšími jsou \texttt{get} pro získání a~\texttt{set} pro nastavení hodnoty atributu, které přijímají jako parametr instanci vlastníka atributu (pro statické atributy může být \texttt{null}). Pro oba druhy vlastností je v~těchto metodách použita reflexe~\cite{forman:reflection,java:reflection} pro čtení i~zápis hodnot.
+	Pro \textit{gettery} je připraveno generické rozhraní \texttt{Getter}, jehož generický parametr slouží k~určení deklarovaného typu vlastnosti. Analogicky je pro \textit{settery} připraveno generické rozhraní \texttt{Setter}. Tato rozhraní obsahují užitečné pomocné metody, ale nejdůležitějšími jsou \texttt{get} pro získání a~\texttt{set} pro nastavení hodnoty atributu, které přijímají jako parametr instanci vlastníka atributu (pro statické atributy může být \texttt{null}). Pro oba druhy vlastností je v~těchto metodách použita reflexe~\cite{forman:reflection} pro čtení i~zápis hodnot.
 
 	%Hlavní inspirací pro návrh a~implementaci výše popsaných rozhraní byla práce s~vlastnostmi z~knihovny \textit{Hibernate ORM}\footnote{\url{http://hibernate.org}}.	
 
